@@ -130,7 +130,7 @@ summary{cursor:pointer}
 <section class="view" id="v-settings" hidden>
 <div class="band hero"><div class="wrap">
 <h1>Settings</h1>
-<p>Choose day or night mode and the units used for temperature and pressure. Your choices are kept in this browser.</p>
+<p>Choose day or night mode and the units used for temperature, pressure and solubility parameters. Your choices are kept in this browser.</p>
 </div></div>
 <div class="band"><div class="wrap two">
 <div class="panel">
@@ -145,7 +145,9 @@ summary{cursor:pointer}
 <div class="seg three" id="setT"><button data-v="C" aria-pressed="true">°C</button><button data-v="K" aria-pressed="false">K</button><button data-v="F" aria-pressed="false">°F</button></div>
 <span class="lab">Pressure</span>
 <div class="seg five" id="setP"><button data-v="kPa" aria-pressed="true">kPa</button><button data-v="bar" aria-pressed="false">bar</button><button data-v="atm" aria-pressed="false">atm</button><button data-v="mmHg" aria-pressed="false">mmHg</button><button data-v="psi" aria-pressed="false">psi</button></div>
-<p class="hint">Temperature and pressure inputs and results switch to the chosen units, and values already entered are converted. Solubility parameters stay in MPa½ (SI); the Hildebrand page also shows δ in (cal/cm³)½. Data library tables keep the units of their sources.</p>
+<span class="lab">Solubility parameters (δ, Ra and R₀)</span>
+<div class="seg" id="setD"><button data-v="MPa" aria-pressed="true">MPa½ (SI)</button><button data-v="cal" aria-pressed="false">(cal/cm³)½</button></div>
+<p class="hint">Inputs and results switch to the chosen units, and values already entered are converted. 1 (cal/cm³)½ = 2.0455 MPa½. R.E.D. and χ have no units and do not change. The Hildebrand page always shows δ from heat of vaporization in both units, and the method page keeps the equations in SI.</p>
 <button class="btn" id="setReset">Reset settings</button>
 </div>
 </div></div>
@@ -246,7 +248,7 @@ summary{cursor:pointer}
 <div class="plot" id="plot3d" role="img" aria-label="Interactive 3D Hansen space showing the solute sphere, the chosen solvent and nearby library solvents"><p class="msg" id="plotMsg">Loading the 3D plotter...</p></div>
 <div class="row" style="margin:8px 0 0;align-items:center">
 <label class="check"><input type="checkbox" id="showLib" checked>Show nearby library solvents</label>
-<p class="hint" style="margin:0">Axes: δD dispersion, δP polar and δH hydrogen bonding parameters, all in MPa½. Drag to rotate, scroll to zoom. The δD axis is drawn at double scale so the sphere is round (Hansen 2007).</p>
+<p class="hint" style="margin:0">Axes: δD dispersion, δP polar and δH hydrogen bonding parameters, all in <span class="uD">MPa½</span>. Drag to rotate, scroll to zoom. The δD axis is drawn at double scale so the sphere is round (Hansen 2007).</p>
 </div>
 </div>
 </div>
@@ -257,7 +259,7 @@ summary{cursor:pointer}
 <div class="tbox"><table class="stack" id="rank"><thead><tr><th>Solute</th><th>Ra</th><th>R₀</th><th>R.E.D.</th><th>Prediction</th></tr></thead><tbody></tbody></table></div></div>
 <div class="panel"><h3 id="solvTitle">Library solvents for this solute</h3>
 <p class="hint">Select a solvent name to check it as a single solvent.</p>
-<div class="tbox"><table class="stack" id="srank"><thead><tr><th>Solvent</th><th>δD, δP, δH</th><th>R.E.D.</th><th>Prediction</th></tr></thead><tbody></tbody></table></div></div>
+<div class="tbox"><table class="stack" id="srank"><thead><tr><th>Solvent</th><th>δD, δP, δH (<span class="uD">MPa½</span>)</th><th>R.E.D.</th><th>Prediction</th></tr></thead><tbody></tbody></table></div></div>
 </div></div>
 
 <!-- ESTIMATOR -->
@@ -306,7 +308,7 @@ summary{cursor:pointer}
 <div class="inl" style="margin-top:6px">
 <div><label for="eNameOut">Save as</label><input id="eNameOut" value="Ethyl acetate (estimated)"></div>
 <div style="flex:1 1 200px"><label for="eR0src">R₀ taken from</label><select id="eR0src"></select></div>
-<div style="flex:0 1 110px"><label for="eR0">R₀ (MPa½)</label><input id="eR0" type="number" step="0.1" value="8.6"></div>
+<div style="flex:0 1 110px"><label for="eR0">R₀ (<span class="uD">MPa½</span>)</label><input id="eR0" type="number" step="0.1" value="8.6"></div>
 <button class="btn solid" id="eSave">Save to my compounds</button>
 </div>
 <p class="hint">Saved compounds appear in the solute, solvent, DES and pair lists. <span id="eR0note">R₀ cannot come from groups: it is fitted from solubility tests.</span></p>
@@ -379,7 +381,7 @@ summary{cursor:pointer}
 <p class="hint" id="hHint"></p>
 </div>
 <div class="panel"><h3>Library solvents ranked by Hildebrand distance</h3>
-<div class="tbox"><table class="stack" id="hrank"><thead><tr><th>Solvent</th><th>δ</th><th>Δδ</th><th>χ (Hildebrand)</th><th>χ (Hansen, α = 1)</th></tr></thead><tbody></tbody></table></div></div>
+<div class="tbox"><table class="stack" id="hrank"><thead><tr><th>Solvent</th><th>δ (<span class="uD">MPa½</span>)</th><th>Δδ</th><th>χ (Hildebrand)</th><th>χ (Hansen, α = 1)</th></tr></thead><tbody></tbody></table></div></div>
 </div></div>
 
 <div class="band alt"><div class="wrap two">
@@ -387,7 +389,7 @@ summary{cursor:pointer}
 <h3>Solid solubility: ideal and regular solution</h3>
 <p class="hint">Mole fraction solubility of a crystalline solid. Ideal: ln x₂ = −(ΔHfus/R)(1/T − 1/Tm). Regular solution adds the Scatchard-Hildebrand activity term. Library values can be edited.</p>
 <div class="row"><div style="grid-column:span 2"><label for="ss">Solid</label><select id="ss"></select></div><div><label for="sT">T (<span class="uT">°C</span>)</label><input id="sT" type="number" step="1" value="25"></div></div>
-<div class="row"><div><label for="sTm">Tm (<span class="uT">°C</span>)</label><input id="sTm" type="number" step="0.1"></div><div><label for="sH">ΔHfus (kJ/mol)</label><input id="sH" type="number" step="0.01"></div><div><label for="sV">V₂ (cm³/mol)</label><input id="sV" type="number" step="0.1"></div><div><label for="sd">δ₂ (MPa½)</label><input id="sd" type="number" step="0.1"></div></div>
+<div class="row"><div><label for="sTm">Tm (<span class="uT">°C</span>)</label><input id="sTm" type="number" step="0.1"></div><div><label for="sH">ΔHfus (kJ/mol)</label><input id="sH" type="number" step="0.01"></div><div><label for="sV">V₂ (cm³/mol)</label><input id="sV" type="number" step="0.1"></div><div><label for="sd">δ₂ (<span class="uD">MPa½</span>)</label><input id="sd" type="number" step="0.1"></div></div>
 <label for="sv">Solvent</label><select id="sv"></select>
 <div class="stat" id="sStat"></div>
 <p class="hint" id="sNote"></p>
@@ -489,13 +491,13 @@ summary{cursor:pointer}
 <input id="q" type="search" placeholder="For example: acetone, PVDF, glycol" style="max-width:480px">
 <div class="panel mt"><div class="navrow" style="justify-content:space-between"><h3>Solvents: Hansen parameters, molar volume and boiling point</h3><button class="btn" data-copy="lsol">Copy as CSV</button></div>
 <p class="hint">HSP and V from Hansen (2007). δ is the total (Hildebrand) parameter √(δD² + δP² + δH²). Normal boiling point from the Antoine constants of Dean (1999) where available.</p>
-<div class="scroll"><table class="stack" id="lsol"><thead><tr><th>Solvent</th><th>δD</th><th>δP</th><th>δH</th><th>δ</th><th>V (cm³/mol)</th><th>Tb (°C)</th><th>SMILES</th></tr></thead><tbody></tbody></table></div></div>
+<div class="scroll"><table class="stack" id="lsol"><thead><tr><th>Solvent</th><th>δD (<span class="uD">MPa½</span>)</th><th>δP</th><th>δH</th><th>δ</th><th>V (cm³/mol)</th><th>Tb (°C)</th><th>SMILES</th></tr></thead><tbody></tbody></table></div></div>
 <div class="two mt">
 <div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Polymers: Hansen spheres</h3><button class="btn" data-copy="lpol">Copy as CSV</button></div>
-<div class="scroll"><table class="stack" id="lpol"><thead><tr><th>Polymer</th><th>δD</th><th>δP</th><th>δH</th><th>R₀</th></tr></thead><tbody></tbody></table></div></div>
+<div class="scroll"><table class="stack" id="lpol"><thead><tr><th>Polymer</th><th>δD (<span class="uD">MPa½</span>)</th><th>δP</th><th>δH</th><th>R₀</th></tr></thead><tbody></tbody></table></div></div>
 <div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Crystalline solids</h3><button class="btn" data-copy="lsld">Copy as CSV</button></div>
 <p class="hint">HSP and V from Hansen (2007); melting point and enthalpy of fusion from the NIST Chemistry WebBook.</p>
-<div class="scroll"><table class="stack" id="lsld"><thead><tr><th>Solid</th><th>δD, δP, δH</th><th>δ</th><th>Tm (°C)</th><th>ΔHfus (kJ/mol)</th></tr></thead><tbody></tbody></table></div></div>
+<div class="scroll"><table class="stack" id="lsld"><thead><tr><th>Solid</th><th>δD, δP, δH (<span class="uD">MPa½</span>)</th><th>δ</th><th>Tm (°C)</th><th>ΔHfus (kJ/mol)</th></tr></thead><tbody></tbody></table></div></div>
 </div>
 <div class="panel mt"><div class="navrow" style="justify-content:space-between"><h3>Group contribution values</h3><button class="btn" data-copy="lgrp">Copy as CSV</button></div>
 <p class="hint">Fd and Fp in J½·cm³ᐟ²·mol⁻¹ and Eh in J/mol from Hoftyzer and Van Krevelen (Van Krevelen and te Nijenhuis 2009); Ecoh in J/mol and V in cm³/mol from Fedors (1974). A blank means the method gives no value for that group.</p>
@@ -625,20 +627,22 @@ const MASS={C:12.011,H:1.008,N:14.007,O:15.999,S:32.06,P:30.974,F:18.998,Cl:35.4
 
 const $=id=>document.getElementById(id);
 const f=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):"n/a";
-const PREF=(()=>{const d={theme:"device",T:"C",P:"kPa"};try{return{...d,...JSON.parse(localStorage.getItem("solhub-prefs")||"{}")}}catch(e){return d}})();
+const PREF=(()=>{const d={theme:"device",T:"C",P:"kPa",D:"MPa"};try{return{...d,...JSON.parse(localStorage.getItem("solhub-prefs")||"{}")}}catch(e){return d}})();
 const FB=()=>getComputedStyle(document.documentElement).getPropertyValue("--fb").trim()||"sans-serif";
 const TU={C:"°C",K:"K",F:"°F"},PF={kPa:1,bar:0.01,atm:1/101.325,mmHg:7.500617,psi:0.1450377};
 const toT=c=>PREF.T==="K"?c+273.15:PREF.T==="F"?c*9/5+32:c,fromT=x=>PREF.T==="K"?x-273.15:PREF.T==="F"?(x-32)*5/9:x;
 const toP=k=>k*PF[PREF.P],fromP=x=>x/PF[PREF.P],tL=()=>TU[PREF.T],pL=()=>PREF.P;
 const fT=(c,d=0)=>f(toT(c),d)+" "+tL(),fP=(k,d=1)=>f(toP(k),pd(d))+" "+pL();
 const FRESH=(()=>{try{return !localStorage.getItem("solhub1")}catch(e){return true}})();
+const DK={MPa:1,cal:1/2.0455},DLB={MPa:"MPa½",cal:"(cal/cm³)½"};
+const toD=v=>v*DK[PREF.D],fromD=x=>x/DK[PREF.D],dL=()=>DLB[PREF.D],fD=(v,d=2)=>f(toD(v),d),dv=v=>+toD(v).toFixed(2),fDi=v=>fD(v,PREF.D==="cal"?2:1);
 const pd=d=>PREF.P==="bar"||PREF.P==="atm"?Math.max(d,3):PREF.P==="psi"?Math.max(d,2):d;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=id=>parseFloat($(id)?.value);
 const dt=h=>Math.hypot(h[0],h[1],h[2]);
 const ra=(a,b)=>Math.sqrt(4*(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2);
 const opt=(arr,extra)=>arr.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join("")+(extra?`<option value="c">${extra}</option>`:"");
-const hsp=(p,l,xl)=>`<div class="row"><div><label for="${p}d">δD</label><input id="${p}d" type="number" step="0.1" value="${l[0]}"></div><div><label for="${p}p">δP</label><input id="${p}p" type="number" step="0.1" value="${l[1]}"></div><div><label for="${p}h">δH</label><input id="${p}h" type="number" step="0.1" value="${l[2]}"></div>${xl?`<div><label for="${p}x">${xl}</label><input id="${p}x" type="number" step="0.1" value="${l[3]}"></div>`:""}</div>`;
+const hsp=(p,l,xl)=>`<div class="row"><div><label for="${p}d">δD (<span class="uD">${dL()}</span>)</label><input id="${p}d" type="number" step="0.1" value="${dv(l[0])}"></div><div><label for="${p}p">δP</label><input id="${p}p" type="number" step="0.1" value="${dv(l[1])}"></div><div><label for="${p}h">δH</label><input id="${p}h" type="number" step="0.1" value="${dv(l[2])}"></div>${xl?`<div><label for="${p}x">${xl}</label><input id="${p}x" type="number" step="0.1" value="${/^R/.test(xl)?dv(l[3]):l[3]}"></div>`:""}</div>`;
 const sh=r=>[r[1],r[2],r[3]];
 const stats=a=>a.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
 function cssc(v){const s=document.createElement("span");s.style.color=`var(${v})`;document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c}
@@ -664,16 +668,16 @@ restore(["s1","poly","blend3","des3","il2","showLib"]);
 const blendRow=(k,pct)=>`<div class="comp"><div class="row"><div style="grid-column:span 3"><label for="b${k}">Solvent ${k}</label><select id="b${k}"></select></div><div><label for="b${k}v">Vol %</label><input id="b${k}v" type="number" step="1" min="0" value="${pct}"></div></div></div>`;
 function drawBlend(){const t=$("blend3").checked;$("blendRows").innerHTML=blendRow(1,t?40:70)+blendRow(2,30)+(t?blendRow(3,30):"");[1,2,3].forEach(k=>$("b"+k)&&fillSolventSelect($("b"+k)));$("b1").value="13";$("b2").value="6";if(t)$("b3").value="0"}
 const desRow=(k,n,l,r)=>`<div class="comp"><div class="row"><div style="grid-column:span 2"><label for="d${k}n">Component ${k}</label><input id="d${k}n" value="${esc(n)}"></div><div style="grid-column:span 2"><label for="d${k}l">Fill from list</label><select id="d${k}l"></select></div></div>${hsp("d"+k,l,"V (cm³/mol)")}<label for="d${k}r">Molar ratio part</label><input id="d${k}r" type="number" step="0.1" min="0" value="${r}"></div>`;
-function fillDesLists(){["A","B","C"].forEach(k=>{const s=$("d"+k+"l");if(!s)return;s.innerHTML=`<option value="">Choose...</option><optgroup label="Library solvents">${opt(SOLV)}</optgroup>`+mineOpts("e");s.onchange=()=>{if(s.value==="")return;const c=solventByVal(s.value);if(!c)return;$("d"+k+"n").value=c.name;$("d"+k+"d").value=f(c.h[0],1);$("d"+k+"p").value=f(c.h[1],1);$("d"+k+"h").value=f(c.h[2],1);$("d"+k+"x").value=f(c.V,1);drawH()}})}
+function fillDesLists(){["A","B","C"].forEach(k=>{const s=$("d"+k+"l");if(!s)return;s.innerHTML=`<option value="">Choose...</option><optgroup label="Library solvents">${opt(SOLV)}</optgroup>`+mineOpts("e");s.onchange=()=>{if(s.value==="")return;const c=solventByVal(s.value);if(!c)return;$("d"+k+"n").value=c.name;$("d"+k+"d").value=fDi(c.h[0]);$("d"+k+"p").value=fDi(c.h[1]);$("d"+k+"h").value=fDi(c.h[2]);$("d"+k+"x").value=f(c.V,1);drawH()}})}
 function drawDES(){$("desRows").innerHTML=desRow("A","Component A (sample)",[18.0,6.0,12.0,150],1)+desRow("B","Glycerol",[17.4,12.1,29.3,73.3],2)+($("des3").checked?desRow("C","Water",[15.5,16.0,42.3,18.0],0.5):"");fillDesLists()}
 function drawIL(){$("ilRows").innerHTML=`<label for="iln">Ionic liquid name</label><input id="iln" value="Ionic liquid (sample values)">`+hsp("i1",[19.0,15.0,12.0])+($("il2").checked?`<span class="lab">Second HSP set</span>`+hsp("i2",[17.0,10.0,20.0]):"")}
 function drawCustom(){$("s1custom").innerHTML=$("s1").value==="c"?`<div class="comp">`+hsp("sc",[17.0,8.0,10.0])+`</div>`:"";$("polyCustom").innerHTML=$("poly").value==="c"?`<div class="comp"><label for="pcn">Solute name</label><input id="pcn" value="Custom solute">`+hsp("pc",[18.0,9.0,8.0,6.0],"R₀")+`</div>`:""}
 function solvent(){
- if(S.mode==="single"){if($("s1").value==="c")return{name:"Custom solvent",pts:[[num("scd"),num("scp"),num("sch")]],parts:[]};const c=solventByVal($("s1").value)||solventByVal("0");return{name:c.name,pts:[c.h],parts:[],idx:c.idx}}
+ if(S.mode==="single"){if($("s1").value==="c")return{name:"Custom solvent",pts:[[fromD(num("scd")),fromD(num("scp")),fromD(num("sch"))]],parts:[]};const c=solventByVal($("s1").value)||solventByVal("0");return{name:c.name,pts:[c.h],parts:[],idx:c.idx}}
  if(S.mode==="dual"){const ks=$("blend3").checked?[1,2,3]:[1,2];let t=0,m=[0,0,0];const parts=[],nm=[];ks.forEach(k=>{const c=solventByVal($("b"+k).value)||solventByVal("0"),v=Math.max(0,num("b"+k+"v")||0);t+=v;m=m.map((x,i)=>x+v*c.h[i]);parts.push({name:c.name,h:c.h});nm.push(c.name+" "+v+"%")});return{name:"Blend: "+nm.join(" / "),pts:[t?m.map(x=>x/t):[NaN,NaN,NaN]],parts,note:"Volume fraction average"}}
- if(S.mode==="des"){const ks=$("des3").checked?["A","B","C"]:["A","B"];let t=0,m=[0,0,0];const parts=[],nm=[];ks.forEach(k=>{const h=["d","p","h"].map(c=>num("d"+k+c)),w=Math.max(0,num("d"+k+"r")||0)*Math.max(0,num("d"+k+"x")||0);t+=w;m=m.map((x,i)=>x+w*h[i]);parts.push({name:$("d"+k+"n").value,h});nm.push($("d"+k+"n").value)});const ratio=ks.map(k=>num("d"+k+"r")).join(":");return{name:"DES "+nm.join(" : ")+" ("+ratio+")",pts:[t?m.map(x=>x/t):[NaN,NaN,NaN]],parts,note:"Mole ratio converted to volume fractions"}}
- const pts=[[num("i1d"),num("i1p"),num("i1h")]];if($("il2").checked)pts.push([num("i2d"),num("i2p"),num("i2h")]);return{name:$("iln").value,pts,parts:[],note:pts.length>1?"Double sphere: lower R.E.D. reported":""}}
-function solutes(){const L=POLY.map((r,i)=>({name:r[0],h:sh(r),r0:r[4],v:String(i)}));MINE.forEach((m,i)=>L.push({name:m.name,h:m.h,r0:m.r0,v:"e"+i}));if($("poly").value==="c")L.push({name:$("pcn").value||"Custom solute",h:[num("pcd"),num("pcp"),num("pch")],r0:num("pcx"),v:"c"});return L}
+ if(S.mode==="des"){const ks=$("des3").checked?["A","B","C"]:["A","B"];let t=0,m=[0,0,0];const parts=[],nm=[];ks.forEach(k=>{const h=["d","p","h"].map(c=>fromD(num("d"+k+c))),w=Math.max(0,num("d"+k+"r")||0)*Math.max(0,num("d"+k+"x")||0);t+=w;m=m.map((x,i)=>x+w*h[i]);parts.push({name:$("d"+k+"n").value,h});nm.push($("d"+k+"n").value)});const ratio=ks.map(k=>num("d"+k+"r")).join(":");return{name:"DES "+nm.join(" : ")+" ("+ratio+")",pts:[t?m.map(x=>x/t):[NaN,NaN,NaN]],parts,note:"Mole ratio converted to volume fractions"}}
+ const pts=[[fromD(num("i1d")),fromD(num("i1p")),fromD(num("i1h"))]];if($("il2").checked)pts.push([fromD(num("i2d")),fromD(num("i2p")),fromD(num("i2h"))]);return{name:$("iln").value,pts,parts:[],note:pts.length>1?"Double sphere: lower R.E.D. reported":""}}
+function solutes(){const L=POLY.map((r,i)=>({name:r[0],h:sh(r),r0:r[4],v:String(i)}));MINE.forEach((m,i)=>L.push({name:m.name,h:m.h,r0:m.r0,v:"e"+i}));if($("poly").value==="c")L.push({name:$("pcn").value||"Custom solute",h:[fromD(num("pcd")),fromD(num("pcp")),fromD(num("pch"))],r0:fromD(num("pcx")),v:"c"});return L}
 function cls(red){if(!Number.isFinite(red))return["v-warn","Check inputs"];const dis=red<0.9,bord=red<=1.1&&!dis;
  if(S.goal==="dissolve")return dis?["v-ok","Likely dissolves or swells"]:bord?["v-warn","Borderline: test it"]:["v-bad","Likely will not dissolve"];
  return dis?["v-bad","Likely attacked"]:bord?["v-warn","Borderline: test it"]:["v-ok","Likely resistant"]}
@@ -684,19 +688,20 @@ function drawH(){
  const sol=solvent(),L=solutes(),sel=L.find(p=>p.v===$("poly").value)||L[0],e=evalP(sel,sol),[c,t]=cls(e.red);
  $("red").textContent=f(e.red);$("verdict").className="verdict "+c;$("verdict").textContent=t;
  $("verdictText").textContent=S.goal==="resist"?"Solute resistance: you want R.E.D. well above 1, with the solvent point far outside the sphere.":"For dissolving you want R.E.D. below 1, with the solvent point inside the sphere.";
- $("kv").innerHTML=`<b>Solvent</b><span>${esc(sol.name)}</span><b>Solvent HSP</b><span>${e.s.map(x=>f(x,1)).join(", ")} MPa½</span><b>Solute</b><span>${esc(sel.name)}</span><b>Solute HSP, R₀</b><span>${sel.h.map(x=>f(x,1)).join(", ")}; R₀ ${f(sel.r0,1)}</span><b>Ra</b><span>${f(e.ra)} MPa½</span>${sol.note?`<b>Note</b><span>${esc(sol.note)}</span>`:""}`;
+ $("kv").innerHTML=`<b>Solvent</b><span>${esc(sol.name)}</span><b>Solvent HSP</b><span>${e.s.map(x=>fD(x,1)).join(", ")} ${dL()}</span><b>Solute</b><span>${esc(sel.name)}</span><b>Solute HSP, R₀</b><span>${sel.h.map(x=>fD(x,1)).join(", ")}; R₀ ${fD(sel.r0,1)}</span><b>Ra</b><span>${fD(e.ra)} ${dL()}</span>${sol.note?`<b>Note</b><span>${esc(sol.note)}</span>`:""}`;
  const b=bestRatio(sel);$("best").hidden=!b;
  if(b){const n1=solventByVal($("b1").value).name,n2=solventByVal($("b2").value).name;$("best").innerHTML=`${S.goal==="dissolve"?"Lowest":"Highest"} R.E.D. for this solute: <b>${b.i}% ${esc(n1)} / ${100-b.i}% ${esc(n2)}</b>, R.E.D. ${f(b.red)}. <button class="link" id="useBest">Use this ratio</button>`;$("useBest").onclick=()=>{$("b1v").value=b.i;$("b2v").value=100-b.i;drawH()}}
  const rows=L.map(p=>({p,e:evalP(p,sol)})).sort((a,b)=>S.goal==="resist"?b.e.red-a.e.red:a.e.red-b.e.red);
  $("rankTitle").textContent=S.goal==="resist"?"Most resistant solutes first for this solvent":"Solutes this solvent is most likely to dissolve, best first";
- $("rank").tBodies[0].innerHTML=rows.map(({p,e})=>{const[c2,t2]=cls(e.red);return`<tr${p===sel?' class="sel"':''}><td>${esc(p.name)}</td><td class="n">${f(e.ra)}</td><td class="n">${f(p.r0,1)}</td><td class="n">${f(e.red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
+ $("rank").tBodies[0].innerHTML=rows.map(({p,e})=>{const[c2,t2]=cls(e.red);return`<tr${p===sel?' class="sel"':''}><td>${esc(p.name)}</td><td class="n">${fD(e.ra)}</td><td class="n">${fD(p.r0,1)}</td><td class="n">${f(e.red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
  const sr=SOLV.map((r,i)=>({r,i,red:ra(sel.h,sh(r))/sel.r0})).sort((a,b)=>S.goal==="resist"?b.red-a.red:a.red-b.red);
  $("solvTitle").textContent=S.goal==="resist"?"Library solvents this solute resists best":"Library solvents for this solute, best match first";
- $("srank").tBodies[0].innerHTML=sr.map(({r,i,red})=>{const[c2,t2]=cls(red);return`<tr${S.mode==="single"&&sol.idx===i?' class="sel"':''}><td><button class="link" data-i="${i}">${esc(r[0])}</button></td><td class="n">${r[1]}, ${r[2]}, ${r[3]}</td><td class="n">${f(red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
+ $("srank").tBodies[0].innerHTML=sr.map(({r,i,red})=>{const[c2,t2]=cls(red);return`<tr${S.mode==="single"&&sol.idx===i?' class="sel"':''}><td><button class="link" data-i="${i}">${esc(r[0])}</button></td><td class="n">${sh(r).map(x=>fD(x,1)).join(", ")}</td><td class="n">${f(red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
  plot3d(sel,sol);save()}
 $("srank").onclick=ev=>{const b=ev.target.closest("button[data-i]");if(!b)return;S.mode="single";setPressed("mode","single");$("s1").value=b.dataset.i;drawCustom();bindH();showMode();drawH();$("hIn").scrollIntoView({block:"start"})};
 
-function plot3d(sel,sol){
+function plot3d(sel0,sol0){
+ const sel={...sel0,h:sel0.h.map(toD),r0:toD(sel0.r0)},sol={...sol0,pts:sol0.pts.map(q=>q.map(toD)),parts:sol0.parts.map(q=>({...q,h:q.h.map(toD)}))},shD=r=>sh(r).map(toD),KD=DK[PREF.D];
  const el=$("plot3d");if(!window.Plotly||el.offsetParent===null)return;
  const ink=cssc("--ink"),line=cssc("--line"),mute=cssc("--mute");
  const T=[],all=[];const ok=sel.h.every(Number.isFinite)&&sel.r0>0;
@@ -710,17 +715,17 @@ function plot3d(sel,sol){
  if(sp.length){T.push({type:"scatter3d",mode:"markers+text",x:sp.map(p=>p[0]),y:sp.map(p=>p[1]),z:sp.map(p=>p[2]),text:sp.map((p,i)=>sp.length>1?"Solvent set "+(i+1):"Solvent"),textposition:"top center",textfont:{color:ink,size:13},marker:{size:8,color:"#ffb400",line:{color:ink,width:1.5}},name:sol.name.length>40?sol.name.slice(0,38)+"...":sol.name,hovertemplate:"δD %{x:.1f}, δP %{y:.1f}, δH %{z:.1f}<extra></extra>"});sp.forEach(p=>all.push(p));
   if(ok)sp.forEach(p=>T.push({type:"scatter3d",mode:"lines",x:[sel.h[0],p[0]],y:[sel.h[1],p[1]],z:[sel.h[2],p[2]],line:{color:"#ffb400",width:4,dash:"dash"},hoverinfo:"skip",showlegend:false}))}
  if(!all.length)all.push([18,8,8]);
- const rg=k=>{const v=all.map(p=>p[k]);let lo=Math.min(...v),hi=Math.max(...v);const pad=k?3:1.5,mn=k?14:7;lo-=pad;hi+=pad;if(hi-lo<mn){const c=(hi+lo)/2;lo=c-mn/2;hi=c+mn/2}lo=Math.max(0,Math.floor(lo));hi=Math.ceil(hi);return[lo,hi]};
+ const rg=k=>{const v=all.map(p=>p[k]);let lo=Math.min(...v),hi=Math.max(...v);const pad=(k?3:1.5)*KD,mn=(k?14:7)*KD;lo-=pad;hi+=pad;if(hi-lo<mn){const c=(hi+lo)/2;lo=c-mn/2;hi=c+mn/2}lo=Math.max(0,Math.floor(lo));hi=Math.ceil(hi);return[lo,hi]};
  const rD=rg(0),rP=rg(1),rH=rg(2),inR=h=>h[0]>=rD[0]&&h[0]<=rD[1]&&h[1]>=rP[0]&&h[1]<=rP[1]&&h[2]>=rH[0]&&h[2]<=rH[1];
- if($("showLib").checked){const L=SOLV.filter(r=>inR(sh(r))),reds=L.map(r=>ra(sel.h,sh(r))/sel.r0);
-  if(L.length)T.splice(ok?2:0,0,{type:"scatter3d",mode:"markers",x:L.map(r=>r[1]),y:L.map(r=>r[2]),z:L.map(r=>r[3]),text:L.map(r=>r[0]),customdata:reds,marker:{size:4,color:reds.map(v=>v<1?"#0a9f50":mute),opacity:.9},name:"Nearby library solvents (green inside)",hovertemplate:"%{text}<br>R.E.D. %{customdata:.2f}<extra></extra>"})}
+ if($("showLib").checked){const L=SOLV.filter(r=>inR(shD(r))),reds=L.map(r=>ra(sel.h,shD(r))/sel.r0);
+  if(L.length)T.splice(ok?2:0,0,{type:"scatter3d",mode:"markers",x:L.map(r=>toD(r[1])),y:L.map(r=>toD(r[2])),z:L.map(r=>toD(r[3])),text:L.map(r=>r[0]),customdata:reds,marker:{size:4,color:reds.map(v=>v<1?"#0a9f50":mute),opacity:.9},name:"Nearby library solvents (green inside)",hovertemplate:"%{text}<br>R.E.D. %{customdata:.2f}<extra></extra>"})}
  const sx=2*(rD[1]-rD[0]),sy=rP[1]-rP[0],sz=rH[1]-rH[0],mx=Math.max(sx,sy,sz);
  const ax=(t,r)=>({title:{text:el.dataset.tfix==="2"?t:"",font:{size:15,color:ink}},range:r,gridcolor:line,zerolinecolor:line,linecolor:line,showbackground:false,tickfont:{color:mute},color:ink});
  Plotly.react(el,T,{paper_bgcolor:"rgba(0,0,0,0)",font:{family:FB(),color:ink,size:13},margin:{l:0,r:0,t:0,b:0},uirevision:"hsp",
   legend:{orientation:"h",x:0,y:1,yanchor:"top",bgcolor:"rgba(0,0,0,0)",font:{size:12}},hoverlabel:{font:{family:FB()}},
-  scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD (MPa½)",rD),yaxis:ax("δP (MPa½)",rP),zaxis:ax("δH (MPa½)",rH),camera:{eye:{x:1.5,y:1.5,z:.9}}}},
+  scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD ("+dL()+")",rD),yaxis:ax("δP ("+dL()+")",rP),zaxis:ax("δH ("+dL()+")",rH),camera:{eye:{x:1.5,y:1.5,z:.9}}}},
   {responsive:true,displaylogo:false,modeBarButtonsToRemove:["toImage"]});
- if(!el.dataset.tfix){el.dataset.tfix="1";const k=["x","y","z"].map(a=>"scene."+a+"axis.title.text"),t=["δD (MPa½)","δP (MPa½)","δH (MPa½)"];
+ if(!el.dataset.tfix){el.dataset.tfix="1";const k=["x","y","z"].map(a=>"scene."+a+"axis.title.text"),t=["δD","δP","δH"].map(x=>x+" ("+dL()+")");
   setTimeout(()=>{el.dataset.tfix="2";Plotly.relayout(el,Object.fromEntries(k.map((x,i)=>[x,t[i]]))).catch(()=>{})},600)}}
 
 function showMode(){["single","dual","des","il"].forEach(k=>$("m-"+k).hidden=S.mode!==k)}
@@ -817,24 +822,24 @@ function drawEst(){
  document.querySelectorAll("#eGroups div").forEach(d=>d.classList.toggle("on",+d.querySelector("input").value>0));
  $("eFormula").textContent=(EST.formula?EST.formula+", ":"")+(Number.isFinite(mw)?"M = "+f(mw,2)+" g/mol":"");
  const okV=r.Vf>0;
- $("eStat").innerHTML=okV?stats([[f(r.h[0],1),"δD (MPa½)"],[f(r.h[1],1),"δP (MPa½)"],[f(r.h[2],1),"δH (MPa½)"],[f(dt(r.h),1),"δ total from HSP"],[f(r.dF,1),"δ Fedors (Hildebrand)"],[f(r.V,1),"V (cm³/mol)"+(Vo?", from density":", Fedors")]]):stats([["n/a","Add at least one group"]]);
+ $("eStat").innerHTML=okV?stats([[fD(r.h[0],1),"δD ("+dL()+")"],[fD(r.h[1],1),"δP ("+dL()+")"],[fD(r.h[2],1),"δH ("+dL()+")"],[fD(dt(r.h),1),"δ total from HSP"],[fD(r.dF,1),"δ Fedors (Hildebrand)"],[f(r.V,1),"V (cm³/mol)"+(Vo?", from density":", Fedors")]]):stats([["n/a","Add at least one group"]]);
  const w=[...EST.warn];if(r.miss.length)w.push("No Hoftyzer and Van Krevelen value for "+r.miss.join(", ")+": counted as 0 in the affected parameter.");
  $("eWarn").innerHTML=w.map(x=>`<div class="warnbox">${esc(x)}</div>`).join("");
  const lib=Object.keys(SMI).find(k=>SMI[k]===EST.smiles),lr=lib&&(SOLV.find(s=>s[0]===lib)||SOLID.find(s=>s[0]===lib));
- $("eCompare").textContent=lr&&okV?`Measured values for ${lib} (Hansen 2007): ${lr[1]}, ${lr[2]}, ${lr[3]} MPa½, V ${lr[4]} cm³/mol. Ra between estimate and measured: ${f(ra(r.h,sh(lr)),1)} MPa½.`:"";
+ $("eCompare").textContent=lr&&okV?`Measured values for ${lib} (Hansen 2007): ${sh(lr).map(x=>fD(x,1)).join(", ")} ${dL()}, V ${lr[4]} cm³/mol. Ra between estimate and measured: ${fD(ra(r.h,sh(lr)),1)} ${dL()}.`:"";
  $("eTable").tBodies[0].innerHTML=r.rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]??""}</td><td class="n">${x[3]??""}</td><td class="n">${x[4]??""}</td><td class="n">${x[5]}</td></tr>`).join("")||`<tr><td colspan="6">No groups yet</td></tr>`;
  EST.res=okV?r:null;setR0();save()}
 function setR0(auto){const sel=$("eR0src");if(!sel.options.length)sel.innerHTML=POLY.map((p,i)=>`<option value="${i}">${esc(p[0].replace(/ \(.*\)$/,""))} (R₀ ${f(p[4],1)})</option>`).join("")+`<option value="own">My own measured value</option>`;
  const r=EST.res;if(sel.dataset.user!=="1"&&r&&r.h){let b=0,bd=1e9;POLY.forEach((p,i)=>{const d=ra(r.h,sh(p));if(d<bd){bd=d;b=i}});sel.value=String(b)}
- if(sel.value!=="own"){const p=POLY[+sel.value];$("eR0").value=f(p[4],1);$("eR0").readOnly=true;
-  $("eR0note").textContent=`R₀ cannot come from groups: it is fitted from solubility tests. As a stand-in, R₀ = ${f(p[4],1)} MPa½ is taken from ${p[0]} (Hansen 2007)${sel.dataset.user==="1"?"":", the library polymer closest in HSP to this compound"}. Replace it with your compound's own fitted R₀ by choosing "My own measured value".`}
+ if(sel.value!=="own"){const p=POLY[+sel.value];$("eR0").value=fDi(p[4]);$("eR0").readOnly=true;
+  $("eR0note").textContent=`R₀ cannot come from groups: it is fitted from solubility tests. As a stand-in, R₀ = ${fD(p[4],1)} ${dL()} is taken from ${p[0]} (Hansen 2007)${sel.dataset.user==="1"?"":", the library polymer closest in HSP to this compound"}. Replace it with your compound's own fitted R₀ by choosing "My own measured value".`}
  else{$("eR0").readOnly=false;$("eR0note").textContent="Enter the R₀ you fitted from your own solubility tests (Hansen 2007, chapter 1)."}}
 document.addEventListener("change",e=>{if(e.target.id==="eR0src"){e.target.dataset.user="1";setR0();save()}});
 function drawMine(){$("eMine").innerHTML=MINE.length?`<span class="lab" style="margin-top:10px">My compounds</span><div class="scroll"><table><thead><tr><th>Name</th><th>δD, δP, δH</th><th>V</th><th>R₀</th><th></th></tr></thead><tbody>${MINE.map((m,i)=>`<tr><td>${esc(m.name)}</td><td class="n">${m.h.map(x=>f(x,1)).join(", ")}</td><td class="n">${f(m.V,1)}</td><td class="n">${f(m.r0,1)}</td><td><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:""}
 $("eMine").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;MINE.splice(+b.dataset.del,1);saveMine();if(/^e/.test($("poly").value))$("poly").value="0";if(/^e/.test($("s1").value))$("s1").value="13";refreshLists()};
 function refreshLists(){fillPoly();fillSolventSelect($("s1"),"Custom solvent (enter values)");[1,2,3].forEach(k=>$("b"+k)&&fillSolventSelect($("b"+k)));fillDesLists();fillPair();drawMine();bindH();drawH();drawPair()}
 $("eSave").onclick=()=>{const r=EST.res;if(!r){$("eWarn").innerHTML=`<div class="warnbox">Nothing to save yet.</div>`;return}
- const name=($("eNameOut").value||"My compound").trim(),r0=num("eR0");MINE.push({name,h:r.h.map(x=>+x.toFixed(2)),V:+r.V.toFixed(1),r0:r0>0?r0:POLY[0][4],smiles:EST.smiles});saveMine();refreshLists();
+ const name=($("eNameOut").value||"My compound").trim(),r0=fromD(num("eR0"));MINE.push({name,h:r.h.map(x=>+x.toFixed(2)),V:+r.V.toFixed(1),r0:r0>0?r0:POLY[0][4],smiles:EST.smiles});saveMine();refreshLists();
  $("eSave").textContent="Saved";setTimeout(()=>$("eSave").textContent="Save to my compounds",1600)};
 $("eEx").innerHTML=`<option value="">Choose a compound...</option>`+Object.keys(SMI).map(k=>`<option>${esc(k)}</option>`).join("");
 $("eEx").onchange=()=>{const k=$("eEx").value;if(k){$("eRho").value="";runSmiles(SMI[k],k)}};
@@ -882,14 +887,14 @@ function lle(A,V1,V2,T){const k=(1/Math.sqrt(V1)+1/Math.sqrt(V2))**2,Tc=2*A/(R*k
 const ucst=(H,T)=>H.Tc>T?fT(H.Tc-273.15):"below "+fT(T-273.15);
 function drawPair(){const L=pairList(),a=L.find(c=>c.v===$("pa").value),b=L.find(c=>c.v===$("pb").value);if(!a||!b)return;
  const T=(Number.isFinite(fromT(num("pT")))?fromT(num("pT")):25)+273.15,al=num("pAl")>0?num("pAl"):0.6,Vp=num("pVp")>0?num("pVp"):100000,Va=a.kind==="polymer"?Vp:a.V,Vb=b.kind==="polymer"?Vp:b.V,d=ra(a.h,b.h);
- const one=(a.r0&&!b.r0)?{s:a,p:b}:(b.r0&&!a.r0)?{s:b,p:a}:null;let html="",note="";const st=[[f(d,2),"Ra (MPa½)"]];
+ const one=(a.r0&&!b.r0)?{s:a,p:b}:(b.r0&&!a.r0)?{s:b,p:a}:null;let html="",note="";const st=[[fD(d,2),"Ra ("+dL()+")"]];
  const H=lle(al*d*d/4,Va,Vb,T),Hi=lle((dt(a.h)-dt(b.h))**2,Va,Vb,T);
  if(a.v===b.v){html=`<span class="verdict v-warn">Choose two different compounds</span>`}
  else if(one){const red=d/one.s.r0,[c,t]=cls(red);html=`<span class="verdict ${c}">${t}</span>`;st.push([f(red),"R.E.D. in the "+one.s.name.split(" (")[0]+" sphere"]);note="One compound is a polymer with a Hansen sphere, so its R.E.D. decides. The verdict follows the goal chosen at the top (dissolve or solute resistance).";}
  else{html=H.mis?`<span class="verdict v-ok">Predicted miscible in all proportions at ${fT(T-273.15)}</span>`:`<span class="verdict v-bad">Predicted to split into two liquid phases at ${fT(T-273.15)}</span>`;
   note=(a.kind==="polymer"&&b.kind==="polymer"?"Two polymers: their large molar volumes make χc tiny, so only very close HSP pairs mix. ":"")+(a.kind==="solid"||b.kind==="solid"?"For a crystalline solid this describes mixing of its liquid (melt or subcooled) form; use the solid solubility tool on the Hildebrand page for how much dissolves. ":"")+"Hansen route: A = αRa²/4 in the Flory-Huggins critical condition. Hildebrand route: A = Δδ². Both predict only upper critical solution behaviour."+(a.name==="Water"||b.name==="Water"?" Water is a known outlier: treat this verdict with caution.":"");
   if(H.mis!==Hi.mis)note+=" The Hansen and Hildebrand routes disagree here. Because the methods conflict, test these components experimentally before relying on either result."}
- st.push([ucst(H,T),"Hansen UCST"],[f(H.chi,2)+" / "+f(H.chic,2),"χ / χc (Hansen, per V of A)"],[ucst(Hi,T),"Hildebrand UCST"],[f(Math.abs(dt(a.h)-dt(b.h)),1),"Δδ (MPa½)"]);
+ st.push([ucst(H,T),"Hansen UCST"],[f(H.chi,2)+" / "+f(H.chic,2),"χ / χc (Hansen, per V of A)"],[ucst(Hi,T),"Hildebrand UCST"],[fD(Math.abs(dt(a.h)-dt(b.h)),1),"Δδ ("+dL()+")"]);
  $("pVerdict").innerHTML=`<span class="lab">${esc(a.name)} with ${esc(b.name)}</span>`+html;$("pStat").innerHTML=stats(st);$("pNote").textContent=note;save()}
 fillPair();$("pa").value="s6";$("pb").value="s20";restore(["pa","pb","pT","pAl","pVp"]);
 document.querySelectorAll("#pIn input,#pIn select").forEach(el=>{el.oninput=drawPair;el.onchange=drawPair});
@@ -900,42 +905,42 @@ const hopt=k=>HSOL.map((r,i)=>r.kind===k?`<option value="${i}">${esc(r.name)}</o
 $("hp").innerHTML=`<optgroup label="Polymers">${hopt("polymer")}</optgroup><optgroup label="Crystalline solids">${hopt("solid")}</optgroup><optgroup label="Liquids (liquid-liquid)">${hopt("liquid")}</optgroup><option value="c">Custom solute (enter δ and V)</option>`;
 $("hs").innerHTML=opt(SOLV,"Custom solvent (enter δ and V)");$("hs").value="6";
 $("ss").innerHTML=opt(SOLID,"Custom solid");$("sv").innerHTML=opt(SOLV);$("sv").value="17";
-function fillSolid(){const v=$("ss").value;if(v==="c")return;const r=SOLID[+v];$("sTm").value=+toT(r[5]).toFixed(2);$("sH").value=r[6];$("sV").value=r[4];$("sd").value=f(dt(sh(r)),1)}
-function hCustom(){$("hpCustom").innerHTML=$("hp").value==="c"?`<div class="row"><div><label for="hpd">Solute δ (MPa½)</label><input id="hpd" type="number" step="0.1" value="20"></div><div><label for="hpv">Solute V (cm³/mol), blank for a polymer</label><input id="hpv" type="number" step="0.1" value="100"></div></div>`:"";
- $("hsCustom").innerHTML=$("hs").value==="c"?`<div class="row"><div><label for="hsd">Solvent δ (MPa½)</label><input id="hsd" type="number" step="0.1" value="19"></div><div><label for="hsv">V₁ (cm³/mol)</label><input id="hsv" type="number" step="0.1" value="100"></div></div>`:""}
+function fillSolid(){const v=$("ss").value;if(v==="c")return;const r=SOLID[+v];$("sTm").value=+toT(r[5]).toFixed(2);$("sH").value=r[6];$("sV").value=r[4];$("sd").value=fDi(dt(sh(r)))}
+function hCustom(){$("hpCustom").innerHTML=$("hp").value==="c"?`<div class="row"><div><label for="hpd">Solute δ (<span class="uD">${dL()}</span>)</label><input id="hpd" type="number" step="0.1" value="${dv(20)}"></div><div><label for="hpv">Solute V (cm³/mol), blank for a polymer</label><input id="hpv" type="number" step="0.1" value="100"></div></div>`:"";
+ $("hsCustom").innerHTML=$("hs").value==="c"?`<div class="row"><div><label for="hsd">Solvent δ (<span class="uD">${dL()}</span>)</label><input id="hsd" type="number" step="0.1" value="${dv(19)}"></div><div><label for="hsv">V₁ (cm³/mol)</label><input id="hsv" type="number" step="0.1" value="100"></div></div>`:""}
 const chiH=(V1,d1,d2,T)=>0.34+V1*(d1-d2)**2/(R*T);
 const chiHSP=(V1,h1,h2,T,a)=>a*V1*ra(h1,h2)**2/(4*R*T);
 function drawStrip(sd,okFn,selIdx){const svg=$("hstrip"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const lo=12,hi=50,X=v=>16+(v-lo)/(hi-lo)*(W-32),y0=H-34;
  let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2"/>`;
- for(let v=15;v<=50;v+=5)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y0}" y2="${y0+5}" stroke="var(--mute)"/><text x="${X(v)}" y="${y0+20}" font-size="13" text-anchor="middle" fill="var(--mute)">${v}</text>`;
- g+=`<text x="${W-16}" y="${H-2}" font-size="13" text-anchor="end" fill="var(--mute)">δ (MPa½)</text>`;
+ {const st=PREF.D==="cal"?2:5;for(let u=Math.ceil(toD(lo)/st)*st;u<=toD(hi)+1e-9;u+=st){const v=fromD(u);g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y0}" y2="${y0+5}" stroke="var(--mute)"/><text x="${X(v)}" y="${y0+20}" font-size="13" text-anchor="middle" fill="var(--mute)">${u}</text>`}}
+ g+=`<text x="${W-16}" y="${H-2}" font-size="13" text-anchor="end" fill="var(--mute)">δ (${dL()})</text>`;
  const pts=SOLV.map((r,i)=>({d:dt(sh(r)),i,ok:okFn(r)})).sort((a,b)=>a.d-b.d);let lastX=-99,lvl=0;
- pts.forEach(p=>{const x=X(p.d);lvl=x-lastX<9?(lvl+1)%4:0;lastX=x;g+=`<circle cx="${x}" cy="${y0-8-lvl*10}" r="4.5" fill="${p.ok?"var(--ok)":"var(--bg)"}" stroke="${p.i===selIdx?"#ffb400":"var(--mute)"}" stroke-width="${p.i===selIdx?3:1.5}"><title>${esc(SOLV[p.i][0])}: ${f(p.d,1)}</title></circle>`});
- if(Number.isFinite(sd)){const x=X(Math.min(hi,Math.max(lo,sd)));g+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--lnk)" stroke-width="3"/><text x="${x}" y="11" font-size="13" font-weight="700" text-anchor="${x>W-90?"end":x<90?"start":"middle"}" fill="var(--ink)">Solute ${f(sd,1)}</text>`}
+ pts.forEach(p=>{const x=X(p.d);lvl=x-lastX<9?(lvl+1)%4:0;lastX=x;g+=`<circle cx="${x}" cy="${y0-8-lvl*10}" r="4.5" fill="${p.ok?"var(--ok)":"var(--bg)"}" stroke="${p.i===selIdx?"#ffb400":"var(--mute)"}" stroke-width="${p.i===selIdx?3:1.5}"><title>${esc(SOLV[p.i][0])}: ${fD(p.d,1)}</title></circle>`});
+ if(Number.isFinite(sd)){const x=X(Math.min(hi,Math.max(lo,sd)));g+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--lnk)" stroke-width="3"/><text x="${x}" y="11" font-size="13" font-weight="700" text-anchor="${x>W-90?"end":x<90?"start":"middle"}" fill="var(--ink)">Solute ${fD(sd,1)}</text>`}
  svg.innerHTML=g}
 function drawHil(){const T=(Number.isFinite(fromT(num("hT")))?fromT(num("hT")):25)+273.15;
- const ps=$("hp").value==="c"?{name:"Custom solute",d:num("hpd"),V:num("hpv")>0?num("hpv"):null,kind:num("hpv")>0?"liquid":"polymer"}:{...HSOL[+$("hp").value]};if(ps.h)ps.d=dt(ps.h);
- const cs=$("hs").value==="c"?{name:"Custom solvent",d:num("hsd"),V:num("hsv")}:(r=>({name:r[0],h:sh(r),d:dt(sh(r)),V:r[4]}))(SOLV[+$("hs").value]);
+ const ps=$("hp").value==="c"?{name:"Custom solute",d:fromD(num("hpd")),V:num("hpv")>0?num("hpv"):null,kind:num("hpv")>0?"liquid":"polymer"}:{...HSOL[+$("hp").value]};if(ps.h)ps.d=dt(ps.h);
+ const cs=$("hs").value==="c"?{name:"Custom solvent",d:fromD(num("hsd")),V:num("hsv")}:(r=>({name:r[0],h:sh(r),d:dt(sh(r)),V:r[4]}))(SOLV[+$("hs").value]);
  const dd=Math.abs(ps.d-cs.d),c1=chiH(cs.V,cs.d,ps.d,T),c2=ps.h&&cs.h?chiHSP(cs.V,cs.h,ps.h,T,1):NaN,small=ps.kind!=="polymer";
  let okFn,ver;
  if(small){const k=(1/Math.sqrt(cs.V)+1/Math.sqrt(ps.V))**2,ddc=Math.sqrt(R*T*k/2),Tc=2*dd*dd/(R*k),mis=dd<ddc;
-  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(ddc,1),"Critical Δδ at this T"],[Tc>T?fT(Tc-273.15):"below "+fT(T-273.15),"Predicted UCST"],[f(c2),"χ (Hansen, α = 1)"]]);
+  $("hStat").innerHTML=stats([[fD(ps.d,1),"Solute δ ("+dL()+")"],[fD(cs.d,1),"Solvent δ ("+dL()+")"],[fD(dd,1),"Δδ ("+dL()+")"],[fD(ddc,1),"Critical Δδ at this T"],[Tc>T?fT(Tc-273.15):"below "+fT(T-273.15),"Predicted UCST"],[f(c2),"χ (Hansen, α = 1)"]]);
   ver=`<span class="verdict ${mis?"v-ok":"v-bad"}">${mis?"Δδ below critical: miscible in all proportions":"Δδ above critical: partly miscible"}</span>`+(ps.kind==="solid"?` <span class="hint">For a crystalline solid this is the mixing of its liquid form; use the solid solubility tool below for how much dissolves.</span>`:"");
   okFn=r=>Math.abs(dt(sh(r))-ps.d)<Math.sqrt(R*T*(1/Math.sqrt(r[4])+1/Math.sqrt(ps.V))**2/2);
   $("hHint").textContent="Dots are library solvents on the Hildebrand scale, filled when regular solution theory predicts full miscibility with this solute. Critical Δδ = (1/√V₁ + 1/√V₂)·√(RT/2), from the Flory-Huggins critical condition.";}
  else{const c3=ps.h&&cs.h?chiHSP(cs.V,cs.h,ps.h,T,0.6):NaN,ok=c1<0.5,okH=Number.isFinite(c2)?c2<0.5:null;
-  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(c1),"χ (Hildebrand)"],[f(c2),"χ (Hansen, α = 1)"],[f(c3),"χ (Hansen, α = 0.6)"]]);
+  $("hStat").innerHTML=stats([[fD(ps.d,1),"Solute δ ("+dL()+")"],[fD(cs.d,1),"Solvent δ ("+dL()+")"],[fD(dd,1),"Δδ ("+dL()+")"],[f(c1),"χ (Hildebrand)"],[f(c2),"χ (Hansen, α = 1)"],[f(c3),"χ (Hansen, α = 0.6)"]]);
   ver=`<span class="verdict ${ok?"v-ok":"v-bad"}">${ok?"χ below 0.5: likely miscible":"χ above 0.5: likely not miscible"}</span> `+(okH!==null&&okH!==ok?`<span class="hint">The Hansen χ disagrees, which usually means polar or hydrogen bonding forces matter here. Because the methods conflict, test these components experimentally before relying on either result.</span>`:"");
   okFn=r=>chiH(r[4],dt(sh(r)),ps.d,T)<0.5;
   $("hHint").textContent="Dots are library solvents on the Hildebrand scale, filled when χ is below 0.5 with this polymer. χ (Hildebrand) = 0.34 + V₁(δ₁ − δ₂)²/RT. χ (Hansen) = αV₁Ra²/4RT with α = 1 (Hansen 2007) and α = 0.6 (Lindvig et al. 2002).";}
  $("hVerdict").innerHTML=ver;
  const rows=SOLV.map((r,i)=>{const d=dt(sh(r));return{r,i,d,dd:Math.abs(d-ps.d),c1:chiH(r[4],d,ps.d,T),c2:ps.h?chiHSP(r[4],sh(r),ps.h,T,1):NaN}}).sort((a,b)=>a.dd-b.dd);
- $("hrank").tBodies[0].innerHTML=rows.map(o=>`<tr${$("hs").value===String(o.i)?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.d,1)}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.c1)}</td><td class="n">${f(o.c2)}</td></tr>`).join("");
+ $("hrank").tBodies[0].innerHTML=rows.map(o=>`<tr${$("hs").value===String(o.i)?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${fD(o.d,1)}</td><td class="n">${fD(o.dd,1)}</td><td class="n">${f(o.c1)}</td><td class="n">${f(o.c2)}</td></tr>`).join("");
  drawStrip(ps.d,okFn,$("hs").value==="c"?-1:+$("hs").value);
- const Ts=(Number.isFinite(fromT(num("sT")))?fromT(num("sT")):25)+273.15,Tm=fromT(num("sTm"))+273.15,dH=num("sH"),V2=num("sV"),d2=num("sd"),sr=SOLV[+$("sv").value];
+ const Ts=(Number.isFinite(fromT(num("sT")))?fromT(num("sT")):25)+273.15,Tm=fromT(num("sTm"))+273.15,dH=num("sH"),V2=num("sV"),d2=fromD(num("sd")),sr=SOLV[+$("sv").value];
  const sol=xsolid(Ts,Tm,dH,V2,d2,sr[4],dt(sh(sr)));
  $("sStat").innerHTML=stats([[f(sol.xi,3),"Ideal x₂"],[f(sol.x,3),"Regular solution x₂"],[f(sol.g,2),"Activity coefficient γ₂"],[f(sol.x*100,1)+"%","Mole percent dissolved"]]);
- $("sNote").textContent=Ts>=Tm?"The temperature is at or above the melting point, so the solute is a liquid and the ideal solubility is 1.":"Solvent δ "+f(dt(sh(sr)),1)+" MPa½, V₁ "+sr[4]+" cm³/mol. Check: naphthalene in benzene at 25 °C is about x₂ = 0.30 by experiment (Prausnitz et al. 1999).";
+ $("sNote").textContent=Ts>=Tm?"The temperature is at or above the melting point, so the solute is a liquid and the ideal solubility is 1.":"Solvent δ "+fD(dt(sh(sr)),1)+" "+dL()+", V₁ "+sr[4]+" cm³/mol. Check: naphthalene in benzene at 25 °C is about x₂ = 0.30 by experiment (Prausnitz et al. 1999).";
  const sl=SOLV.map((r,i)=>{const o=xsolid(Ts,Tm,dH,V2,d2,r[4],dt(sh(r)));return{r,i,dd:Math.abs(dt(sh(r))-d2),x:o.x,sh:o.x/o.xi}}).sort((a,b)=>b.x-a.x);
  $("srank2").tBodies[0].innerHTML=sl.map(o=>`<tr${+$("sv").value===o.i?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.x,4)}</td><td><div class="bar" title="${f(o.sh*100,0)}%"><i class="v-ok" style="width:${Math.max(0,Math.min(100,o.sh*100))}%"></i></div></td></tr>`).join("");
  const vT=(Number.isFinite(fromT(num("vT")))?fromT(num("vT")):25)+273.15,vd=Math.sqrt((num("vH")*1000-R*vT)/num("vV"));
@@ -966,9 +971,9 @@ function drawR(){const i1=+$("r1").value,i2=+$("r2").value,pxy=S.rType==="pxy",T
   :[[f(toT(cur.T),1),"Bubble temperature ("+tL()+")"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(toT(pts[100].T),1)+" / "+f(toT(pts[0].T),1),"Pure boiling points ("+tL()+")"]]);
  const a=SOLV[i1],b=SOLV[i2],TK=(pxy?Tc:cur.T)+273.15,Ai=(dt(sh(a))-dt(sh(b)))**2,H=lle(0.6*ra(sh(a),sh(b))**2/4,a[4],b[4],TK),Hi=lle(Ai,a[4],b[4],TK);
  $("rMis").innerHTML=i1===i2?`<span class="verdict v-warn">Choose two different liquids</span>`:`<span class="verdict ${H.mis?"v-ok":"v-bad"}">Hansen: ${H.mis?"miscible in all proportions":"two liquid phases predicted"}</span><span class="verdict ${Hi.mis?"v-ok":"v-bad"}">Regular solution: ${Hi.mis?"miscible in all proportions":"two liquid phases predicted"}</span>`;
- $("rMisStat").innerHTML=stats([[f(ra(sh(a),sh(b)),1),"Ra (MPa½)"],[f(Math.sqrt(Ai),1),"Δδ (MPa½)"],[ucst(H,TK),"Hansen UCST"],[ucst(Hi,TK),"Regular solution UCST"]]);
+ $("rMisStat").innerHTML=stats([[fD(ra(sh(a),sh(b)),1),"Ra ("+dL()+")"],[fD(Math.sqrt(Ai),1),"Δδ ("+dL()+")"],[ucst(H,TK),"Hansen UCST"],[ucst(Hi,TK),"Regular solution UCST"]]);
  $("rMisNote").textContent="Raoult's law itself always assumes one liquid phase. These verdicts use the Flory-Huggins critical condition with the Hansen distance (α = 0.6) or the Hildebrand Δδ, at "+fT(TK-273.15)+". "+(a[0]==="Water"||b[0]==="Water"?"Water mixtures are a known weak point of both routes. ":"")+(S.rModel==="ideal"&&!H.mis?"Because a split is predicted, the ideal diagram may not describe this pair. ":"")+(i1!==i2&&H.mis!==Hi.mis?"The Hansen and regular solution verdicts disagree."+" Because the methods conflict, test these components experimentally before relying on either result.":"");
- $("rNote").textContent=(az!==null?"Azeotrope predicted near x₁ = "+f(az,2)+". ":"")+(S.rModel==="reg"?"Regular solution: δ₁ = "+f(dt(sh(a)),1)+", δ₂ = "+f(dt(sh(b)),1)+" MPa½.":"Ideal solution: every γ = 1.");
+ $("rNote").textContent=(az!==null?"Azeotrope predicted near x₁ = "+f(az,2)+". ":"")+(S.rModel==="reg"?"Regular solution: δ₁ = "+fD(dt(sh(a)),1)+", δ₂ = "+fD(dt(sh(b)),1)+" "+dL()+".":"Ideal solution: every γ = 1.");
  const lT=fromT(num("lT")),lx=Math.min(1,Math.max(0,num("lx"))),li=+$("lv").value,P0=psat(li,lT);
  $("lStat").innerHTML=stats([[f(toP(P0),pd(2)),"Pure solvent P* ("+pL()+")"],[f(toP((1-lx)*P0),pd(2)),"Solution P ("+pL()+")"],[f(toP(lx*P0),pd(3)),"Lowering ΔP ("+pL()+")"]]);
  const svg=$("rfig"),W=svg.clientWidth,Hh=svg.clientHeight;if(!W){save();return}
@@ -978,7 +983,7 @@ function drawR(){const i1=+$("r1").value,i2=+$("r2").value,pxy=S.rType==="pxy",T
  const sp=S.rModel==="reg"&&pxy&&i1!==i2?spinodal(Ai,a[4],b[4],Tc+273.15):null;
  if(sp)g+=`<rect x="${X(sp[0])}" y="${m.t}" width="${Math.max(2,X(sp[1])-X(sp[0]))}" height="${Hh-m.t-m.b}" fill="var(--bad)" fill-opacity=".14"/><text x="${(X(sp[0])+X(sp[1]))/2}" y="${m.t+18}" font-size="13" text-anchor="middle" fill="var(--bad)" font-weight="700" paint-order="stroke" stroke="var(--bg)" stroke-width="4">Two liquid phases</text>`;
  for(let k=0;k<=5;k++){const v=k/5;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${Hh-m.b+18}" font-size="13" text-anchor="middle" fill="var(--mute)">${v.toFixed(1)}</text>`}
- const step=(hi-lo)/5;for(let k=0;k<=5;k++){const v=lo+k*step;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="var(--mute)">${v.toFixed(hi-lo<10?1:0)}</text>`}
+ const step=(hi-lo)/5;let td=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step))));const tk=[0,1,2,3,4,5].map(k=>lo+k*step);while(td<5&&(new Set(tk.map(v=>v.toFixed(td))).size<6||tk.some(v=>Math.abs(+v.toFixed(td)-v)>step*0.1)))td++;for(let k=0;k<=5;k++){const v=lo+k*step;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="var(--mute)">${v.toFixed(td)}</text>`}
  g+=`<text x="${(W+m.l)/2}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="var(--mute)">Mole fraction of ${esc(n1)} (x₁ or y₁)</text><text x="14" y="${m.t}" font-size="13" fill="var(--mute)" transform="rotate(-90 14 ${m.t})" text-anchor="end">${pxy?"P ("+pL()+")":"T ("+tL()+")"}</text>`;
  const pl=xs=>pts.map((p,k)=>`${X(xs(p,k))},${Y(pv(p))}`).join(" ");
  g+=`<polyline points="${pl((p,k)=>k/100)}" fill="none" stroke="var(--lnk)" stroke-width="3"/><polyline points="${pl(p=>p.y)}" fill="none" stroke="#ffb400" stroke-width="3"/>`;
@@ -993,7 +998,7 @@ document.querySelectorAll("#v-raoult input,#v-raoult select").forEach(el=>{el.on
 
 /* ---------- Library ---------- */
 const tb=r=>{const a=ANT[r[0]];return a?a[1]/(a[0]-Math.log10(760))-a[2]:NaN};
-const LIB={lsol:SOLV.map(r=>[r[0],r[1],r[2],r[3],f(dt(sh(r)),1),r[4],f(tb(r),1),SMI[r[0]]||""]),lpol:POLY.map(r=>[...r]),lsld:SOLID.map(r=>[r[0],r[1]+", "+r[2]+", "+r[3],f(dt(sh(r)),1),r[5],r[6]]),lgrp:GK.map(k=>[G[k][0],G[k][1]??"",G[k][2]??"",G[k][3]??"",G[k][4],G[k][5]])};
+let LIB;function buildLib(){const g=v=>PREF.D==="MPa"?v:fD(v,1);LIB={lsol:SOLV.map(r=>[r[0],g(r[1]),g(r[2]),g(r[3]),fD(dt(sh(r)),1),r[4],f(tb(r),1),SMI[r[0]]||""]),lpol:POLY.map(r=>[r[0],g(r[1]),g(r[2]),g(r[3]),g(r[4])]),lsld:SOLID.map(r=>[r[0],[r[1],r[2],r[3]].map(g).join(", "),fD(dt(sh(r)),1),r[5],r[6]]),lgrp:GK.map(k=>[G[k][0],G[k][1]??"",G[k][2]??"",G[k][3]??"",G[k][4],G[k][5]])};}buildLib();
 function drawLib(){const q=$("q").value.trim().toLowerCase();Object.entries(LIB).forEach(([id,rows])=>{$(id).tBodies[0].innerHTML=rows.filter(r=>!q||String(r[0]).toLowerCase().includes(q)).map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${esc(c==="n/a"?"":c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${rows[0].length}">No match</td></tr>`})}
 $("q").oninput=drawLib;
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const id=b.dataset.copy,head=[...$(id).tHead.rows[0].cells].map(c=>c.textContent),csv=[head,...LIB[id]].map(r=>r.map(c=>/[",]/.test(String(c))?`"${String(c).replace(/"/g,'""')}"`:c).join(",")).join("\n");try{await navigator.clipboard.writeText(csv);b.textContent="Copied"}catch(e){b.textContent="Copy not allowed here"}setTimeout(()=>b.textContent="Copy as CSV",1800)});
@@ -1022,7 +1027,7 @@ function drawSum(){
  const hpN=$("hp").selectedOptions[0]?.textContent||"",hsN=$("hs").selectedOptions[0]?.textContent||"";
  const r1=$("r1").selectedOptions[0]?.textContent||"",r2=$("r2").selectedOptions[0]?.textContent||"";
  const paN=$("pa").selectedOptions[0]?.textContent||"",pbN=$("pb").selectedOptions[0]?.textContent||"";
- const hk=hilS.find(x=>/χ \(Hildebrand\)|Δδ \(MPa½\)/.test(x[1]||""))||["",""];
+ const hk=hilS.find(x=>/χ \(Hildebrand\)|Δδ \(/.test(x[1]||""))||["",""];
  const rows=[
   ["Hansen","#hansen",goal,`${kv["Solute"]||""} in ${kv["Solvent"]||""}`,`R.E.D. ${$("red").textContent}`,pill($("verdict"))],
   ["Hansen pair check","#hansen","Do the two compounds mix?",`${paN} with ${pbN}`,pS[1]?`${pS[1][0]} ${pS[1][1]}`:(pS[0]?`${pS[0][0]} ${pS[0][1]}`:""),pill(pV)],
@@ -1038,7 +1043,7 @@ function drawSum(){
  const top=[...$("srank").tBodies[0].rows].slice(0,5).map(r=>`<span>${esc(r.cells[0].textContent)}</span><span>${esc(r.cells[2].textContent)}</span>`).join("");
  const est=$("eStat").children.length?`<p class="sub">Last HSP estimate from structure: ${esc($("eTitle").textContent)}</p><div class="stat">${[...$("eStat").children].slice(0,3).map(d=>d.outerHTML).join("")}</div>`:"";
  $("sumH").innerHTML=`<h3><a href="#hansen">Hansen</a></h3><p class="hint">${esc(kv["Solute"]||"")} in ${esc(kv["Solvent"]||"")}</p><div class="big" style="font-size:56px">${esc($("red").textContent)}</div>${pill($("verdict"))}
-  <div class="mini" style="margin-top:12px"><span>Ra (MPa½)</span><span>${esc((kv["Ra"]||"").replace(" MPa½",""))}</span><span>Solvent δD, δP, δH</span><span>${esc((kv["Solvent HSP"]||"").replace(" MPa½",""))}</span><span>Solute HSP; R₀</span><span>${esc(kv["Solute HSP, R₀"]||"")}</span></div>
+  <div class="mini" style="margin-top:12px"><span>Ra (${dL()})</span><span>${esc((kv["Ra"]||"").replace(" "+dL(),""))}</span><span>Solvent δD, δP, δH</span><span>${esc((kv["Solvent HSP"]||"").replace(" "+dL(),""))}</span><span>Solute HSP; R₀</span><span>${esc(kv["Solute HSP, R₀"]||"")}</span></div>
   <p class="sub">${esc($("solvTitle").textContent)}: top 5 by R.E.D.</p><div class="mini">${top}</div>
   <p class="sub">Pair check: ${esc(paN)} with ${esc(pbN)}</p>${pill(pV)}<div class="stat">${[...$("pStat").children].slice(0,3).map(d=>d.outerHTML).join("")}</div>${est}`;
  $("sumHil").innerHTML=`<h3><a href="#hildebrand">Hildebrand</a></h3><p class="hint">${esc(hpN)} in ${esc(hsN)}</p>${pill(hilV)}<div class="stat">${$("hStat").innerHTML}</div>
@@ -1082,18 +1087,20 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]");if(
 
 /* ---------- Settings ---------- */
 const TIDS=["pT","hT","sT","sTm","vT","rT","lT"];
+const DID=()=>[...document.querySelectorAll("input[type=number]")].map(e=>e.id).filter(i=>/^(sc|pc|i1|i2|d[ABC])[dph]$|^pcx$|^hpd$|^hsd$|^sd$|^eR0$/.test(i));
 function savePref(){try{localStorage.setItem("solhub-prefs",JSON.stringify(PREF))}catch(e){}}
 function applyTheme(){const r=document.documentElement;if(PREF.theme==="light"||PREF.theme==="dark")r.dataset.theme=PREF.theme;else delete r.dataset.theme}
-function showPref(){setPressed("setTheme",PREF.theme);setPressed("setT",PREF.T);setPressed("setP",PREF.P);document.querySelectorAll(".uT").forEach(e=>e.textContent=tL());document.querySelectorAll(".uP").forEach(e=>e.textContent=pL())}
+function showPref(){setPressed("setTheme",PREF.theme);setPressed("setT",PREF.T);setPressed("setP",PREF.P);setPressed("setD",PREF.D);document.querySelectorAll(".uD").forEach(e=>e.textContent=dL());document.querySelectorAll(".uT").forEach(e=>e.textContent=tL());document.querySelectorAll(".uP").forEach(e=>e.textContent=pL())}
 const nice=v=>String(+v.toFixed(Math.abs(v)<10?3:2));
-function setUnits(T,P){const oldT=TIDS.map(i=>$(i)?fromT(num(i)):NaN),oldP=$("rP")?fromP(num("rP")):NaN;if(T)PREF.T=T;if(P)PREF.P=P;
+function setUnits(T,P,D){const oldT=TIDS.map(i=>$(i)?fromT(num(i)):NaN),oldP=$("rP")?fromP(num("rP")):NaN,dids=DID(),oldD=dids.map(i=>fromD(num(i)));if(T)PREF.T=T;if(P)PREF.P=P;if(D)PREF.D=D;dids.forEach((i,k)=>{if(Number.isFinite(oldD[k]))$(i).value=+toD(oldD[k]).toFixed(2)});buildLib();drawLib();try{drawEst()}catch(e){}
  TIDS.forEach((i,k)=>{if($(i)&&Number.isFinite(oldT[k]))$(i).value=nice(toT(oldT[k]))});if(Number.isFinite(oldP))$("rP").value=nice(toP(oldP));
  savePref();showPref();save();redraw()}
 document.querySelectorAll("#setTheme button").forEach(b=>b.onclick=()=>{PREF.theme=b.dataset.v;applyTheme();savePref();showPref()});
 document.querySelectorAll("#setT button").forEach(b=>b.onclick=()=>setUnits(b.dataset.v,null));
 document.querySelectorAll("#setP button").forEach(b=>b.onclick=()=>setUnits(null,b.dataset.v));
-$("setReset").onclick=()=>{PREF.theme="device";applyTheme();setUnits("C","kPa")};
-if(FRESH&&(PREF.T!=="C"||PREF.P!=="kPa")){const t=PREF.T,pu=PREF.P;PREF.T="C";PREF.P="kPa";setUnits(t,pu);fillSolid();drawHil()}
+document.querySelectorAll("#setD button").forEach(b=>b.onclick=()=>setUnits(null,null,b.dataset.v));
+$("setReset").onclick=()=>{PREF.theme="device";applyTheme();setUnits("C","kPa","MPa")};
+if(FRESH){TIDS.forEach(i=>{if(i!=="sTm"&&$(i)){const c=num(i);if(Number.isFinite(c))$(i).value=nice(toT(c))}});if($("rP")){const k=num("rP");if(Number.isFinite(k))$("rP").value=nice(toP(k))}fillSolid();save()}
 applyTheme();showPref();
 
 /* ---------- Routing ---------- */
