@@ -595,7 +595,7 @@ summary{cursor:pointer}
 </main>
 
 <footer class="band"><div class="wrap">
-<p>Created by Odianosen I. Ewah. Free for students and researchers.</p>
+<p>Created by Odianosen I. Ewah. Free for students and researchers.</p> <p>Independent educational tool. Not affiliated with or endorsed by the authors of Hansen Solubility Parameters or HSPiP.</p>
 <p>A screening tool: predictions guide which experiments to run and do not replace them. <a href="#method">Method and sources</a></p>
 </div></footer>
 
@@ -731,7 +731,7 @@ function plot3d(sel0,sol0){
  const ax=(t,r)=>({title:{text:el.dataset.tfix==="2"?t:"",font:{size:15,color:ink}},range:r,gridcolor:line,zerolinecolor:line,linecolor:line,showbackground:false,tickfont:{color:mute},color:ink});
  Plotly.react(el,T,{paper_bgcolor:"rgba(0,0,0,0)",font:{family:FB(),color:ink,size:13},margin:{l:0,r:0,t:0,b:0},uirevision:"hsp",
   legend:{orientation:"h",x:0,y:1,yanchor:"top",bgcolor:"rgba(0,0,0,0)",font:{size:12}},hoverlabel:{font:{family:FB()}},
-  scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD ("+dL()+")",rD),yaxis:ax("δP ("+dL()+")",rP),zaxis:ax("δH ("+dL()+")",rH),camera:{eye:{x:1.5,y:1.5,z:.9}}}},
+  scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD ("+dL()+")",rD),yaxis:ax("δP ("+dL()+")",rP),zaxis:ax("δH ("+dL()+")",rH),camera:{eye:{x:1.83,y:1.83,z:1.1}}}},
   {responsive:true,displaylogo:false,modeBarButtonsToRemove:["toImage"]});
  if(!el.dataset.tfix){el.dataset.tfix="1";const k=["x","y","z"].map(a=>"scene."+a+"axis.title.text"),t=["δD","δP","δH"].map(x=>x+" ("+dL()+")");
   setTimeout(()=>{el.dataset.tfix="2";Plotly.relayout(el,Object.fromEntries(k.map((x,i)=>[x,t[i]]))).catch(()=>{})},600)}}
