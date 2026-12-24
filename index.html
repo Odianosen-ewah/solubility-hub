@@ -821,16 +821,20 @@ $("eUseDraw").onclick=()=>{if(!jsmeApp)return;const s=jsmeApp.smiles();if(!s){$(
 // Name or formula: library match first, then PubChem
 let asking=false;
 const PC="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/";
-async function pcProps(path){for(const props of ["SMILES,Title,MolecularFormula","IsomericSMILES,Title,MolecularFormula"]){const r=await fetch(PC+path+"/property/"+props+"/JSON");if(r.status===404)return null;if(!r.ok)continue;const j=await r.json(),p=j?.PropertyTable?.Properties?.[0];if(p)return p}return null}
+class Busy extends Error{}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function pcGet(url){for(let k=0;k<4;k++){let r;try{r=await fetch(url)}catch(e){if(k===3)throw e;await wait(800*(k+1));continue}
+  if(r.status===503||r.status===429||r.status===504){if(k===3)throw new Busy();await wait(1000*(k+1));continue}return r}}
+async function pcProps(path){for(const props of ["SMILES,Title,MolecularFormula","IsomericSMILES,Title,MolecularFormula"]){const r=await pcGet(PC+path+"/property/"+props+"/JSON");if(r.status===404)return null;if(!r.ok)continue;const j=await r.json(),p=j?.PropertyTable?.Properties?.[0];if(p)return p}return null}
 async function lookup(text){const msg=$("eAskMsg");if(asking)return;asking=true;msg.textContent="Looking up "+text+" in PubChem...";
  try{const isF=/^([A-Z][a-z]?\d*)+$/.test(text)&&/\d/.test(text);let p=null,many=0;
-  if(isF){const r=await fetch(PC+"fastformula/"+encodeURIComponent(text)+"/cids/JSON");if(r.ok){const ids=(await r.json())?.IdentifierList?.CID||[];many=ids.length;if(ids.length)p=await pcProps("cid/"+ids[0])}}
+  if(isF){const r=await pcGet(PC+"fastformula/"+encodeURIComponent(text)+"/cids/JSON");if(r.ok){const ids=(await r.json())?.IdentifierList?.CID||[];many=ids.length;if(ids.length)p=await pcProps("cid/"+ids[0])}}
   if(!p&&!isF)p=await pcProps("name/"+encodeURIComponent(text));
   if(!p){msg.textContent="PubChem found no compound for "+text+". Try another name, a SMILES or the drawing tab.";return}
   const smi=String(p.SMILES||p.IsomericSMILES||p.CanonicalSMILES||p.ConnectivitySMILES||"").replace(/[@\/\\]/g,""),name=String(p.Title||text);
   const ok=smi&&runSmiles(smi,name);
   msg.textContent="PubChem: "+name+" ("+String(p.MolecularFormula||"")+"), SMILES "+smi+". "+(isF&&many>1?"This formula matches "+many+" PubChem compounds; the first was used, so check it is the isomer you mean. ":"")+(ok?"Check the structure before relying on it.":"The SMILES could not be read here; try the drawing tab.")}
- catch(e){msg.textContent="PubChem could not be reached. Check your connection, or enter a SMILES or draw the structure."}
+ catch(e){msg.textContent=e instanceof Busy?"PubChem is busy right now. Please try again in a moment, or enter a SMILES or draw the structure.":"PubChem could not be reached. Check your connection, or enter a SMILES or draw the structure."}
  finally{asking=false}}
 $("eAsk").onclick=()=>{const t=$("eName").value.trim();if(!t)return;const m=libMatch(t);if(m){runSmiles(m.smiles,m.name);$("eAskMsg").textContent="Found in the library: "+m.name+".";return}lookup(t)};
 $("eName").onkeydown=e=>{if(e.key==="Enter")$("eAsk").click()};
