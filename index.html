@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solubility Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1522);--ink:light-dark(#142033,#e6ecf5);--mute:light-dark(#5a6778,#9aa7ba);
+--blue:#0033a0;--blue2:light-dark(#e8eefb,#16233a);--line:light-dark(#d5dce7,#2a3a55);--card:light-dark(#f6f8fc,#121d2f);
+--amber:#ffb400;--ok:light-dark(#0a7f3f,#3fcf7f);--warn:light-dark(#a86a00,#f2b13a);--bad:light-dark(#c0262d,#ff6b70);--lnk:light-dark(#0033a0,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}h3{font-size:19px;margin:0 0 10px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff;padding-block:12px 0}
+.navrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.brand{font:800 22px Manrope,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand svg{flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px}
+nav a{flex:none;color:#dfe7fb;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px 10px 0 0;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:#fff;background:#ffffff1a}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.hero{background:var(--blue);color:#fff;padding-top:18px}
+.hero p{max-width:74ch;font-size:17px;color:#dfe7fb;margin-top:10px}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jumps button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff66;background:transparent;color:#fff;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.jumps button:hover{background:#ffffff1a}
+.view[hidden]{display:none}
+.pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.pdfbtn{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--amber);color:#142033;font:700 15px "Source Sans 3",sans-serif;cursor:pointer}
+.pdfbtn:disabled{opacity:.7;cursor:progress}.pdfmsg{color:#dfe7fb;font-size:15px}
+.cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.cmp th{font-size:14px;color:var(--mute);font-weight:600}
+.sumcol h3 a{color:inherit}.sumcol .stat{margin:8px 0}.sumcol .sub{font:700 15px "Source Sans 3",sans-serif;margin:14px 0 4px;color:var(--ink)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.mini span:nth-child(2n){font-variant-numeric:tabular-nums;font-weight:700}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:960px){.tool,.two,.three{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.alt{background:var(--card)}.alt .panel{background:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.seg button{flex:1 1 40%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.seg.four button{flex:1 1 22%}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,.drop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+label,.lab{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto;min-height:auto;margin-right:6px}input[type=range]{padding:0;border:0;background:none}
+.check{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-bottom:10px}
+.inl{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.inl>*{flex:1 1 160px}.inl>.btn{flex:0 0 auto}
+.comp{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 8px}
+.sum{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:start}
+@media(max-width:560px){.sum{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(54px,8vw,84px)/1 Manrope,sans-serif;margin:4px 0 8px}
+.verdict{display:inline-block;font-weight:700;padding:4px 10px;border-radius:999px;font-size:15px;margin:0 4px 4px 0;color:light-dark(#fff,#0d1522)}
+.v-ok{background:var(--ok)}.v-warn{background:var(--warn)}.v-bad{background:var(--bad)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:15px}.kv b{font-weight:600;color:var(--mute)}
+.plot{height:clamp(360px,52vw,520px);margin-top:16px;position:relative}
+.plot .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.best{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--blue2);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbox{max-height:520px;overflow:auto}
+.bar{height:8px;border-radius:4px;background:var(--blue2);overflow:hidden;min-width:50px}.bar i{display:block;height:100%}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--lnk);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.btn.solid{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn:disabled{opacity:.5;cursor:default}
+.link{border:0;background:none;padding:0;font:inherit;color:var(--lnk);text-decoration:underline;cursor:pointer;text-align:left}
+tr.sel td{font-weight:700;background:var(--blue2)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
+.stat div{background:var(--blue2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:800 26px/1.1 Manrope,sans-serif}.stat span{font-size:14px;color:var(--mute)}
+.fig{position:relative;height:clamp(300px,40vw,420px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.strip{position:relative;height:150px}.strip>svg{position:absolute;inset:0;width:100%;height:100%}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.eq{font:600 17px "Source Sans 3",sans-serif;background:var(--blue2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0}
+ol.src li{margin-bottom:8px}a{color:var(--lnk)}
+ul.lim{margin:0;padding-left:20px}ul.lim li{margin-bottom:8px}
+.limits h2{margin-bottom:14px}
+footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.mt{margin-top:24px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.groups div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+.groups div.on{border-color:var(--lnk);background:var(--blue2)}
+.groups label{font-size:13px;margin-bottom:2px;color:var(--ink)}
+.groups input{min-height:36px;padding:4px 8px}
+summary{cursor:pointer}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mute);min-height:120px;display:grid;place-items:center;gap:8px}
+.drop.over{border-color:var(--amber)}
+.drop img{max-width:100%;max-height:220px;border-radius:8px;background:#fff}
+#jsmeBox{min-height:360px;background:#fff;color:#142033;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.warnbox{border-left:4px solid var(--warn);padding:6px 10px;background:var(--blue2);border-radius:6px;font-size:15px;margin:8px 0}
+.tabpane[hidden]{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap navrow">
+<a class="brand" href="#hansen"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#ffffff" fill-opacity=".18" stroke="#fff" stroke-width="2"/><ellipse cx="15" cy="15" rx="12" ry="4.5" fill="none" stroke="#fff" stroke-opacity=".6"/><circle cx="21" cy="9" r="3.2" fill="#ffb400"/></svg>Solubility Hub</a>
+<nav id="nav" aria-label="Sections">
+<a href="#hansen" data-v="hansen">Hansen</a>
+<a href="#hildebrand" data-v="hildebrand">Hildebrand</a>
+<a href="#raoult" data-v="raoult">Raoult's law</a>
+<a href="#summary" data-v="summary">Summary</a>
+<a href="#library" data-v="library">Data library</a>
+<a href="#method" data-v="method">Method and sources</a>
+</nav>
+</div></header>
+
+<main id="main">
+
+<!-- SUMMARY -->
+<section class="view" id="v-summary" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Summary of all three methods</h1>
+<p>The highlights from Hansen, Hildebrand and Raoult's law side by side, using the inputs you last set in each section. Change something in a section and this page follows it.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>The verdicts at a glance</h2>
+<div class="tbox"><table class="cmp stack" id="sumTable"><thead><tr><th>Section</th><th>Question</th><th>Compounds</th><th>Key number</th><th>Prediction</th></tr></thead><tbody></tbody></table></div>
+<p class="hint" id="sumAgree"></p>
+</div></div>
+<div class="band alt"><div class="wrap three">
+<div class="panel sumcol" id="sumH"></div>
+<div class="panel sumcol" id="sumHil"></div>
+<div class="panel sumcol" id="sumR"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Read these with their limits</h2>
+<ul class="hint" style="font-size:16px;max-width:90ch">
+<li><b>Hansen</b> is a screening map: R₀ comes from tests on one grade of solute, and specific interactions such as acid-base pairs or crystallinity are outside it. <a href="#hansen" data-jump="hLim">Hansen limitations</a></li>
+<li><b>Hildebrand</b> holds best for nonpolar, non hydrogen bonding systems; one number cannot separate polar from dispersion forces. <a href="#hildebrand">Hildebrand limitations</a></li>
+<li><b>Raoult's law</b> assumes an ideal liquid and ideal vapour; the regular solution correction gives only positive deviations. <a href="#raoult">Raoult limitations</a></li>
+</ul>
+</div></div>
+</section>
+
+<!-- HANSEN -->
+<section class="view" id="v-hansen">
+<div class="band hero"><div class="wrap">
+<h1>Hansen solubility parameters</h1>
+<p>Check a solute against a single solvent, a dual solvent blend, a deep eutectic solvent or an ionic liquid, either to dissolve it or to make sure it resists. The R.E.D. and the 3D Hansen sphere update as you choose. You can also estimate HSP for a new compound from its structure, and check any pair for liquid-liquid miscibility.</p>
+<div class="jumps" id="jumps">
+<button data-to="hIn">Sphere and R.E.D.</button>
+<button data-to="est">Estimate HSP from structure</button>
+<button data-to="pair">Pair check and liquid-liquid miscibility</button>
+<button data-to="hLim">Limitations</button>
+</div>
+</div></div>
+<div class="band"><div class="wrap tool">
+<div class="panel" id="hIn">
+<span class="lab">1. What do you need?</span>
+<div class="seg" id="goal">
+<button data-v="dissolve" aria-pressed="true">Dissolve the solute</button>
+<button data-v="resist" aria-pressed="false">Solute resistance (R.E.D. above 1)</button>
+</div>
+<p class="hint" id="goalHint"></p>
+
+<label for="poly">2. Solute</label>
+<select id="poly"></select>
+<div id="polyCustom"></div>
+
+<span class="lab" style="margin-top:14px">3. Solvent system</span>
+<div class="seg" id="mode">
+<button data-v="single" aria-pressed="true">Single solvent</button>
+<button data-v="dual" aria-pressed="false">Dual solvent blend</button>
+<button data-v="des" aria-pressed="false">Deep eutectic solvent</button>
+<button data-v="il" aria-pressed="false">Ionic liquid</button>
+</div>
+
+<div id="m-single">
+<label for="s1">Solvent</label><select id="s1"></select>
+<div id="s1custom"></div>
+</div>
+
+<div id="m-dual" hidden>
+<p class="hint">Mix two liquids by volume, or tick the box for a ternary blend. Percentages are normalised to 100%.</p>
+<div id="blendRows"></div>
+<label class="check"><input type="checkbox" id="blend3">Add a third solvent (ternary blend)</label>
+<div class="best" id="best" hidden></div>
+</div>
+
+<div id="m-des" hidden>
+<p class="hint">Binary or ternary DES. Give each component's HSP, molar volume and molar ratio (for example 1:2). The ratio is converted to volume fractions. Pick a library liquid or one of your estimated compounds to fill a component, or type literature values. Sample values are shown.</p>
+<div id="desRows"></div>
+<label class="check"><input type="checkbox" id="des3">Ternary DES (add component C)</label>
+</div>
+
+<div id="m-il" hidden>
+<p class="hint">Enter the ionic liquid's HSP from the literature. Some ionic liquids are described by two HSP sets (a double sphere); add the second set to screen against both. Sample values are shown.</p>
+<div id="ilRows"></div>
+<label class="check"><input type="checkbox" id="il2">Use a second HSP set (double sphere)</label>
+</div>
+<button class="btn" id="reset" style="margin-top:12px">Reset all inputs to examples</button>
+</div>
+
+<div>
+<div class="panel">
+<div class="sum">
+<div><span class="lab">R.E.D. for this solute</span><div class="big" id="red">0.00</div><span class="verdict" id="verdict"></span></div>
+<div><p id="verdictText" style="margin:4px 0 8px"></p><div class="kv" id="kv"></div>
+<button class="btn" id="copy" style="margin-top:10px">Copy result</button></div>
+</div>
+<div class="plot" id="plot3d" role="img" aria-label="Interactive 3D Hansen space showing the solute sphere, the chosen solvent and nearby library solvents"><p class="msg" id="plotMsg">Loading the 3D plotter...</p></div>
+<div class="row" style="margin:8px 0 0;align-items:center">
+<label class="check"><input type="checkbox" id="showLib" checked>Show nearby library solvents</label>
+<p class="hint" style="margin:0">Axes: δD dispersion, δP polar and δH hydrogen bonding parameters, all in MPa½. Drag to rotate, scroll to zoom. The δD axis is drawn at double scale so the sphere is round (Hansen 2007).</p>
+</div>
+</div>
+</div>
+</div></div>
+
+<div class="band alt"><div class="wrap two">
+<div class="panel"><h3 id="rankTitle">Solutes against this solvent</h3>
+<div class="tbox"><table class="stack" id="rank"><thead><tr><th>Solute</th><th>Ra</th><th>R₀</th><th>R.E.D.</th><th>Prediction</th></tr></thead><tbody></tbody></table></div></div>
+<div class="panel"><h3 id="solvTitle">Library solvents for this solute</h3>
+<p class="hint">Select a solvent name to check it as a single solvent.</p>
+<div class="tbox"><table class="stack" id="srank"><thead><tr><th>Solvent</th><th>δD, δP, δH</th><th>R.E.D.</th><th>Prediction</th></tr></thead><tbody></tbody></table></div></div>
+</div></div>
+
+<!-- ESTIMATOR -->
+<div class="band" id="est"><div class="wrap">
+<h2>Estimate HSP from a chemical structure</h2>
+<p style="max-width:80ch">Group contribution by the Hoftyzer and Van Krevelen method, with molar volume and the total (Hildebrand) parameter from Fedors. Give the structure as SMILES, draw it, or give a name or formula. The structure is broken into functional groups, which you can check and edit before using the result as a solute or a solvent.</p>
+<div class="tool">
+<div class="panel" id="estIn">
+<span class="lab">Structure input</span>
+<div class="seg four" id="eTab">
+<button data-v="smiles" aria-pressed="true">SMILES</button>
+<button data-v="draw" aria-pressed="false">Draw</button>
+<button data-v="ask" aria-pressed="false">Name or formula</button>
+<button data-v="groups" aria-pressed="false">Groups only</button>
+</div>
+<div class="tabpane" id="t-smiles">
+<label for="eSmi">SMILES</label>
+<div class="inl"><input id="eSmi" value="CCOC(C)=O" spellcheck="false" autocapitalize="off"><button class="btn solid" id="eGo">Calculate</button></div>
+<label for="eEx" style="margin-top:8px">Or start from an example</label>
+<select id="eEx"></select>
+</div>
+<div class="tabpane" id="t-draw" hidden>
+<p class="hint">Draw the molecule, then press Use drawing. Editor: JSME (Bienfait and Ertl 2013).</p>
+<div id="jsmeBox"><p class="hint" id="jsmeMsg" style="padding:16px">Loading the structure editor...</p></div>
+<button class="btn solid" id="eUseDraw" style="margin-top:8px">Use drawing</button>
+</div>
+<div class="tabpane" id="t-ask" hidden>
+<label for="eName">Compound name or molecular formula</label>
+<div class="inl"><input id="eName" placeholder="For example: limonene, menthol, C3H8O"><button class="btn solid" id="eAsk">Find structure</button></div>
+<p class="hint">Library names are matched here. Other names and formulas are looked up in PubChem, the free public chemistry database of the US National Library of Medicine, which returns a SMILES that you can check. A formula can fit several isomers: the first PubChem match is used and the message says so.</p>
+<p class="hint" id="eAskMsg" aria-live="polite"></p>
+</div>
+<div class="tabpane" id="t-groups" hidden>
+<p class="hint">Type the number of each group in the molecule in the group table on the right.</p>
+</div>
+<div class="row mt"><div><label for="eSym">Symmetry planes through polar groups</label><select id="eSym"><option value="1">None (×1)</option><option value="0.5">One plane (×0.5)</option><option value="0.25">Two planes (×0.25)</option><option value="0">More than two (×0)</option></select></div>
+<div><label for="eRho">Density (g/cm³), optional</label><input id="eRho" type="number" step="0.001" min="0" placeholder="Uses Fedors V if blank"></div></div>
+<p class="hint">The symmetry factor scales δP when identical polar groups sit symmetrically, as in 1,4-dioxane or chloroform (Van Krevelen and te Nijenhuis 2009). A measured density gives a better molar volume (V = M/ρ) than Fedors increments.</p>
+</div>
+<div>
+<div class="panel">
+<div class="navrow" style="justify-content:space-between"><h3 id="eTitle" style="margin:0">Ethyl acetate</h3><span class="hint" id="eFormula" style="margin:0"></span></div>
+<div class="stat" id="eStat"></div>
+<div id="eWarn"></div>
+<p class="hint" id="eCompare"></p>
+<div class="inl" style="margin-top:6px">
+<div><label for="eNameOut">Save as</label><input id="eNameOut" value="Ethyl acetate (estimated)"></div>
+<div style="flex:1 1 200px"><label for="eR0src">R₀ taken from</label><select id="eR0src"></select></div>
+<div style="flex:0 1 110px"><label for="eR0">R₀ (MPa½)</label><input id="eR0" type="number" step="0.1" value="8.6"></div>
+<button class="btn solid" id="eSave">Save to my compounds</button>
+</div>
+<p class="hint">Saved compounds appear in the solute, solvent, DES and pair lists. <span id="eR0note">R₀ cannot come from groups: it is fitted from solubility tests.</span></p>
+<div id="eMine"></div>
+</div>
+<div class="panel mt">
+<h3>Functional groups found</h3>
+<div class="scroll"><table id="eTable"><thead><tr><th>Group</th><th>n</th><th>Fd</th><th>Fp</th><th>Eh</th><th>V (Fedors)</th></tr></thead><tbody></tbody></table></div>
+<details style="margin-top:12px"><summary class="btn" style="display:inline-flex;align-items:center">Edit group counts</summary>
+<div class="groups" id="eGroups" style="margin-top:10px"></div></details>
+</div>
+</div>
+</div>
+</div></div>
+
+<!-- PAIR -->
+<div class="band alt" id="pair"><div class="wrap">
+<h2>Pair check: liquid-liquid miscibility, solvent-solvent and solute-solute</h2>
+<p style="max-width:80ch">Pick any two compounds. If one is a polymer with a sphere, the result is its R.E.D. Otherwise the Hansen distance goes into the Flory-Huggins critical condition, which predicts whether the two mix in all proportions or split into two liquid phases below an upper critical solution temperature (UCST).</p>
+<div class="two">
+<div class="panel" id="pIn">
+<label for="pa">Compound A</label><select id="pa"></select>
+<label for="pb" style="margin-top:10px">Compound B</label><select id="pb"></select>
+<div class="row" style="margin-top:10px"><div><label for="pT">T (°C)</label><input id="pT" type="number" step="1" value="25"></div><div><label for="pAl">α (Hansen χ)</label><input id="pAl" type="number" step="0.05" value="0.6"></div><div><label for="pVp">Polymer V (cm³/mol)</label><input id="pVp" type="number" step="1000" value="100000"></div></div>
+<p class="hint">α = 0.6 is the correction of Lindvig et al. (2002); α = 1 is the plain Hansen form. A polymer's molar volume is the volume of a whole chain, so it is very large, which is why polymer pairs rarely mix.</p>
+</div>
+<div class="panel">
+<div id="pVerdict"></div>
+<div class="stat" id="pStat"></div>
+<p class="hint" id="pNote"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band limits" id="hLim"><div class="wrap">
+<h2>Limitations of the Hansen approach</h2>
+<div class="two">
+<ul class="lim">
+<li><b>A screening guide, not a phase diagram.</b> R.E.D. near 1 is genuinely uncertain. Temperature, molar mass, crystallinity, cross-linking and exposure time are not in the equation, and a crystalline polymer such as PVDF may resist a solvent that sits inside its sphere at room temperature.</li>
+<li><b>R₀ is empirical.</b> It is fitted to a set of good and bad solvents for one grade of material, so it depends on the test method (dissolution, swelling, haze) and on the solvents chosen. Values differ between sources.</li>
+<li><b>The factor 4 on δD</b> is an empirical choice that makes spheres fit experimental data; it is not derived from theory (Hansen 2007).</li>
+<li><b>Mixing rules are linear.</b> Blend, DES and ionic liquid parameters are volume fraction averages. Strong hydrogen bonding, complex formation and ion pairing break this, so measured parameters for the actual mixture are better.</li>
+</ul>
+<ul class="lim">
+<li><b>Small, strongly hydrogen bonding molecules</b> such as water, methanol and amines are poorly described. Water is a known outlier: its single HSP set does not predict its miscibility well, and Hansen gives different sets for different uses.</li>
+<li><b>Ionic liquids and DES</b> often need two spheres (double sphere) or temperature dependent parameters, and literature values vary widely.</li>
+<li><b>Group contribution estimates</b> carry typical errors of 1 to 2 MPa½ per parameter and more for δH. Neighbouring group effects, intramolecular hydrogen bonds and symmetry are only roughly handled. Use measured values whenever they exist.</li>
+<li><b>The liquid-liquid check</b> uses the Flory-Huggins critical condition with a Hansen χ. It predicts only upper critical solution behaviour, and it treats every pair as nonspecific, so it misses miscibility driven by specific hydrogen bonding (for example acetone and water).</li>
+</ul>
+</div>
+</div></div>
+</section>
+
+<!-- HILDEBRAND -->
+<section class="view" id="v-hildebrand" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Hildebrand solubility parameter</h1>
+<p>One number per liquid: the square root of the cohesive energy density. Close values mean similar cohesion and a better chance of mixing. Use it for nonpolar systems, liquid-liquid miscibility by regular solution theory, Flory-Huggins χ for polymers, and the solubility of crystalline solids.</p>
+</div></div>
+<div class="band"><div class="wrap two">
+<div class="panel">
+<h3>Solute and solvent compatibility</h3>
+<div class="row"><div style="grid-column:span 2"><label for="hp">Solute (polymer, solid or liquid)</label><select id="hp"></select></div><div><label for="hT">T (°C)</label><input id="hT" type="number" step="1" value="25"></div></div>
+<div id="hpCustom"></div>
+<label for="hs">Solvent</label><select id="hs"></select>
+<div id="hsCustom"></div>
+<div class="stat" id="hStat"></div>
+<p id="hVerdict"></p>
+<div class="strip"><svg id="hstrip" role="img" aria-label="Hildebrand scale with library solvents and the solute"></svg></div>
+<p class="hint" id="hHint"></p>
+</div>
+<div class="panel"><h3>Library solvents ranked by Hildebrand distance</h3>
+<div class="tbox"><table class="stack" id="hrank"><thead><tr><th>Solvent</th><th>δ</th><th>Δδ</th><th>χ (Hildebrand)</th><th>χ (Hansen, α = 1)</th></tr></thead><tbody></tbody></table></div></div>
+</div></div>
+
+<div class="band alt"><div class="wrap two">
+<div class="panel">
+<h3>Solid solubility: ideal and regular solution</h3>
+<p class="hint">Mole fraction solubility of a crystalline solid. Ideal: ln x₂ = −(ΔHfus/R)(1/T − 1/Tm). Regular solution adds the Scatchard-Hildebrand activity term. Library values can be edited.</p>
+<div class="row"><div style="grid-column:span 2"><label for="ss">Solid</label><select id="ss"></select></div><div><label for="sT">T (°C)</label><input id="sT" type="number" step="1" value="25"></div></div>
+<div class="row"><div><label for="sTm">Tm (°C)</label><input id="sTm" type="number" step="0.1"></div><div><label for="sH">ΔHfus (kJ/mol)</label><input id="sH" type="number" step="0.01"></div><div><label for="sV">V₂ (cm³/mol)</label><input id="sV" type="number" step="0.1"></div><div><label for="sd">δ₂ (MPa½)</label><input id="sd" type="number" step="0.1"></div></div>
+<label for="sv">Solvent</label><select id="sv"></select>
+<div class="stat" id="sStat"></div>
+<p class="hint" id="sNote"></p>
+</div>
+<div class="panel"><h3>Predicted solubility in each library solvent</h3>
+<div class="tbox"><table class="stack" id="srank2"><thead><tr><th>Solvent</th><th>Δδ</th><th>x₂ (regular)</th><th>Share of ideal</th></tr></thead><tbody></tbody></table></div></div>
+</div></div>
+
+<div class="band"><div class="wrap two">
+<div class="panel">
+<h3>δ from the heat of vaporisation</h3>
+<p class="hint">δ = √((ΔHvap − RT)/V). The default is water at 25 °C.</p>
+<div class="row"><div><label for="vH">ΔHvap (kJ/mol)</label><input id="vH" type="number" step="0.01" value="43.99"></div><div><label for="vT">T (°C)</label><input id="vT" type="number" step="1" value="25"></div><div><label for="vV">V (cm³/mol)</label><input id="vV" type="number" step="0.1" value="18.07"></div></div>
+<div class="stat" id="vStat"></div>
+</div>
+<div class="panel limits">
+<h3>Limitations of the Hildebrand approach</h3>
+<ul class="lim">
+<li><b>One number hides the kind of cohesion.</b> A polar or hydrogen bonding liquid and a nonpolar one with the same δ are not equivalent solvents: nitromethane and n-butanol have similar δ but behave very differently. Use the Hansen sphere for those.</li>
+<li><b>Regular solution theory assumes no volume change, random mixing and no specific interactions.</b> It can only predict positive deviations from ideality, so it never predicts the extra solubility that hydrogen bonding or complex formation gives.</li>
+<li><b>The geometric mean rule</b> for unlike contacts is an approximation; small corrections (the binary l₁₂ parameter) are often needed even for nonpolar pairs.</li>
+<li><b>χ = 0.34 + V₁Δδ²/RT</b> uses an empirical entropic term, and χ below 0.5 means miscible only for a polymer of very high molar mass.</li>
+<li><b>Solid solubility</b> neglects the heat capacity term and any polymorph or solvate change, and assumes the solid phase is the pure solute.</li>
+</ul>
+</div>
+</div></div>
+</section>
+
+<!-- RAOULT -->
+<section class="view" id="v-raoult" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Raoult's law and vapour liquid equilibrium</h1>
+<p>Partial pressure equals mole fraction times the pure liquid vapour pressure. Draw P-x-y or T-x-y diagrams for binary mixtures, as an ideal solution or with regular solution activity coefficients, and see whether the two liquids are predicted to be miscible.</p>
+</div></div>
+<div class="band"><div class="wrap tool">
+<div class="panel" id="rIn">
+<div class="row"><div><label for="r1">Component 1</label><select id="r1"></select></div><div><label for="r2">Component 2</label><select id="r2"></select></div></div>
+<span class="lab">Diagram</span>
+<div class="seg" id="rType"><button data-v="pxy" aria-pressed="true">P-x-y at fixed T</button><button data-v="txy" aria-pressed="false">T-x-y at fixed P</button></div>
+<div class="row"><div id="rTbox"><label for="rT">T (°C)</label><input id="rT" type="number" step="1" value="60"></div><div id="rPbox" hidden><label for="rP">P (kPa)</label><input id="rP" type="number" step="0.1" value="101.325"></div></div>
+<span class="lab">Liquid model</span>
+<div class="seg" id="rModel"><button data-v="ideal" aria-pressed="true">Ideal (Raoult)</button><button data-v="reg" aria-pressed="false">Regular solution (γ from δ)</button></div>
+<label for="rx">Liquid mole fraction of component 1: <span id="rxv"></span></label>
+<input id="rx" type="range" min="0" max="1" step="0.01" value="0.4">
+<div class="stat" id="rStat"></div>
+<p class="hint" id="rNote"></p>
+</div>
+<div>
+<div class="panel">
+<span class="lab">Miscibility of the two liquids</span>
+<div id="rMis"></div>
+<div class="stat" id="rMisStat"></div>
+<p class="hint" id="rMisNote"></p>
+</div>
+<div class="panel mt">
+<h3 id="rTitle">P-x-y diagram</h3>
+<div class="fig"><svg id="rfig" role="img" aria-label="Phase diagram with bubble and dew lines"></svg></div>
+<p class="hint">Antoine constants from Lange's Handbook (Dean 1999), mostly valid near room temperature to the normal boiling point. Outside that range the curves are extrapolations.</p>
+</div>
+</div>
+</div></div>
+<div class="band alt"><div class="wrap two">
+<div class="panel">
+<h3>Vapour pressure lowering by a non-volatile solute</h3>
+<p class="hint">P = x₁P₁*. The relative lowering (P₁* − P)/P₁* equals the solute mole fraction (Raoult 1887).</p>
+<div class="row"><div style="grid-column:span 2"><label for="lv">Solvent</label><select id="lv"></select></div><div><label for="lT">T (°C)</label><input id="lT" type="number" step="1" value="25"></div><div><label for="lx">Solute mole fraction</label><input id="lx" type="number" step="0.01" min="0" max="1" value="0.05"></div></div>
+<div class="stat" id="lStat"></div>
+</div>
+<div class="panel">
+<h3>Reading the diagram</h3>
+<p>The bubble line is the liquid composition at which the first vapour forms; the dew line is the vapour composition at which the first liquid forms. Between them two phases coexist. The gap between the lines, and the relative volatility α₁₂, show how easily distillation separates the pair. When the regular solution model predicts two liquid phases, the shaded band marks the unstable (spinodal) compositions, where a single liquid cannot exist and the vapour liquid curves there are not physical.</p>
+</div>
+</div></div>
+<div class="band limits"><div class="wrap">
+<h2>Limitations of Raoult's law</h2>
+<div class="two">
+<ul class="lim">
+<li><b>Ideal solutions are rare.</b> Raoult's law holds well only for chemically similar pairs such as benzene and toluene, or for the solvent in a very dilute solution. It cannot predict azeotropes or two liquid phases, because an ideal mixture always mixes.</li>
+<li><b>Ideal gas vapour.</b> The form used here assumes an ideal gas and no Poynting correction, which is fine near atmospheric pressure but not at high pressure or for strongly associating vapours such as acetic acid, which dimerises.</li>
+<li><b>Antoine constants</b> are fitted over a limited temperature range; outside it the vapour pressures, and the diagram, are extrapolations.</li>
+</ul>
+<ul class="lim">
+<li><b>Regular solution γ from δ</b> gives only positive deviations, so it can show minimum boiling azeotropes but never maximum boiling ones (such as acetone and chloroform). For hydrogen bonding pairs such as ethanol and water it is qualitative at best.</li>
+<li><b>The miscibility verdict</b> uses the Flory-Huggins critical condition, which predicts only upper critical solution temperatures and ignores specific interactions. Water mixtures are the weakest case.</li>
+<li><b>For design work</b> use activity coefficient models fitted to data (Wilson, NRTL, UNIQUAC) or a predictive method such as UNIFAC.</li>
+</ul>
+</div>
+</div></div>
+</section>
+
+<!-- LIBRARY -->
+<section class="view" id="v-library" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Data library</h1>
+<p>Every value the calculators use, in one place. Published values differ between sources and grades, so check the values for your exact material.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<label for="q">Search the library</label>
+<input id="q" type="search" placeholder="For example: acetone, PVDF, glycol" style="max-width:480px">
+<div class="panel mt"><div class="navrow" style="justify-content:space-between"><h3>Solvents: Hansen parameters, molar volume and boiling point</h3><button class="btn" data-copy="lsol">Copy as CSV</button></div>
+<p class="hint">HSP and V from Hansen (2007). δ is the total (Hildebrand) parameter √(δD² + δP² + δH²). Normal boiling point from the Antoine constants of Dean (1999) where available.</p>
+<div class="scroll"><table class="stack" id="lsol"><thead><tr><th>Solvent</th><th>δD</th><th>δP</th><th>δH</th><th>δ</th><th>V (cm³/mol)</th><th>Tb (°C)</th><th>SMILES</th></tr></thead><tbody></tbody></table></div></div>
+<div class="two mt">
+<div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Polymers: Hansen spheres</h3><button class="btn" data-copy="lpol">Copy as CSV</button></div>
+<div class="scroll"><table class="stack" id="lpol"><thead><tr><th>Polymer</th><th>δD</th><th>δP</th><th>δH</th><th>R₀</th></tr></thead><tbody></tbody></table></div></div>
+<div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Crystalline solids</h3><button class="btn" data-copy="lsld">Copy as CSV</button></div>
+<p class="hint">HSP and V from Hansen (2007); melting point and enthalpy of fusion from the NIST Chemistry WebBook.</p>
+<div class="scroll"><table class="stack" id="lsld"><thead><tr><th>Solid</th><th>δD, δP, δH</th><th>δ</th><th>Tm (°C)</th><th>ΔHfus (kJ/mol)</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<div class="panel mt"><div class="navrow" style="justify-content:space-between"><h3>Group contribution values</h3><button class="btn" data-copy="lgrp">Copy as CSV</button></div>
+<p class="hint">Fd and Fp in J½·cm³ᐟ²·mol⁻¹ and Eh in J/mol from Hoftyzer and Van Krevelen (Van Krevelen and te Nijenhuis 2009); Ecoh in J/mol and V in cm³/mol from Fedors (1974). A blank means the method gives no value for that group.</p>
+<div class="scroll"><table class="stack" id="lgrp"><thead><tr><th>Group</th><th>Fd</th><th>Fp</th><th>Eh</th><th>Ecoh</th><th>V</th></tr></thead><tbody></tbody></table></div></div>
+</div></div>
+</section>
+
+<!-- METHOD -->
+<section class="view" id="v-method" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Method and sources</h1>
+<p>The equations behind every result on this site, the limits of each model, and the literature they come from.</p>
+</div></div>
+<div class="band"><div class="wrap method">
+<div><h3>Hansen distance and R.E.D.</h3>
+<div class="eq">Ra² = 4(δD₁ − δD₂)² + (δP₁ − δP₂)² + (δH₁ − δH₂)²</div>
+<div class="eq">R.E.D. = Ra / R₀</div>
+<p>δD, δP and δH are the dispersion, polar and hydrogen bonding parameters in MPa½ [1, 2]. R₀ is the radius of the solute's sphere, fitted from good and bad solvents. The factor 4 makes the region of good solvents a sphere when δD is plotted at double scale, which is how the 3D plot is drawn [1].</p></div>
+<div><h3>Reading the R.E.D.</h3>
+<p>Below 0.9 is labelled likely to dissolve or swell, 0.9 to 1.1 borderline, and above 1.1 likely resistant. These bands are a screening guide: temperature, molar mass, crystallinity and exposure time all matter, so confirm with an immersion or dissolution test.</p></div>
+<div><h3>Solute resistance: R.E.D. above 1</h3>
+<p>For membranes, seals, coatings, tubing and containers you want the solute the solvent cannot attack. With Solute resistance chosen, the rankings put the highest R.E.D. first, giving a shortlist to test before casting a membrane [10].</p></div>
+<div><h3>Blends, deep eutectic solvents and ionic liquids</h3>
+<div class="eq">δ(mix) = Σ φᵢ δᵢ for each of δD, δP, δH</div>
+<p>Blend parameters are volume fraction averages [1]. For a DES the molar ratio is converted to volume fractions with each component's molar volume. For an ionic liquid with two HSP sets, the lower R.E.D. is reported, the more aggressive case [9].</p></div>
+<div><h3>Group contribution estimate of HSP</h3>
+<div class="eq">δD = ΣFdᵢ / V</div>
+<div class="eq">δP = √(ΣFpᵢ²) / V</div>
+<div class="eq">δH = √(ΣEhᵢ / V)</div>
+<div class="eq">V = ΣVᵢ, δ = √(ΣEcohᵢ / ΣVᵢ)</div>
+<p>Hoftyzer and Van Krevelen group values [15, 16] with Fedors molar volume and cohesive energy [17]. Structures are read from SMILES [18], drawn with JSME [19], or looked up from a name or formula in PubChem [21]. Other schemes, such as Stefanis and Panayiotou [20], use first and second order groups and can be more accurate.</p></div>
+<div><h3>Liquid-liquid miscibility</h3>
+<div class="eq">A = α Ra²/4 (Hansen) or A = (δ₁ − δ₂)² (Hildebrand)</div>
+<div class="eq">UCST = 2A / [R (1/√V₁ + 1/√V₂)²]</div>
+<p>This is the Flory-Huggins critical condition χc = ½(1/√N₁ + 1/√N₂)² with χ = V·A/RT [7, 4]. Above the UCST the pair mixes in all proportions. α = 0.6 follows Lindvig et al. [8]. The unstable (spinodal) range at a given T is where 1/(V₁φ₁) + 1/(V₂φ₂) is below 2A/RT.</p></div>
+<div><h3>Hildebrand parameter</h3>
+<div class="eq">δ = √(CED) = √((ΔHvap − RT) / V)</div>
+<div class="eq">δ² = δD² + δP² + δH²</div>
+<p>The Hildebrand parameter is the square root of the cohesive energy density [3, 4]. The total Hansen parameter equals it [1].</p></div>
+<div><h3>Flory-Huggins χ for polymers</h3>
+<div class="eq">χ = 0.34 + V₁(δ₁ − δ₂)² / RT</div>
+<div class="eq">χ = α V₁ Ra² / 4RT</div>
+<p>The first form uses an empirical entropic term of 0.34 that is common in polymer texts. The second follows Hansen [1], with α = 0.6 recommended by Lindvig et al. [8]. For a polymer of very high molar mass, χ below 0.5 indicates miscibility [7].</p></div>
+<div><h3>Solid solubility</h3>
+<div class="eq">ln x₂ = −(ΔHfus/R)(1/T − 1/Tm) − V₂φ₁²(δ₁ − δ₂)²/RT</div>
+<p>The first term is the ideal solubility; the second is the Scatchard-Hildebrand regular solution activity coefficient [4, 5, 6], solved by iteration because φ₁ depends on x₂. The heat capacity term is neglected.</p></div>
+<div><h3>Raoult's law</h3>
+<div class="eq">yᵢ P = xᵢ γᵢ Pᵢˢᵃᵗ(T)</div>
+<div class="eq">log₁₀ Pˢᵃᵗ(mmHg) = A − B/(C + T°C)</div>
+<p>With γᵢ = 1 this is Raoult's law [11]. In the regular solution option, ln γ₁ = V₁φ₂²(δ₁ − δ₂)²/RT [5, 6]. Vapour pressures come from Antoine constants [12]. Bubble temperatures are found by bisection.</p></div>
+</div></div>
+<div class="band alt limits"><div class="wrap">
+<h2>Limitations in brief</h2>
+<div class="three">
+<div><h3>Hansen</h3><ul class="lim"><li>R₀ and the factor 4 are empirical; R.E.D. near 1 is uncertain.</li><li>Linear mixing rules can fail for DES and ionic liquids.</li><li>Water and other small, strongly hydrogen bonding molecules are poorly described.</li><li>Group contribution values carry errors of about 1 to 2 MPa½, larger for δH.</li></ul></div>
+<div><h3>Hildebrand</h3><ul class="lim"><li>One number cannot separate polar and hydrogen bonding cohesion.</li><li>Regular solution theory predicts only positive deviations from ideality.</li><li>χ below 0.5 applies to polymers of very high molar mass.</li></ul></div>
+<div><h3>Raoult's law</h3><ul class="lim"><li>Exact only for ideal mixtures of similar molecules.</li><li>Assumes ideal gas vapour and Antoine constants inside their fitted range.</li><li>Cannot show azeotropes or liquid splitting without activity coefficients.</li></ul></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>References</h2>
+<ol class="src">
+<li>C. M. Hansen, <i>Hansen Solubility Parameters: A User's Handbook</i>, 2nd ed., CRC Press, Boca Raton, 2007. <a href="https://doi.org/10.1201/9781420006834">doi:10.1201/9781420006834</a>. Method, sphere geometry, χ relation and most library values.</li>
+<li>C. M. Hansen, "The three dimensional solubility parameter: key to paint component affinities I," <i>Journal of Paint Technology</i> 39 (1967) 104 to 117.</li>
+<li>J. H. Hildebrand, "Solubility," <i>Journal of the American Chemical Society</i> 38 (1916) 1452 to 1473. <a href="https://doi.org/10.1021/ja02265a002">doi:10.1021/ja02265a002</a>.</li>
+<li>J. H. Hildebrand and R. L. Scott, <i>The Solubility of Nonelectrolytes</i>, 3rd ed., Reinhold, New York, 1950.</li>
+<li>G. Scatchard, "Equilibria in solutions of non-electrolytes, with special reference to the vapor pressures and solubility," <i>Chemical Reviews</i> 8 (1931) 321 to 333. <a href="https://doi.org/10.1021/cr60030a010">doi:10.1021/cr60030a010</a>.</li>
+<li>J. M. Prausnitz, R. N. Lichtenthaler and E. G. de Azevedo, <i>Molecular Thermodynamics of Fluid-Phase Equilibria</i>, 3rd ed., Prentice Hall, 1999. Regular solutions and solid solubility.</li>
+<li>P. J. Flory, <i>Principles of Polymer Chemistry</i>, Cornell University Press, Ithaca, 1953.</li>
+<li>T. Lindvig, M. L. Michelsen and G. M. Kontogeorgis, "A Flory-Huggins model based on the Hansen solubility parameters," <i>Fluid Phase Equilibria</i> 203 (2002) 247 to 260.</li>
+<li>M. Díaz de los Ríos and R. Murcia Belmonte, "Extending Microsoft Excel and Hansen solubility parameters relationship to double Hansen's sphere calculation," <i>SN Applied Sciences</i> 4 (2022) 185. <a href="https://doi.org/10.1007/s42452-022-04959-4">doi:10.1007/s42452-022-04959-4</a>.</li>
+<li>O. I. Ewah, Y. Zhang, J. Shi and I. C. Escobar, "Adsorptive behavior of poly(vinylidene fluoride) membranes for the recovery of lignin-derived hydrophobic deep eutectic solvents," <i>Scientific Reports</i> 15 (2025) 32051. <a href="https://doi.org/10.1038/s41598-025-18164-x">doi:10.1038/s41598-025-18164-x</a>.</li>
+<li>F.-M. Raoult, "Loi générale des tensions de vapeur des dissolvants," <i>Comptes Rendus de l'Académie des Sciences</i> 104 (1887) 1430 to 1433.</li>
+<li>J. A. Dean (ed.), <i>Lange's Handbook of Chemistry</i>, 15th ed., McGraw-Hill, New York, 1999. Antoine constants.</li>
+<li>P. J. Linstrom and W. G. Mallard (eds.), <i>NIST Chemistry WebBook</i>, NIST Standard Reference Database 69, <a href="https://webbook.nist.gov/chemistry/">webbook.nist.gov</a>. Melting points and enthalpies of fusion.</li>
+<li>S. Abbott, <a href="https://www.stevenabbott.co.uk/practical-solubility/hsp-basics.php">HSP Basics</a>, Practical Solubility.</li>
+<li>D. W. van Krevelen and P. J. Hoftyzer, <i>Properties of Polymers</i>, 2nd ed., Elsevier, Amsterdam, 1976. Hoftyzer and Van Krevelen group contribution method.</li>
+<li>D. W. van Krevelen and K. te Nijenhuis, <i>Properties of Polymers</i>, 4th ed., Elsevier, Amsterdam, 2009, chapter 7. Group values and symmetry factors.</li>
+<li>R. F. Fedors, "A method for estimating both the solubility parameters and molar volumes of liquids," <i>Polymer Engineering and Science</i> 14 (1974) 147 to 154. <a href="https://doi.org/10.1002/pen.760140211">doi:10.1002/pen.760140211</a>.</li>
+<li>D. Weininger, "SMILES, a chemical language and information system. 1. Introduction to methodology and encoding rules," <i>Journal of Chemical Information and Computer Sciences</i> 28 (1988) 31 to 36. <a href="https://doi.org/10.1021/ci00057a005">doi:10.1021/ci00057a005</a>.</li>
+<li>B. Bienfait and P. Ertl, "JSME: a free molecule editor in JavaScript," <i>Journal of Cheminformatics</i> 5 (2013) 24. <a href="https://doi.org/10.1186/1758-2946-5-24">doi:10.1186/1758-2946-5-24</a>.</li>
+<li>E. Stefanis and C. Panayiotou, "Prediction of Hansen solubility parameters with a new group-contribution method," <i>International Journal of Thermophysics</i> 29 (2008) 568 to 585. <a href="https://doi.org/10.1007/s10765-008-0415-z">doi:10.1007/s10765-008-0415-z</a>.</li>
+<li>S. Kim et al., "PubChem 2023 update," <i>Nucleic Acids Research</i> 51 (2023) D1373 to D1380. <a href="https://doi.org/10.1093/nar/gkac956">doi:10.1093/nar/gkac956</a>.</li>
+</ol>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Created by Odianosen I. Ewah. Free for students and researchers.</p>
+<p>A screening tool: predictions guide which experiments to run and do not replace them. <a href="#method">Method and sources</a></p>
+</div></footer>
+
+<script>
+{
+const R=8.314462618;
+const SOLV=[
+["Water",15.5,16.0,42.3,18.0],["Methanol",15.1,12.3,22.3,40.7],["Ethanol",15.8,8.8,19.4,58.5],["1-Propanol",16.0,6.8,17.4,75.2],["2-Propanol",15.8,6.1,16.4,76.8],["1-Butanol",16.0,5.7,15.8,91.5],
+["Acetone",15.5,10.4,7.0,73.8],["Methyl ethyl ketone",16.0,9.0,5.1,90.1],["Ethyl acetate",15.8,5.3,7.2,98.5],["Tetrahydrofuran",16.8,5.7,8.0,81.7],["1,4-Dioxane",17.5,1.8,9.0,85.7],["Diethyl ether",14.5,2.9,5.1,104.8],["Acetonitrile",15.3,18.0,6.1,52.6],
+["N,N-Dimethylformamide (DMF)",17.4,13.7,11.3,77.0],["N,N-Dimethylacetamide (DMAc)",16.8,11.5,10.2,92.5],["N-Methyl-2-pyrrolidone (NMP)",18.0,12.3,7.2,96.5],["Dimethyl sulfoxide (DMSO)",18.4,16.4,10.2,71.3],
+["Benzene",18.4,0.0,2.0,89.4],["Toluene",18.0,1.4,2.0,106.8],["Xylene",17.6,1.0,3.1,123.3],["n-Hexane",14.9,0.0,0.0,131.6],["n-Heptane",15.3,0.0,0.0,147.4],["Cyclohexane",16.8,0.0,0.2,108.7],["Chloroform",17.8,3.1,5.7,80.7],["Dichloromethane",18.2,6.3,6.1,63.9],
+["Glycerol",17.4,12.1,29.3,73.3],["Ethylene glycol",17.0,11.0,26.0,55.8],["Acetic acid",14.5,8.0,13.5,57.1],["Ethyl lactate",16.0,7.6,12.5,115.0],["Propylene carbonate",20.0,18.0,4.1,85.0],["gamma-Butyrolactone",19.0,16.5,7.3,76.8]];
+const SMI={"Water":"O","Methanol":"CO","Ethanol":"CCO","1-Propanol":"CCCO","2-Propanol":"CC(C)O","1-Butanol":"CCCCO","Acetone":"CC(C)=O","Methyl ethyl ketone":"CCC(C)=O","Ethyl acetate":"CCOC(C)=O","Tetrahydrofuran":"C1CCOC1","1,4-Dioxane":"C1COCCO1","Diethyl ether":"CCOCC","Acetonitrile":"CC#N",
+"N,N-Dimethylformamide (DMF)":"CN(C)C=O","N,N-Dimethylacetamide (DMAc)":"CN(C)C(C)=O","N-Methyl-2-pyrrolidone (NMP)":"CN1CCCC1=O","Dimethyl sulfoxide (DMSO)":"CS(C)=O","Benzene":"c1ccccc1","Toluene":"Cc1ccccc1","Xylene":"Cc1ccccc1C","n-Hexane":"CCCCCC","n-Heptane":"CCCCCCC","Cyclohexane":"C1CCCCC1","Chloroform":"ClC(Cl)Cl","Dichloromethane":"ClCCl",
+"Glycerol":"OCC(O)CO","Ethylene glycol":"OCCO","Acetic acid":"CC(O)=O","Ethyl lactate":"CCOC(=O)C(C)O","Propylene carbonate":"CC1COC(=O)O1","gamma-Butyrolactone":"O=C1CCCO1","Naphthalene":"c1ccc2ccccc2c1","Biphenyl":"c1ccc(cc1)-c1ccccc1","Benzoic acid":"OC(=O)c1ccccc1"};
+const ALIAS={"dmf":"N,N-Dimethylformamide (DMF)","dmac":"N,N-Dimethylacetamide (DMAc)","nmp":"N-Methyl-2-pyrrolidone (NMP)","dmso":"Dimethyl sulfoxide (DMSO)","thf":"Tetrahydrofuran","mek":"Methyl ethyl ketone","gbl":"gamma-Butyrolactone","isopropanol":"2-Propanol","ipa":"2-Propanol","hexane":"n-Hexane","heptane":"n-Heptane","dcm":"Dichloromethane","methylene chloride":"Dichloromethane","dioxane":"1,4-Dioxane","ether":"Diethyl ether","eg":"Ethylene glycol"};
+const ANT={"Water":[8.07131,1730.63,233.426],"Methanol":[8.08097,1582.271,239.726],"Ethanol":[8.20417,1642.89,230.3],"1-Propanol":[7.84767,1499.21,204.64],"2-Propanol":[8.87829,2010.33,252.636],
+"Acetone":[7.11714,1210.595,229.664],"Ethyl acetate":[7.10179,1244.95,217.88],"Tetrahydrofuran":[6.99515,1202.29,226.254],"Acetonitrile":[7.33986,1482.29,250.523],"Benzene":[6.90565,1211.033,220.79],
+"Toluene":[6.95464,1344.8,219.482],"n-Hexane":[6.87601,1171.17,224.408],"n-Heptane":[6.89677,1264.9,216.544],"Cyclohexane":[6.8413,1201.53,222.65],"Chloroform":[6.95465,1170.966,226.232],"Dichloromethane":[7.0803,1138.91,231.45],"Acetic acid":[7.38782,1533.313,222.309]};
+const POLY=[
+["Poly(vinylidene fluoride) (PVDF)",17.0,12.1,10.2,4.1],["Polysulfone (PSf)",19.7,8.3,8.3,8.0],["Polyethersulfone (PES)",19.6,10.8,9.2,6.2],["Cellulose acetate (CA)",18.6,12.7,11.0,7.6],
+["Poly(methyl methacrylate) (PMMA)",18.6,10.5,7.5,8.6],["Polystyrene (PS)",21.3,5.8,4.3,12.7],["Polyacrylonitrile (PAN)",21.7,14.1,9.1,10.9],["Poly(lactic acid) (PLA)",18.6,9.9,6.0,10.7],
+["Poly(vinyl chloride) (PVC)",18.2,7.5,8.3,3.5],["Polycarbonate (PC)",18.6,10.5,6.0,12.1]];
+const SOLID=[["Naphthalene",19.2,2.0,5.9,111.5,80.3,18.98],["Biphenyl",21.4,1.0,2.0,154.1,69.2,18.6],["Benzoic acid",18.2,6.9,9.8,100.0,122.4,18.06]];
+// Group values: Hoftyzer-Van Krevelen Fd, Fp, Eh (null = not given); Fedors Ecoh (J/mol), V (cm3/mol)
+const G={
+CH3:["-CH₃",420,0,0,4710,33.5],CH2:["-CH₂-",270,0,0,4940,16.1],CH:[">CH-",80,0,0,3430,-1.0],C:[">C<",-70,0,0,1470,-19.2],
+dCH2:["=CH₂",400,0,0,4310,28.5],dCH:["=CH-",200,0,0,4310,13.5],dC:["=C<",70,0,0,4310,-5.5],tCH:["≡CH",null,null,null,3850,27.4],tC:["-C≡",null,null,null,7070,6.5],
+Ph:["Phenyl -C₆H₅",1430,110,0,31940,71.4],Phe:["Phenylene -C₆H₄-",1270,110,0,31940,52.4],Phe3:["Benzene ring, 3 substituents",1270,110,0,31940,33.4],Phe4:["Benzene ring, 4 substituents",1270,110,0,31940,14.4],Phe5:["Benzene ring, 5 substituents",1270,110,0,31940,-4.6],Phe6:["Benzene ring, 6 substituents",1270,110,0,31940,-23.6],
+OH:["-OH",210,500,20000,29800,10.0],O:["-O-",100,400,3000,3350,3.8],CO:[">C=O",290,770,2000,17370,10.8],CHO:["-CHO",470,800,4500,21350,22.3],COOH:["-COOH",530,420,10000,27630,28.5],COO:["-COO-",390,490,7000,18000,18.0],HCOO:["HCOO-",530,null,null,18000,32.5],
+NH2:["-NH₂",280,0,8400,12560,19.2],NH:["-NH-",160,210,3100,8370,4.5],N:[">N-",20,800,5000,4190,-9.0],aN:["Aromatic =N- (as >N-)",20,800,5000,11720,5.0],CN:["-C≡N",430,1100,2500,25530,24.0],NO2:["-NO₂",500,1070,1500,29310,24.0],
+S:["-S-",440,0,0,14150,12.0],SH:["-SH (as -S-)",440,null,null,14440,28.0],PO4:["Phosphate PO₄",740,1890,13000,20930,28.0],
+F:["-F",220,null,null,4190,18.0],Cl:["-Cl",450,550,400,11550,24.0],Br:["-Br",550,null,null,15490,30.0],I:["-I",null,null,null,19050,31.5],
+ring:["Ring closure",190,0,0,1050,16.0],conj:["Conjugated double bond (Fedors)",0,0,0,1670,-2.2]};
+const GK=Object.keys(G);
+const MASS={C:12.011,H:1.008,N:14.007,O:15.999,S:32.06,P:30.974,F:18.998,Cl:35.45,Br:79.904,I:126.904,B:10.81,Si:28.085};
+
+const $=id=>document.getElementById(id);
+const f=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):"n/a";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=id=>parseFloat($(id)?.value);
+const dt=h=>Math.hypot(h[0],h[1],h[2]);
+const ra=(a,b)=>Math.sqrt(4*(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2);
+const opt=(arr,extra)=>arr.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join("")+(extra?`<option value="c">${extra}</option>`:"");
+const hsp=(p,l,xl)=>`<div class="row"><div><label for="${p}d">δD</label><input id="${p}d" type="number" step="0.1" value="${l[0]}"></div><div><label for="${p}p">δP</label><input id="${p}p" type="number" step="0.1" value="${l[1]}"></div><div><label for="${p}h">δH</label><input id="${p}h" type="number" step="0.1" value="${l[2]}"></div>${xl?`<div><label for="${p}x">${xl}</label><input id="${p}x" type="number" step="0.1" value="${l[3]}"></div>`:""}</div>`;
+const sh=r=>[r[1],r[2],r[3]];
+const stats=a=>a.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+function cssc(v){const s=document.createElement("span");s.style.color=`var(${v})`;document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c}
+const S={goal:"dissolve",mode:"single",rType:"pxy",rModel:"ideal",eTab:"smiles"};
+const KEY="solhub1",MKEY="solhub-mine";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let MINE=[];try{MINE=JSON.parse(localStorage.getItem(MKEY)||"[]").filter(m=>m&&Array.isArray(m.h))}catch(e){}
+function saveMine(){try{localStorage.setItem(MKEY,JSON.stringify(MINE))}catch(e){}}
+function save(){try{const v={S:{...S}};document.querySelectorAll("#main input[id],#main select[id]").forEach(el=>{if(el.id!=="q"&&el.type!=="file")v[el.id]=el.type==="checkbox"?el.checked:el.value});localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function restore(ids){ids.forEach(id=>{const el=$(id);if(!el||!(id in saved))return;if(el.type==="checkbox")el.checked=!!saved[id];else if(el.tagName==="SELECT"){if([...el.options].some(o=>o.value===saved[id]))el.value=saved[id]}else el.value=saved[id]})}
+if(saved.S)Object.assign(S,saved.S);
+function setPressed(id,v){document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
+
+/* ---------- compounds shared by lists ---------- */
+const mineOpts=p=>MINE.length?`<optgroup label="My compounds (estimated)">${MINE.map((m,i)=>`<option value="${p}${i}">${esc(m.name)}</option>`).join("")}</optgroup>`:"";
+function solventByVal(v){if(v&&v[0]==="e"){const m=MINE[+v.slice(1)];return m?{name:m.name,h:m.h,V:m.V}:null}const r=SOLV[+v];return r?{name:r[0],h:sh(r),V:r[4],idx:+v}:null}
+function fillSolventSelect(el,extra){const v=el.value;el.innerHTML=`<optgroup label="Library solvents">${opt(SOLV)}</optgroup>`+mineOpts("e")+(extra?`<option value="c">${extra}</option>`:"");if([...el.options].some(o=>o.value===v))el.value=v}
+
+/* ---------- Hansen main tool ---------- */
+function fillPoly(){const el=$("poly"),v=el.value;el.innerHTML=`<optgroup label="Polymers">${opt(POLY)}</optgroup>`+mineOpts("e")+`<option value="c">Custom solute (enter HSP and R₀)</option>`;if([...el.options].some(o=>o.value===v))el.value=v}
+fillSolventSelect($("s1"),"Custom solvent (enter values)");$("s1").value="13";fillPoly();
+restore(["s1","poly","blend3","des3","il2","showLib"]);
+const blendRow=(k,pct)=>`<div class="comp"><div class="row"><div style="grid-column:span 3"><label for="b${k}">Solvent ${k}</label><select id="b${k}"></select></div><div><label for="b${k}v">Vol %</label><input id="b${k}v" type="number" step="1" min="0" value="${pct}"></div></div></div>`;
+function drawBlend(){const t=$("blend3").checked;$("blendRows").innerHTML=blendRow(1,t?40:70)+blendRow(2,30)+(t?blendRow(3,30):"");[1,2,3].forEach(k=>$("b"+k)&&fillSolventSelect($("b"+k)));$("b1").value="13";$("b2").value="6";if(t)$("b3").value="0"}
+const desRow=(k,n,l,r)=>`<div class="comp"><div class="row"><div style="grid-column:span 2"><label for="d${k}n">Component ${k}</label><input id="d${k}n" value="${esc(n)}"></div><div style="grid-column:span 2"><label for="d${k}l">Fill from list</label><select id="d${k}l"></select></div></div>${hsp("d"+k,l,"V (cm³/mol)")}<label for="d${k}r">Molar ratio part</label><input id="d${k}r" type="number" step="0.1" min="0" value="${r}"></div>`;
+function fillDesLists(){["A","B","C"].forEach(k=>{const s=$("d"+k+"l");if(!s)return;s.innerHTML=`<option value="">Choose...</option><optgroup label="Library solvents">${opt(SOLV)}</optgroup>`+mineOpts("e");s.onchange=()=>{if(s.value==="")return;const c=solventByVal(s.value);if(!c)return;$("d"+k+"n").value=c.name;$("d"+k+"d").value=f(c.h[0],1);$("d"+k+"p").value=f(c.h[1],1);$("d"+k+"h").value=f(c.h[2],1);$("d"+k+"x").value=f(c.V,1);drawH()}})}
+function drawDES(){$("desRows").innerHTML=desRow("A","Component A (sample)",[18.0,6.0,12.0,150],1)+desRow("B","Glycerol",[17.4,12.1,29.3,73.3],2)+($("des3").checked?desRow("C","Water",[15.5,16.0,42.3,18.0],0.5):"");fillDesLists()}
+function drawIL(){$("ilRows").innerHTML=`<label for="iln">Ionic liquid name</label><input id="iln" value="Ionic liquid (sample values)">`+hsp("i1",[19.0,15.0,12.0])+($("il2").checked?`<span class="lab">Second HSP set</span>`+hsp("i2",[17.0,10.0,20.0]):"")}
+function drawCustom(){$("s1custom").innerHTML=$("s1").value==="c"?`<div class="comp">`+hsp("sc",[17.0,8.0,10.0])+`</div>`:"";$("polyCustom").innerHTML=$("poly").value==="c"?`<div class="comp"><label for="pcn">Solute name</label><input id="pcn" value="Custom solute">`+hsp("pc",[18.0,9.0,8.0,6.0],"R₀")+`</div>`:""}
+function solvent(){
+ if(S.mode==="single"){if($("s1").value==="c")return{name:"Custom solvent",pts:[[num("scd"),num("scp"),num("sch")]],parts:[]};const c=solventByVal($("s1").value)||solventByVal("0");return{name:c.name,pts:[c.h],parts:[],idx:c.idx}}
+ if(S.mode==="dual"){const ks=$("blend3").checked?[1,2,3]:[1,2];let t=0,m=[0,0,0];const parts=[],nm=[];ks.forEach(k=>{const c=solventByVal($("b"+k).value)||solventByVal("0"),v=Math.max(0,num("b"+k+"v")||0);t+=v;m=m.map((x,i)=>x+v*c.h[i]);parts.push({name:c.name,h:c.h});nm.push(c.name+" "+v+"%")});return{name:"Blend: "+nm.join(" / "),pts:[t?m.map(x=>x/t):[NaN,NaN,NaN]],parts,note:"Volume fraction average"}}
+ if(S.mode==="des"){const ks=$("des3").checked?["A","B","C"]:["A","B"];let t=0,m=[0,0,0];const parts=[],nm=[];ks.forEach(k=>{const h=["d","p","h"].map(c=>num("d"+k+c)),w=Math.max(0,num("d"+k+"r")||0)*Math.max(0,num("d"+k+"x")||0);t+=w;m=m.map((x,i)=>x+w*h[i]);parts.push({name:$("d"+k+"n").value,h});nm.push($("d"+k+"n").value)});const ratio=ks.map(k=>num("d"+k+"r")).join(":");return{name:"DES "+nm.join(" : ")+" ("+ratio+")",pts:[t?m.map(x=>x/t):[NaN,NaN,NaN]],parts,note:"Mole ratio converted to volume fractions"}}
+ const pts=[[num("i1d"),num("i1p"),num("i1h")]];if($("il2").checked)pts.push([num("i2d"),num("i2p"),num("i2h")]);return{name:$("iln").value,pts,parts:[],note:pts.length>1?"Double sphere: lower R.E.D. reported":""}}
+function solutes(){const L=POLY.map((r,i)=>({name:r[0],h:sh(r),r0:r[4],v:String(i)}));MINE.forEach((m,i)=>L.push({name:m.name,h:m.h,r0:m.r0,v:"e"+i}));if($("poly").value==="c")L.push({name:$("pcn").value||"Custom solute",h:[num("pcd"),num("pcp"),num("pch")],r0:num("pcx"),v:"c"});return L}
+function cls(red){if(!Number.isFinite(red))return["v-warn","Check inputs"];const dis=red<0.9,bord=red<=1.1&&!dis;
+ if(S.goal==="dissolve")return dis?["v-ok","Likely dissolves or swells"]:bord?["v-warn","Borderline: test it"]:["v-bad","Likely will not dissolve"];
+ return dis?["v-bad","Likely attacked"]:bord?["v-warn","Borderline: test it"]:["v-ok","Likely resistant"]}
+function evalP(p,sol){let best=null;sol.pts.forEach(s=>{const d=ra(p.h,s),r=d/p.r0;if(!best||!(r>=best.red))best={ra:d,red:r,s}});return best}
+function bestRatio(sel){if(S.mode!=="dual"||$("blend3").checked)return null;const A=solventByVal($("b1").value).h,B=solventByVal($("b2").value).h;let b=null;
+ for(let i=0;i<=100;i++){const h=A.map((a,j)=>(i*a+(100-i)*B[j])/100),r=ra(sel.h,h)/sel.r0;if(!b||(S.goal==="dissolve"?r<b.red:r>b.red))b={i,red:r}}return b}
+function drawH(){
+ const sol=solvent(),L=solutes(),sel=L.find(p=>p.v===$("poly").value)||L[0],e=evalP(sel,sol),[c,t]=cls(e.red);
+ $("red").textContent=f(e.red);$("verdict").className="verdict "+c;$("verdict").textContent=t;
+ $("verdictText").textContent=S.goal==="resist"?"Solute resistance: you want R.E.D. well above 1, with the solvent point far outside the sphere.":"For dissolving you want R.E.D. below 1, with the solvent point inside the sphere.";
+ $("kv").innerHTML=`<b>Solvent</b><span>${esc(sol.name)}</span><b>Solvent HSP</b><span>${e.s.map(x=>f(x,1)).join(", ")} MPa½</span><b>Solute</b><span>${esc(sel.name)}</span><b>Solute HSP, R₀</b><span>${sel.h.map(x=>f(x,1)).join(", ")}; R₀ ${f(sel.r0,1)}</span><b>Ra</b><span>${f(e.ra)} MPa½</span>${sol.note?`<b>Note</b><span>${esc(sol.note)}</span>`:""}`;
+ const b=bestRatio(sel);$("best").hidden=!b;
+ if(b){const n1=solventByVal($("b1").value).name,n2=solventByVal($("b2").value).name;$("best").innerHTML=`${S.goal==="dissolve"?"Lowest":"Highest"} R.E.D. for this solute: <b>${b.i}% ${esc(n1)} / ${100-b.i}% ${esc(n2)}</b>, R.E.D. ${f(b.red)}. <button class="link" id="useBest">Use this ratio</button>`;$("useBest").onclick=()=>{$("b1v").value=b.i;$("b2v").value=100-b.i;drawH()}}
+ const rows=L.map(p=>({p,e:evalP(p,sol)})).sort((a,b)=>S.goal==="resist"?b.e.red-a.e.red:a.e.red-b.e.red);
+ $("rankTitle").textContent=S.goal==="resist"?"Most resistant solutes first for this solvent":"Solutes this solvent is most likely to dissolve, best first";
+ $("rank").tBodies[0].innerHTML=rows.map(({p,e})=>{const[c2,t2]=cls(e.red);return`<tr${p===sel?' class="sel"':''}><td>${esc(p.name)}</td><td class="n">${f(e.ra)}</td><td class="n">${f(p.r0,1)}</td><td class="n">${f(e.red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
+ const sr=SOLV.map((r,i)=>({r,i,red:ra(sel.h,sh(r))/sel.r0})).sort((a,b)=>S.goal==="resist"?b.red-a.red:a.red-b.red);
+ $("solvTitle").textContent=S.goal==="resist"?"Library solvents this solute resists best":"Library solvents for this solute, best match first";
+ $("srank").tBodies[0].innerHTML=sr.map(({r,i,red})=>{const[c2,t2]=cls(red);return`<tr${S.mode==="single"&&sol.idx===i?' class="sel"':''}><td><button class="link" data-i="${i}">${esc(r[0])}</button></td><td class="n">${r[1]}, ${r[2]}, ${r[3]}</td><td class="n">${f(red)}</td><td><span class="verdict ${c2}" style="font-size:13px">${t2}</span></td></tr>`}).join("");
+ plot3d(sel,sol);save()}
+$("srank").onclick=ev=>{const b=ev.target.closest("button[data-i]");if(!b)return;S.mode="single";setPressed("mode","single");$("s1").value=b.dataset.i;drawCustom();bindH();showMode();drawH();$("hIn").scrollIntoView({block:"start"})};
+
+function plot3d(sel,sol){
+ const el=$("plot3d");if(!window.Plotly||el.offsetParent===null)return;
+ const ink=cssc("--ink"),line=cssc("--line"),mute=cssc("--mute");
+ const T=[],all=[];const ok=sel.h.every(Number.isFinite)&&sel.r0>0;
+ if(ok){const n=36,m=20,x=[],y=[],z=[];for(let i=0;i<=m;i++){const ph=Math.PI*i/m,xr=[],yr=[],zr=[];for(let j=0;j<=n;j++){const th=2*Math.PI*j/n;xr.push(sel.h[0]+sel.r0/2*Math.sin(ph)*Math.cos(th));yr.push(sel.h[1]+sel.r0*Math.sin(ph)*Math.sin(th));zr.push(sel.h[2]+sel.r0*Math.cos(ph))}x.push(xr);y.push(yr);z.push(zr)}
+  T.push({type:"surface",x,y,z,opacity:.32,showscale:false,colorscale:[[0,"#0033a0"],[1,"#4a7bea"]],hoverinfo:"skip",name:"Solute sphere",showlegend:true,lighting:{ambient:.8,diffuse:.5,specular:.2}});
+  T.push({type:"scatter3d",mode:"markers",x:[sel.h[0]],y:[sel.h[1]],z:[sel.h[2]],marker:{size:5,color:"#0033a0",line:{color:"#fff",width:1}},name:"Sphere centre",text:[sel.name],hovertemplate:"%{text}<br>δD %{x}, δP %{y}, δH %{z}<br>R₀ "+f(sel.r0,1)+"<extra></extra>"});
+  all.push([sel.h[0]-sel.r0/2,sel.h[1]-sel.r0,sel.h[2]-sel.r0],[sel.h[0]+sel.r0/2,sel.h[1]+sel.r0,sel.h[2]+sel.r0])}
+ const pv=sol.parts.filter(p=>p.h.every(Number.isFinite));
+ if(pv.length){const cl=pv.length===2?pv:[...pv,pv[0]];T.push({type:"scatter3d",mode:"lines+markers",x:cl.map(p=>p.h[0]),y:cl.map(p=>p.h[1]),z:cl.map(p=>p.h[2]),text:cl.map(p=>p.name),line:{color:mute,width:3,dash:"dot"},marker:{size:5,symbol:"diamond",color:mute},name:"Mixture components",hovertemplate:"%{text}<extra></extra>"});pv.forEach(p=>all.push(p.h))}
+ const sp=sol.pts.filter(p=>p.every(Number.isFinite));
+ if(sp.length){T.push({type:"scatter3d",mode:"markers+text",x:sp.map(p=>p[0]),y:sp.map(p=>p[1]),z:sp.map(p=>p[2]),text:sp.map((p,i)=>sp.length>1?"Solvent set "+(i+1):"Solvent"),textposition:"top center",textfont:{color:ink,size:13},marker:{size:8,color:"#ffb400",line:{color:ink,width:1.5}},name:sol.name.length>40?sol.name.slice(0,38)+"...":sol.name,hovertemplate:"δD %{x:.1f}, δP %{y:.1f}, δH %{z:.1f}<extra></extra>"});sp.forEach(p=>all.push(p));
+  if(ok)sp.forEach(p=>T.push({type:"scatter3d",mode:"lines",x:[sel.h[0],p[0]],y:[sel.h[1],p[1]],z:[sel.h[2],p[2]],line:{color:"#ffb400",width:4,dash:"dash"},hoverinfo:"skip",showlegend:false}))}
+ if(!all.length)all.push([18,8,8]);
+ const rg=k=>{const v=all.map(p=>p[k]);let lo=Math.min(...v),hi=Math.max(...v);const pad=k?3:1.5,mn=k?14:7;lo-=pad;hi+=pad;if(hi-lo<mn){const c=(hi+lo)/2;lo=c-mn/2;hi=c+mn/2}lo=Math.max(0,Math.floor(lo));hi=Math.ceil(hi);return[lo,hi]};
+ const rD=rg(0),rP=rg(1),rH=rg(2),inR=h=>h[0]>=rD[0]&&h[0]<=rD[1]&&h[1]>=rP[0]&&h[1]<=rP[1]&&h[2]>=rH[0]&&h[2]<=rH[1];
+ if($("showLib").checked){const L=SOLV.filter(r=>inR(sh(r))),reds=L.map(r=>ra(sel.h,sh(r))/sel.r0);
+  if(L.length)T.splice(ok?2:0,0,{type:"scatter3d",mode:"markers",x:L.map(r=>r[1]),y:L.map(r=>r[2]),z:L.map(r=>r[3]),text:L.map(r=>r[0]),customdata:reds,marker:{size:4,color:reds.map(v=>v<1?"#0a9f50":mute),opacity:.9},name:"Nearby library solvents (green inside)",hovertemplate:"%{text}<br>R.E.D. %{customdata:.2f}<extra></extra>"})}
+ const sx=2*(rD[1]-rD[0]),sy=rP[1]-rP[0],sz=rH[1]-rH[0],mx=Math.max(sx,sy,sz);
+ const ax=(t,r)=>({title:{text:el.dataset.tfix==="2"?t:"",font:{size:15,color:ink}},range:r,gridcolor:line,zerolinecolor:line,linecolor:line,showbackground:false,tickfont:{color:mute},color:ink});
+ Plotly.react(el,T,{paper_bgcolor:"rgba(0,0,0,0)",font:{family:"Source Sans 3, system-ui, sans-serif",color:ink,size:13},margin:{l:0,r:0,t:0,b:0},uirevision:"hsp",
+  legend:{orientation:"h",x:0,y:1,yanchor:"top",bgcolor:"rgba(0,0,0,0)",font:{size:12}},hoverlabel:{font:{family:"Source Sans 3, sans-serif"}},
+  scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD (MPa½)",rD),yaxis:ax("δP (MPa½)",rP),zaxis:ax("δH (MPa½)",rH),camera:{eye:{x:1.5,y:1.5,z:.9}}}},
+  {responsive:true,displaylogo:false,modeBarButtonsToRemove:["toImage"]});
+ if(!el.dataset.tfix){el.dataset.tfix="1";const k=["x","y","z"].map(a=>"scene."+a+"axis.title.text"),t=["δD (MPa½)","δP (MPa½)","δH (MPa½)"];
+  setTimeout(()=>{el.dataset.tfix="2";Plotly.relayout(el,Object.fromEntries(k.map((x,i)=>[x,t[i]]))).catch(()=>{})},600)}}
+
+function showMode(){["single","dual","des","il"].forEach(k=>$("m-"+k).hidden=S.mode!==k)}
+function bindH(){document.querySelectorAll("#hIn input,#hIn select").forEach(el=>{if(["s1","poly","blend3","des3","il2"].includes(el.id)||/^d[ABC]l$/.test(el.id))return;el.oninput=drawH;el.onchange=drawH})}
+function goalText(){$("goalHint").textContent=S.goal==="resist"?"For membranes, seals, coatings and containers: you want a high R.E.D. Rankings list the most resistant first.":"For casting solutions, cleaning and processing: you want a low R.E.D."}
+document.querySelectorAll("#goal button").forEach(b=>b.onclick=()=>{S.goal=b.dataset.v;setPressed("goal",S.goal);goalText();drawH();drawPair()});
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.v;setPressed("mode",S.mode);showMode();drawH()});
+$("s1").onchange=()=>{drawCustom();bindH();drawH()};$("poly").onchange=()=>{drawCustom();bindH();drawH()};
+$("blend3").onchange=()=>{drawBlend();bindH();drawH()};$("des3").onchange=()=>{drawDES();bindH();drawH()};$("il2").onchange=()=>{drawIL();bindH();drawH()};
+$("showLib").onchange=drawH;
+drawBlend();drawDES();drawIL();drawCustom();
+restore([...document.querySelectorAll("#hIn input[id],#hIn select[id]")].map(e=>e.id).filter(id=>!["s1","poly","blend3","des3","il2"].includes(id)&&!/^d[ABC]l$/.test(id)));
+setPressed("mode",S.mode);setPressed("goal",S.goal);showMode();bindH();goalText();
+$("reset").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$("copy").onclick=async()=>{const txt=`R.E.D. ${$("red").textContent} (${$("verdict").textContent}). `+[...$("kv").children].map(x=>x.textContent).reduce((a,x,i)=>a+(i%2?x+"; ":x+": "),"");try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy not allowed here"}setTimeout(()=>$("copy").textContent="Copy result",1800)};
+document.querySelectorAll("#jumps button").forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({block:"start"}));
+
+/* ---------- SMILES and group contribution ---------- */
+function parseSmiles(s){
+ s=s.trim();if(!s)throw Error("Enter a SMILES string.");
+ const atoms=[],bonds=[],ring={},stack=[];let prev=null,bo=null,i=0;
+ const addBond=(a,b,o)=>{if(a===null||b===null||a===b)throw Error("Bond without two atoms near position "+(i+1)+".");bonds.push([a,b,o])};
+ const ORG=/^(Cl|Br|B|C|N|O|P|S|F|I|b|c|n|o|p|s)/;
+ while(i<s.length){const ch=s[i];
+  if(ch==="("){stack.push(prev);i++;continue}
+  if(ch===")"){if(!stack.length)throw Error("Unmatched ) at position "+(i+1)+".");prev=stack.pop();i++;continue}
+  if("-=#:$/\\".includes(ch)){bo=ch==="="?2:ch==="#"?3:ch===":"?1.5:ch==="$"?4:1;i++;continue}
+  if(ch==="."){prev=null;i++;continue}
+  if(/[0-9%]/.test(ch)){let n;if(ch==="%"){n=s.substr(i+1,2);i+=3}else{n=ch;i++}
+   if(prev===null)throw Error("Ring number before any atom.");
+   if(ring[n]){const r=ring[n];const o=bo??r.bo??(atoms[r.a].arom&&atoms[prev].arom?1.5:1);addBond(r.a,prev,o);delete ring[n]}else ring[n]={a:prev,bo};bo=null;continue}
+  let a;
+  if(ch==="["){const j=s.indexOf("]",i);if(j<0)throw Error("Unclosed [ at position "+(i+1)+".");const t=s.slice(i+1,j);i=j+1;
+   const m=t.match(/^(\d*)(Cl|Br|Si|Se|se|as|[A-Z][a-z]?|[bcnops])(@*)(?:H(\d*))?(?:([+-]+)(\d*))?/);if(!m)throw Error("Cannot read ["+t+"].");
+   const sym=m[2],arom=sym===sym.toLowerCase();let chg=0;if(m[5]){chg=(m[5][0]==="+"?1:-1)*(m[6]?+m[6]:m[5].length)}
+   a={el:arom?sym[0].toUpperCase()+sym.slice(1):sym,arom,br:true,h:m[4]===undefined?0:(m[4]===""?1:+m[4]),chg}}
+  else{const m=s.slice(i).match(ORG);if(!m)throw Error("Cannot read '"+ch+"' at position "+(i+1)+".");i+=m[0].length;const t=m[0],arom=/^[bcnops]$/.test(t);a={el:arom?t.toUpperCase():t,arom,br:false,chg:0}}
+  const idx=atoms.length;atoms.push(a);
+  if(prev!==null)addBond(prev,idx,bo??(a.arom&&atoms[prev].arom?1.5:1));bo=null;prev=idx}
+ if(Object.keys(ring).length)throw Error("A ring is opened but never closed.");
+ if(stack.length)throw Error("Unmatched ( in the SMILES.");
+ const nb=atoms.map(()=>[]);bonds.forEach(([a,b,o])=>{nb[a].push({j:b,o});nb[b].push({j:a,o})});
+ const VAL={B:[3],C:[4],N:[3,5],O:[2],P:[3,5],S:[2,4,6],F:[1],Cl:[1],Br:[1],I:[1]};
+ atoms.forEach((a,k)=>{if(a.br)return;if(a.arom&&(a.el==="O"||a.el==="S")){a.h=0;return}const sum=nb[k].reduce((t,x)=>t+(x.o===1.5?1:x.o),0)+(a.arom?1:0);const v=(VAL[a.el]||[0]).find(v=>v>=sum);a.h=v===undefined?0:v-sum});
+ return{atoms,bonds,nb}}
+
+function groupsFromSmiles(smi){
+ const{atoms,bonds,nb}=parseSmiles(smi),cnt={},used=new Set(),warn=[];const add=(k,n=1)=>{if(n>0)cnt[k]=(cnt[k]||0)+n};
+ const isO=j=>atoms[j].el==="O",term=j=>nb[j].length===1;
+ let aroRings=0;const seen=new Set();
+ atoms.forEach((a,i)=>{if(!a.arom||seen.has(i))return;const comp=[],st=[i];seen.add(i);
+  while(st.length){const k=st.pop();comp.push(k);nb[k].forEach(x=>{if(x.o===1.5&&atoms[x.j].arom&&!seen.has(x.j)){seen.add(x.j);st.push(x.j)}})}
+  const inC=new Set(comp),E=bonds.filter(([p,q,o])=>o===1.5&&inC.has(p)&&inC.has(q)).length,rings=Math.max(1,E-comp.length+1);aroRings+=rings;
+  const subs=comp.filter(q=>nb[q].some(x=>!inC.has(x.j))).length;
+  if(comp.length===6&&rings===1&&comp.every(q=>atoms[q].el==="C")&&subs>0){add(subs===1?"Ph":subs===2?"Phe":"Phe"+Math.min(subs,6));comp.forEach(q=>used.add(q))}
+  else{comp.forEach(q=>{const A=atoms[q];used.add(q);if(A.el==="C")add(A.h?"dCH":"dC");else if(A.el==="N"){if(A.h)add("NH");else add("aN")}else if(A.el==="O")add("O");else if(A.el==="S")add("S");else warn.push("Aromatic "+A.el+" is not in the group table and was left out.")});
+   add("ring",rings);add("conj",Math.floor(comp.length/2));if(comp.some(q=>atoms[q].el!=="C"))warn.push("Heteroaromatic ring: estimated atom by atom, so treat the result as rough.")}});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="N")return;const os=nb[i].filter(x=>isO(x.j)&&term(x.j));if(os.length===2){add("NO2");used.add(i);os.forEach(x=>used.add(x.j))}});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="P")return;const os=nb[i].filter(x=>isO(x.j));used.add(i);if(os.length>=4){add("PO4");os.forEach(x=>used.add(x.j))}else warn.push("Phosphorus outside a phosphate is not in the group table and was left out.")});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="C")return;const dO=nb[i].find(x=>x.o===2&&isO(x.j)&&!used.has(x.j));if(!dO)return;
+  const sO=nb[i].filter(x=>x.o===1&&isO(x.j)&&!used.has(x.j)),oh=sO.find(x=>atoms[x.j].h>0||atoms[x.j].chg<0),oe=sO.find(x=>nb[x.j].length===2);
+  used.add(i);used.add(dO.j);
+  if(oh){add("COOH");used.add(oh.j)}else if(oe){add(a.h>0?"HCOO":"COO");used.add(oe.j)}else if(a.h>0)add("CHO");else add("CO");
+  if(nb[i].some(x=>atoms[x.j].el==="N"))warn.push("Amide: counted as >C=O plus its N group, the usual approximation in this method.")});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="C")return;const n3=nb[i].find(x=>x.o===3&&atoms[x.j].el==="N"&&term(x.j));if(n3){add("CN");used.add(i);used.add(n3.j)}});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="S")return;used.add(i);const so=nb[i].filter(x=>isO(x.j)&&x.o===2);if(so.length){so.forEach(x=>used.add(x.j));warn.push("Sulfoxide or sulfone (S=O) is not in the Hoftyzer and Van Krevelen table and was left out, so δP and δH are too low. Use a measured value (for DMSO see the library).");return}if(a.h>0)add("SH");else add("S")});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="O")return;used.add(i);if(a.h>0||a.chg<0){add("OH");if(a.h>=2)warn.push("Water cannot be estimated by group contribution: use the library value.")}else if(nb[i].length>=2)add("O");else warn.push("An O with a double bond outside a carbonyl was left out.")});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="N")return;used.add(i);if(a.chg)warn.push("Charged nitrogen is not in the group table and was left out.");else if(a.h>=2)add("NH2");else if(a.h===1)add("NH");else{add("N");if(nb[i].some(x=>x.o>=2))warn.push("Imine or other double bonded N counted as >N-.")}});
+ atoms.forEach((a,i)=>{if(used.has(i)||!["F","Cl","Br","I"].includes(a.el))return;used.add(i);add(a.el)});
+ atoms.forEach((a,i)=>{if(used.has(i)||a.el!=="C")return;used.add(i);const mo=Math.max(0,...nb[i].map(x=>x.o));
+  if(mo===3)add(a.h?"tCH":"tC");else if(mo===2)add(a.h>=2?"dCH2":a.h===1?"dCH":"dC");else{add(a.h>=3?"CH3":a.h===2?"CH2":a.h===1?"CH":"C");if(a.h===4)warn.push("Methane counted as -CH₃.")}});
+ atoms.forEach((a,i)=>{if(!used.has(i))warn.push("Atom "+a.el+" is not in the group table and was left out.")});
+ const par=atoms.map((_,i)=>i),fd=x=>par[x]===x?x:(par[x]=fd(par[x]));bonds.forEach(([a,b])=>{par[fd(a)]=fd(b)});const comps=new Set(atoms.map((_,i)=>fd(i))).size;
+ const cyc=bonds.length-atoms.length+comps;add("ring",Math.max(0,cyc-aroRings));
+ if(comps>1)warn.push("The SMILES holds "+comps+" separate molecules or ions; they were added together.");
+ const el={};let mw=0;atoms.forEach(a=>{el[a.el]=(el[a.el]||0)+1;el.H=(el.H||0)+(a.h||0)});Object.entries(el).forEach(([k,n])=>mw+=n*(MASS[k]||0));
+ const order=["C","H",...Object.keys(el).filter(k=>k!=="C"&&k!=="H").sort()].filter(k=>el[k]);
+ const formula=order.map(k=>k+(el[k]>1?el[k]:"")).join("");
+ return{cnt,warn:[...new Set(warn)],mw,formula}}
+
+function hvk(cnt,sym,Vover){let fd=0,fp2=0,eh=0,E=0,V=0;const miss=[],rows=[];
+ GK.forEach(k=>{const n=cnt[k]||0;if(!n)return;const g=G[k];if(g[1]===null||g[2]===null||g[3]===null)miss.push(g[0]);
+  fd+=n*(g[1]||0);fp2+=n*(g[2]||0)**2;eh+=n*(g[3]||0);E+=n*g[4];V+=n*g[5];rows.push([g[0],n,g[1],g[2],g[3],g[5]])});
+ const Vu=Vover>0?Vover:V;return{h:[fd/Vu,sym*Math.sqrt(fp2)/Vu,Math.sqrt(eh/Vu)],V:Vu,Vf:V,dF:Math.sqrt(E/V),miss,rows}}
+
+let EST={name:"Ethyl acetate",cnt:{},warn:[],mw:NaN,formula:"",smiles:""};
+$("eGroups").innerHTML=GK.map(k=>`<div><label for="g_${k}">${G[k][0]}</label><input id="g_${k}" type="number" min="0" step="1" value="0"></div>`).join("");
+function setCounts(c){GK.forEach(k=>{$("g_"+k).value=c[k]||0})}
+function readCounts(){const c={};GK.forEach(k=>{const n=Math.max(0,Math.round(num("g_"+k)||0));if(n)c[k]=n});return c}
+function libMatch(name){const n=name.trim().toLowerCase();if(!n)return null;const k=ALIAS[n]||Object.keys(SMI).find(x=>x.toLowerCase()===n||x.toLowerCase().replace(/\s*\(.*\)$/,"")===n);return k?{name:k,smiles:SMI[k]}:null}
+function runSmiles(smi,name){try{const r=groupsFromSmiles(smi);EST={name:name||EST.name,smiles:smi,...r};$("eSmi").value=smi;setCounts(r.cnt);if(name){$("eTitle").textContent=name;$("eNameOut").value=name+" (estimated)"}drawEst();return true}catch(e){$("eWarn").innerHTML=`<div class="warnbox">${esc(e.message)}</div>`;return false}}
+function drawEst(){
+ const cnt=readCounts(),sym=+$("eSym").value,rho=num("eRho"),mw=EST.mw,Vo=rho>0&&Number.isFinite(mw)?mw/rho:0,r=hvk(cnt,sym,Vo);
+ document.querySelectorAll("#eGroups div").forEach(d=>d.classList.toggle("on",+d.querySelector("input").value>0));
+ $("eFormula").textContent=(EST.formula?EST.formula+", ":"")+(Number.isFinite(mw)?"M = "+f(mw,2)+" g/mol":"");
+ const okV=r.Vf>0;
+ $("eStat").innerHTML=okV?stats([[f(r.h[0],1),"δD (MPa½)"],[f(r.h[1],1),"δP (MPa½)"],[f(r.h[2],1),"δH (MPa½)"],[f(dt(r.h),1),"δ total from HSP"],[f(r.dF,1),"δ Fedors (Hildebrand)"],[f(r.V,1),"V (cm³/mol)"+(Vo?", from density":", Fedors")]]):stats([["n/a","Add at least one group"]]);
+ const w=[...EST.warn];if(r.miss.length)w.push("No Hoftyzer and Van Krevelen value for "+r.miss.join(", ")+": counted as 0 in the affected parameter.");
+ $("eWarn").innerHTML=w.map(x=>`<div class="warnbox">${esc(x)}</div>`).join("");
+ const lib=Object.keys(SMI).find(k=>SMI[k]===EST.smiles),lr=lib&&(SOLV.find(s=>s[0]===lib)||SOLID.find(s=>s[0]===lib));
+ $("eCompare").textContent=lr&&okV?`Measured values for ${lib} (Hansen 2007): ${lr[1]}, ${lr[2]}, ${lr[3]} MPa½, V ${lr[4]} cm³/mol. Ra between estimate and measured: ${f(ra(r.h,sh(lr)),1)} MPa½.`:"";
+ $("eTable").tBodies[0].innerHTML=r.rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]??""}</td><td class="n">${x[3]??""}</td><td class="n">${x[4]??""}</td><td class="n">${x[5]}</td></tr>`).join("")||`<tr><td colspan="6">No groups yet</td></tr>`;
+ EST.res=okV?r:null;setR0();save()}
+function setR0(auto){const sel=$("eR0src");if(!sel.options.length)sel.innerHTML=POLY.map((p,i)=>`<option value="${i}">${esc(p[0].replace(/ \(.*\)$/,""))} (R₀ ${f(p[4],1)})</option>`).join("")+`<option value="own">My own measured value</option>`;
+ const r=EST.res;if(sel.dataset.user!=="1"&&r&&r.h){let b=0,bd=1e9;POLY.forEach((p,i)=>{const d=ra(r.h,sh(p));if(d<bd){bd=d;b=i}});sel.value=String(b)}
+ if(sel.value!=="own"){const p=POLY[+sel.value];$("eR0").value=f(p[4],1);$("eR0").readOnly=true;
+  $("eR0note").textContent=`R₀ cannot come from groups: it is fitted from solubility tests. As a stand-in, R₀ = ${f(p[4],1)} MPa½ is taken from ${p[0]} (Hansen 2007)${sel.dataset.user==="1"?"":", the library polymer closest in HSP to this compound"}. Replace it with your compound's own fitted R₀ by choosing "My own measured value".`}
+ else{$("eR0").readOnly=false;$("eR0note").textContent="Enter the R₀ you fitted from your own solubility tests (Hansen 2007, chapter 1)."}}
+document.addEventListener("change",e=>{if(e.target.id==="eR0src"){e.target.dataset.user="1";setR0();save()}});
+function drawMine(){$("eMine").innerHTML=MINE.length?`<span class="lab" style="margin-top:10px">My compounds</span><div class="scroll"><table><thead><tr><th>Name</th><th>δD, δP, δH</th><th>V</th><th>R₀</th><th></th></tr></thead><tbody>${MINE.map((m,i)=>`<tr><td>${esc(m.name)}</td><td class="n">${m.h.map(x=>f(x,1)).join(", ")}</td><td class="n">${f(m.V,1)}</td><td class="n">${f(m.r0,1)}</td><td><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:""}
+$("eMine").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;MINE.splice(+b.dataset.del,1);saveMine();if(/^e/.test($("poly").value))$("poly").value="0";if(/^e/.test($("s1").value))$("s1").value="13";refreshLists()};
+function refreshLists(){fillPoly();fillSolventSelect($("s1"),"Custom solvent (enter values)");[1,2,3].forEach(k=>$("b"+k)&&fillSolventSelect($("b"+k)));fillDesLists();fillPair();drawMine();bindH();drawH();drawPair()}
+$("eSave").onclick=()=>{const r=EST.res;if(!r){$("eWarn").innerHTML=`<div class="warnbox">Nothing to save yet.</div>`;return}
+ const name=($("eNameOut").value||"My compound").trim(),r0=num("eR0");MINE.push({name,h:r.h.map(x=>+x.toFixed(2)),V:+r.V.toFixed(1),r0:r0>0?r0:POLY[0][4],smiles:EST.smiles});saveMine();refreshLists();
+ $("eSave").textContent="Saved";setTimeout(()=>$("eSave").textContent="Save to my compounds",1600)};
+$("eEx").innerHTML=`<option value="">Choose a compound...</option>`+Object.keys(SMI).map(k=>`<option>${esc(k)}</option>`).join("");
+$("eEx").onchange=()=>{const k=$("eEx").value;if(k){$("eRho").value="";runSmiles(SMI[k],k)}};
+$("eGo").onclick=()=>{const s=$("eSmi").value.trim(),lib=Object.keys(SMI).find(k=>SMI[k]===s);runSmiles(s,lib||"Compound from SMILES")};
+$("eSmi").onkeydown=e=>{if(e.key==="Enter")$("eGo").click()};
+GK.forEach(k=>{$("g_"+k).oninput=()=>{EST.warn=[];EST.smiles="";EST.mw=NaN;EST.formula="";$("eTitle").textContent="Compound from groups";drawEst()}});
+$("eSym").onchange=drawEst;$("eRho").oninput=drawEst;
+document.querySelectorAll("#eTab button").forEach(b=>b.onclick=()=>{S.eTab=b.dataset.v;showTab();save()});
+function showTab(){setPressed("eTab",S.eTab);["smiles","draw","ask","groups"].forEach(k=>$("t-"+k).hidden=S.eTab!==k);if(S.eTab==="draw")loadJsme();if(S.eTab==="groups")document.querySelector("#est details").open=true}
+
+// JSME structure editor, shipped with the site
+let jsmeApp=null,jsmeLoading=false;
+function loadJsme(){if(jsmeApp||jsmeLoading)return;jsmeLoading=true;
+ window.jsmeOnLoad=()=>{try{$("jsmeBox").innerHTML="";jsmeApp=new JSApplet.JSME("jsmeBox","100%","360px",{options:"oldlook,star"});if(EST.smiles)jsmeApp.readGenericMolecularInput(EST.smiles)}catch(e){$("jsmeBox").innerHTML=`<p class="hint" style="padding:16px">The editor could not start here. Use the SMILES or name tabs instead.</p>`}};
+ const s=document.createElement("script");s.src="jsme/jsme.nocache.js";s.onerror=()=>{$("jsmeMsg").textContent="The editor could not load here. Use the SMILES or name tabs instead."};document.body.appendChild(s);
+ setTimeout(()=>{if(!jsmeApp&&$("jsmeMsg"))$("jsmeMsg").textContent="The editor is taking a while to load. You can use the SMILES or name tabs meanwhile."},12000)}
+$("eUseDraw").onclick=()=>{if(!jsmeApp)return;const s=jsmeApp.smiles();if(!s){$("eWarn").innerHTML=`<div class="warnbox">Draw a structure first.</div>`;return}const lib=Object.keys(SMI).find(k=>SMI[k]===s);runSmiles(s,lib||"Drawn compound")};
+
+// Name or formula: library match first, then PubChem
+let asking=false;
+const PC="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/";
+async function pcProps(path){for(const props of ["SMILES,Title,MolecularFormula","IsomericSMILES,Title,MolecularFormula"]){const r=await fetch(PC+path+"/property/"+props+"/JSON");if(r.status===404)return null;if(!r.ok)continue;const j=await r.json(),p=j?.PropertyTable?.Properties?.[0];if(p)return p}return null}
+async function lookup(text){const msg=$("eAskMsg");if(asking)return;asking=true;msg.textContent="Looking up "+text+" in PubChem...";
+ try{const isF=/^([A-Z][a-z]?\d*)+$/.test(text)&&/\d/.test(text);let p=null,many=0;
+  if(isF){const r=await fetch(PC+"fastformula/"+encodeURIComponent(text)+"/cids/JSON");if(r.ok){const ids=(await r.json())?.IdentifierList?.CID||[];many=ids.length;if(ids.length)p=await pcProps("cid/"+ids[0])}}
+  if(!p&&!isF)p=await pcProps("name/"+encodeURIComponent(text));
+  if(!p){msg.textContent="PubChem found no compound for "+text+". Try another name, a SMILES or the drawing tab.";return}
+  const smi=String(p.SMILES||p.IsomericSMILES||p.CanonicalSMILES||p.ConnectivitySMILES||"").replace(/[@\/\\]/g,""),name=String(p.Title||text);
+  const ok=smi&&runSmiles(smi,name);
+  msg.textContent="PubChem: "+name+" ("+String(p.MolecularFormula||"")+"), SMILES "+smi+". "+(isF&&many>1?"This formula matches "+many+" PubChem compounds; the first was used, so check it is the isomer you mean. ":"")+(ok?"Check the structure before relying on it.":"The SMILES could not be read here; try the drawing tab.")}
+ catch(e){msg.textContent="PubChem could not be reached. Check your connection, or enter a SMILES or draw the structure."}
+ finally{asking=false}}
+$("eAsk").onclick=()=>{const t=$("eName").value.trim();if(!t)return;const m=libMatch(t);if(m){runSmiles(m.smiles,m.name);$("eAskMsg").textContent="Found in the library: "+m.name+".";return}lookup(t)};
+$("eName").onkeydown=e=>{if(e.key==="Enter")$("eAsk").click()};
+
+/* ---------- Pair check ---------- */
+function pairList(){const L=[];SOLV.forEach((r,i)=>L.push({v:"s"+i,name:r[0],h:sh(r),V:r[4],kind:"liquid"}));SOLID.forEach((r,i)=>L.push({v:"x"+i,name:r[0],h:sh(r),V:r[4],kind:"solid"}));POLY.forEach((r,i)=>L.push({v:"p"+i,name:r[0],h:sh(r),r0:r[4],kind:"polymer"}));MINE.forEach((m,i)=>L.push({v:"m"+i,name:m.name,h:m.h,V:m.V,kind:"mine"}));return L}
+function fillPair(){const L=pairList(),grp=(k,lab)=>{const o=L.filter(c=>c.kind===k);return o.length?`<optgroup label="${lab}">${o.map(c=>`<option value="${c.v}">${esc(c.name)}</option>`).join("")}</optgroup>`:""},h=grp("liquid","Library liquids")+grp("solid","Crystalline solids")+grp("polymer","Polymers")+grp("mine","My compounds");
+ ["pa","pb"].forEach(id=>{const v=$(id).value;$(id).innerHTML=h;if([...$(id).options].some(o=>o.value===v))$(id).value=v})}
+function lle(A,V1,V2,T){const k=(1/Math.sqrt(V1)+1/Math.sqrt(V2))**2,Tc=2*A/(R*k);return{Tc,chi:V1*A/(R*T),chic:0.5*(1+Math.sqrt(V1/V2))**2,mis:T>Tc}}
+const ucst=(H,T)=>H.Tc>T?f(H.Tc-273.15,0)+" °C":"below "+f(T-273.15,0)+" °C";
+function drawPair(){const L=pairList(),a=L.find(c=>c.v===$("pa").value),b=L.find(c=>c.v===$("pb").value);if(!a||!b)return;
+ const T=(Number.isFinite(num("pT"))?num("pT"):25)+273.15,al=num("pAl")>0?num("pAl"):0.6,Vp=num("pVp")>0?num("pVp"):100000,Va=a.kind==="polymer"?Vp:a.V,Vb=b.kind==="polymer"?Vp:b.V,d=ra(a.h,b.h);
+ const one=(a.r0&&!b.r0)?{s:a,p:b}:(b.r0&&!a.r0)?{s:b,p:a}:null;let html="",note="";const st=[[f(d,2),"Ra (MPa½)"]];
+ const H=lle(al*d*d/4,Va,Vb,T),Hi=lle((dt(a.h)-dt(b.h))**2,Va,Vb,T);
+ if(a.v===b.v){html=`<span class="verdict v-warn">Choose two different compounds</span>`}
+ else if(one){const red=d/one.s.r0,[c,t]=cls(red);html=`<span class="verdict ${c}">${t}</span>`;st.push([f(red),"R.E.D. in the "+one.s.name.split(" (")[0]+" sphere"]);note="One compound is a polymer with a Hansen sphere, so its R.E.D. decides. The verdict follows the goal chosen at the top (dissolve or solute resistance).";}
+ else{html=H.mis?`<span class="verdict v-ok">Predicted miscible in all proportions at ${f(T-273.15,0)} °C</span>`:`<span class="verdict v-bad">Predicted to split into two liquid phases at ${f(T-273.15,0)} °C</span>`;
+  note=(a.kind==="polymer"&&b.kind==="polymer"?"Two polymers: their large molar volumes make χc tiny, so only very close HSP pairs mix. ":"")+(a.kind==="solid"||b.kind==="solid"?"For a crystalline solid this describes mixing of its liquid (melt or subcooled) form; use the solid solubility tool on the Hildebrand page for how much dissolves. ":"")+"Hansen route: A = αRa²/4 in the Flory-Huggins critical condition. Hildebrand route: A = Δδ². Both predict only upper critical solution behaviour."+(a.name==="Water"||b.name==="Water"?" Water is a known outlier: treat this verdict with caution.":"");
+  if(H.mis!==Hi.mis)note+=" The Hansen and Hildebrand routes disagree here. Because the methods conflict, test these components experimentally before relying on either result."}
+ st.push([ucst(H,T),"Hansen UCST"],[f(H.chi,2)+" / "+f(H.chic,2),"χ / χc (Hansen, per V of A)"],[ucst(Hi,T),"Hildebrand UCST"],[f(Math.abs(dt(a.h)-dt(b.h)),1),"Δδ (MPa½)"]);
+ $("pVerdict").innerHTML=`<span class="lab">${esc(a.name)} with ${esc(b.name)}</span>`+html;$("pStat").innerHTML=stats(st);$("pNote").textContent=note;save()}
+fillPair();$("pa").value="s6";$("pb").value="s20";restore(["pa","pb","pT","pAl","pVp"]);
+document.querySelectorAll("#pIn input,#pIn select").forEach(el=>{el.oninput=drawPair;el.onchange=drawPair});
+
+/* ---------- Hildebrand ---------- */
+const HSOL=[...POLY.map(r=>({name:r[0],h:sh(r),kind:"polymer"})),...SOLID.map(r=>({name:r[0],h:sh(r),V:r[4],kind:"solid"})),...SOLV.map(r=>({name:r[0],h:sh(r),V:r[4],kind:"liquid"}))];
+const hopt=k=>HSOL.map((r,i)=>r.kind===k?`<option value="${i}">${esc(r.name)}</option>`:"").join("");
+$("hp").innerHTML=`<optgroup label="Polymers">${hopt("polymer")}</optgroup><optgroup label="Crystalline solids">${hopt("solid")}</optgroup><optgroup label="Liquids (liquid-liquid)">${hopt("liquid")}</optgroup><option value="c">Custom solute (enter δ and V)</option>`;
+$("hs").innerHTML=opt(SOLV,"Custom solvent (enter δ and V)");$("hs").value="6";
+$("ss").innerHTML=opt(SOLID,"Custom solid");$("sv").innerHTML=opt(SOLV);$("sv").value="17";
+function fillSolid(){const v=$("ss").value;if(v==="c")return;const r=SOLID[+v];$("sTm").value=r[5];$("sH").value=r[6];$("sV").value=r[4];$("sd").value=f(dt(sh(r)),1)}
+function hCustom(){$("hpCustom").innerHTML=$("hp").value==="c"?`<div class="row"><div><label for="hpd">Solute δ (MPa½)</label><input id="hpd" type="number" step="0.1" value="20"></div><div><label for="hpv">Solute V (cm³/mol), blank for a polymer</label><input id="hpv" type="number" step="0.1" value="100"></div></div>`:"";
+ $("hsCustom").innerHTML=$("hs").value==="c"?`<div class="row"><div><label for="hsd">Solvent δ (MPa½)</label><input id="hsd" type="number" step="0.1" value="19"></div><div><label for="hsv">V₁ (cm³/mol)</label><input id="hsv" type="number" step="0.1" value="100"></div></div>`:""}
+const chiH=(V1,d1,d2,T)=>0.34+V1*(d1-d2)**2/(R*T);
+const chiHSP=(V1,h1,h2,T,a)=>a*V1*ra(h1,h2)**2/(4*R*T);
+function drawStrip(sd,okFn,selIdx){const svg=$("hstrip"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const lo=12,hi=50,X=v=>16+(v-lo)/(hi-lo)*(W-32),y0=H-34;
+ let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2"/>`;
+ for(let v=15;v<=50;v+=5)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y0}" y2="${y0+5}" stroke="var(--mute)"/><text x="${X(v)}" y="${y0+20}" font-size="13" text-anchor="middle" fill="var(--mute)">${v}</text>`;
+ g+=`<text x="${W-16}" y="${H-2}" font-size="13" text-anchor="end" fill="var(--mute)">δ (MPa½)</text>`;
+ const pts=SOLV.map((r,i)=>({d:dt(sh(r)),i,ok:okFn(r)})).sort((a,b)=>a.d-b.d);let lastX=-99,lvl=0;
+ pts.forEach(p=>{const x=X(p.d);lvl=x-lastX<9?(lvl+1)%4:0;lastX=x;g+=`<circle cx="${x}" cy="${y0-8-lvl*10}" r="4.5" fill="${p.ok?"var(--ok)":"var(--bg)"}" stroke="${p.i===selIdx?"#ffb400":"var(--mute)"}" stroke-width="${p.i===selIdx?3:1.5}"><title>${esc(SOLV[p.i][0])}: ${f(p.d,1)}</title></circle>`});
+ if(Number.isFinite(sd)){const x=X(Math.min(hi,Math.max(lo,sd)));g+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--lnk)" stroke-width="3"/><text x="${x}" y="11" font-size="13" font-weight="700" text-anchor="${x>W-90?"end":x<90?"start":"middle"}" fill="var(--ink)">Solute ${f(sd,1)}</text>`}
+ svg.innerHTML=g}
+function drawHil(){const T=(Number.isFinite(num("hT"))?num("hT"):25)+273.15;
+ const ps=$("hp").value==="c"?{name:"Custom solute",d:num("hpd"),V:num("hpv")>0?num("hpv"):null,kind:num("hpv")>0?"liquid":"polymer"}:{...HSOL[+$("hp").value]};if(ps.h)ps.d=dt(ps.h);
+ const cs=$("hs").value==="c"?{name:"Custom solvent",d:num("hsd"),V:num("hsv")}:(r=>({name:r[0],h:sh(r),d:dt(sh(r)),V:r[4]}))(SOLV[+$("hs").value]);
+ const dd=Math.abs(ps.d-cs.d),c1=chiH(cs.V,cs.d,ps.d,T),c2=ps.h&&cs.h?chiHSP(cs.V,cs.h,ps.h,T,1):NaN,small=ps.kind!=="polymer";
+ let okFn,ver;
+ if(small){const k=(1/Math.sqrt(cs.V)+1/Math.sqrt(ps.V))**2,ddc=Math.sqrt(R*T*k/2),Tc=2*dd*dd/(R*k),mis=dd<ddc;
+  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(ddc,1),"Critical Δδ at this T"],[Tc>T?f(Tc-273.15,0)+" °C":"below "+f(T-273.15,0)+" °C","Predicted UCST"],[f(c2),"χ (Hansen, α = 1)"]]);
+  ver=`<span class="verdict ${mis?"v-ok":"v-bad"}">${mis?"Δδ below critical: miscible in all proportions":"Δδ above critical: partly miscible"}</span>`+(ps.kind==="solid"?` <span class="hint">For a crystalline solid this is the mixing of its liquid form; use the solid solubility tool below for how much dissolves.</span>`:"");
+  okFn=r=>Math.abs(dt(sh(r))-ps.d)<Math.sqrt(R*T*(1/Math.sqrt(r[4])+1/Math.sqrt(ps.V))**2/2);
+  $("hHint").textContent="Dots are library solvents on the Hildebrand scale, filled when regular solution theory predicts full miscibility with this solute. Critical Δδ = (1/√V₁ + 1/√V₂)·√(RT/2), from the Flory-Huggins critical condition.";}
+ else{const c3=ps.h&&cs.h?chiHSP(cs.V,cs.h,ps.h,T,0.6):NaN,ok=c1<0.5,okH=Number.isFinite(c2)?c2<0.5:null;
+  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(c1),"χ (Hildebrand)"],[f(c2),"χ (Hansen, α = 1)"],[f(c3),"χ (Hansen, α = 0.6)"]]);
+  ver=`<span class="verdict ${ok?"v-ok":"v-bad"}">${ok?"χ below 0.5: likely miscible":"χ above 0.5: likely not miscible"}</span> `+(okH!==null&&okH!==ok?`<span class="hint">The Hansen χ disagrees, which usually means polar or hydrogen bonding forces matter here. Because the methods conflict, test these components experimentally before relying on either result.</span>`:"");
+  okFn=r=>chiH(r[4],dt(sh(r)),ps.d,T)<0.5;
+  $("hHint").textContent="Dots are library solvents on the Hildebrand scale, filled when χ is below 0.5 with this polymer. χ (Hildebrand) = 0.34 + V₁(δ₁ − δ₂)²/RT. χ (Hansen) = αV₁Ra²/4RT with α = 1 (Hansen 2007) and α = 0.6 (Lindvig et al. 2002).";}
+ $("hVerdict").innerHTML=ver;
+ const rows=SOLV.map((r,i)=>{const d=dt(sh(r));return{r,i,d,dd:Math.abs(d-ps.d),c1:chiH(r[4],d,ps.d,T),c2:ps.h?chiHSP(r[4],sh(r),ps.h,T,1):NaN}}).sort((a,b)=>a.dd-b.dd);
+ $("hrank").tBodies[0].innerHTML=rows.map(o=>`<tr${$("hs").value===String(o.i)?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.d,1)}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.c1)}</td><td class="n">${f(o.c2)}</td></tr>`).join("");
+ drawStrip(ps.d,okFn,$("hs").value==="c"?-1:+$("hs").value);
+ const Ts=(Number.isFinite(num("sT"))?num("sT"):25)+273.15,Tm=num("sTm")+273.15,dH=num("sH"),V2=num("sV"),d2=num("sd"),sr=SOLV[+$("sv").value];
+ const sol=xsolid(Ts,Tm,dH,V2,d2,sr[4],dt(sh(sr)));
+ $("sStat").innerHTML=stats([[f(sol.xi,3),"Ideal x₂"],[f(sol.x,3),"Regular solution x₂"],[f(sol.g,2),"Activity coefficient γ₂"],[f(sol.x*100,1)+"%","Mole percent dissolved"]]);
+ $("sNote").textContent=Ts>=Tm?"The temperature is at or above the melting point, so the solute is a liquid and the ideal solubility is 1.":"Solvent δ "+f(dt(sh(sr)),1)+" MPa½, V₁ "+sr[4]+" cm³/mol. Check: naphthalene in benzene at 25 °C is about x₂ = 0.30 by experiment (Prausnitz et al. 1999).";
+ const sl=SOLV.map((r,i)=>{const o=xsolid(Ts,Tm,dH,V2,d2,r[4],dt(sh(r)));return{r,i,dd:Math.abs(dt(sh(r))-d2),x:o.x,sh:o.x/o.xi}}).sort((a,b)=>b.x-a.x);
+ $("srank2").tBodies[0].innerHTML=sl.map(o=>`<tr${+$("sv").value===o.i?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.x,4)}</td><td><div class="bar" title="${f(o.sh*100,0)}%"><i class="v-ok" style="width:${Math.max(0,Math.min(100,o.sh*100))}%"></i></div></td></tr>`).join("");
+ const vT=(Number.isFinite(num("vT"))?num("vT"):25)+273.15,vd=Math.sqrt((num("vH")*1000-R*vT)/num("vV"));
+ $("vStat").innerHTML=stats([[f(vd,1),"δ (MPa½)"],[f(vd*vd,0),"CED (J/cm³)"],[f(vd/2.0455,2),"δ ((cal/cm³)½)"]]);
+ save()}
+function xsolid(T,Tm,dH,V2,d2,V1,d1){const xi=T>=Tm?1:Math.exp(-dH*1000/R*(1/T-1/Tm));let x=xi;for(let k=0;k<300;k++){const p1=(1-x)*V1/((1-x)*V1+x*V2),xn=xi*Math.exp(-V2*p1*p1*(d1-d2)**2/(R*T));x=0.5*x+0.5*xn}return{xi,x,g:xi/x}}
+function bindHil(){document.querySelectorAll("#v-hildebrand input,#v-hildebrand select").forEach(el=>{if(["hp","hs","ss"].includes(el.id))return;el.oninput=drawHil;el.onchange=drawHil})}
+$("hp").onchange=()=>{hCustom();bindHil();drawHil()};$("hs").onchange=()=>{hCustom();bindHil();drawHil()};$("ss").onchange=()=>{fillSolid();drawHil()};
+restore(["hp","hs","ss"]);hCustom();fillSolid();restore(["hT","hpd","hpv","hsd","hsv","sT","sTm","sH","sV","sd","sv","vH","vT","vV"]);bindHil();
+
+/* ---------- Raoult ---------- */
+const RL=SOLV.map((r,i)=>i).filter(i=>ANT[SOLV[i][0]]);
+const ropt=RL.map(i=>`<option value="${i}">${esc(SOLV[i][0])}</option>`).join("");
+$("r1").innerHTML=ropt;$("r2").innerHTML=ropt;$("lv").innerHTML=ropt;$("r1").value="17";$("r2").value="18";$("lv").value="0";
+restore(["r1","r2","rT","rP","rx","lv","lT","lx"]);
+const psat=(i,Tc)=>{const a=ANT[SOLV[i][0]];return 10**(a[0]-a[1]/(a[2]+Tc))*0.133322};
+function gam(x1,Tc,i1,i2){if(S.rModel==="ideal")return[1,1];const a=SOLV[i1],b=SOLV[i2],V1=a[4],V2=b[4],d=dt(sh(a))-dt(sh(b)),RT=R*(Tc+273.15),p1=x1*V1/(x1*V1+(1-x1)*V2),p2=1-p1;return[Math.exp(V1*p2*p2*d*d/RT),Math.exp(V2*p1*p1*d*d/RT)]}
+function bubbleP(x,Tc,i1,i2){const g=gam(x,Tc,i1,i2),a=x*g[0]*psat(i1,Tc),b=(1-x)*g[1]*psat(i2,Tc),P=a+b;return{P,y:a/P,T:Tc,alpha:g[0]*psat(i1,Tc)/(g[1]*psat(i2,Tc))}}
+function bubbleT(x,P,i1,i2){let lo=-80,hi=400;for(let k=0;k<70;k++){const m=(lo+hi)/2;if(bubbleP(x,m,i1,i2).P>P)hi=m;else lo=m}const o=bubbleP(x,(lo+hi)/2,i1,i2);return{...o,P}}
+function spinodal(A,V1,V2,T){const rhs=2*A/(R*T),xs=[];for(let k=1;k<1000;k++){const p=k/1000;if(1/(V1*p)+1/(V2*(1-p))<rhs)xs.push((p/V1)/(p/V1+(1-p)/V2))}return xs.length?[Math.min(...xs),Math.max(...xs)]:null}
+function drawR(){const i1=+$("r1").value,i2=+$("r2").value,pxy=S.rType==="pxy",Tc=num("rT"),P=num("rP"),x1=num("rx");
+ $("rTbox").hidden=!pxy;$("rPbox").hidden=pxy;$("rxv").textContent=f(x1,2);
+ const n1=SOLV[i1][0],n2=SOLV[i2][0];$("rTitle").textContent=(pxy?"P-x-y at "+f(Tc,0)+" °C: ":"T-x-y at "+f(P,1)+" kPa: ")+n1+" (1) and "+n2+" (2)";
+ const pts=[];for(let k=0;k<=100;k++){const x=k/100;pts.push(pxy?bubbleP(x,Tc,i1,i2):bubbleT(x,P,i1,i2))}
+ const cur=pxy?bubbleP(x1,Tc,i1,i2):bubbleT(x1,P,i1,i2);
+ let az=null;for(let k=1;k<99;k++){const a=pts[k].y-k/100,b=pts[k+1].y-(k+1)/100;if(a*b<0){az=(k+a/(a-b))/100;break}}
+ $("rStat").innerHTML=stats(pxy?[[f(cur.P,1),"Bubble pressure (kPa)"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(psat(i1,Tc),1)+" / "+f(psat(i2,Tc),1),"P₁ˢᵃᵗ / P₂ˢᵃᵗ (kPa)"]]
+  :[[f(cur.T,1),"Bubble temperature (°C)"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(pts[100].T,1)+" / "+f(pts[0].T,1),"Pure boiling points (°C)"]]);
+ const a=SOLV[i1],b=SOLV[i2],TK=(pxy?Tc:cur.T)+273.15,Ai=(dt(sh(a))-dt(sh(b)))**2,H=lle(0.6*ra(sh(a),sh(b))**2/4,a[4],b[4],TK),Hi=lle(Ai,a[4],b[4],TK);
+ $("rMis").innerHTML=i1===i2?`<span class="verdict v-warn">Choose two different liquids</span>`:`<span class="verdict ${H.mis?"v-ok":"v-bad"}">Hansen: ${H.mis?"miscible in all proportions":"two liquid phases predicted"}</span><span class="verdict ${Hi.mis?"v-ok":"v-bad"}">Regular solution: ${Hi.mis?"miscible in all proportions":"two liquid phases predicted"}</span>`;
+ $("rMisStat").innerHTML=stats([[f(ra(sh(a),sh(b)),1),"Ra (MPa½)"],[f(Math.sqrt(Ai),1),"Δδ (MPa½)"],[ucst(H,TK),"Hansen UCST"],[ucst(Hi,TK),"Regular solution UCST"]]);
+ $("rMisNote").textContent="Raoult's law itself always assumes one liquid phase. These verdicts use the Flory-Huggins critical condition with the Hansen distance (α = 0.6) or the Hildebrand Δδ, at "+f(TK-273.15,0)+" °C. "+(a[0]==="Water"||b[0]==="Water"?"Water mixtures are a known weak point of both routes. ":"")+(S.rModel==="ideal"&&!H.mis?"Because a split is predicted, the ideal diagram may not describe this pair. ":"")+(i1!==i2&&H.mis!==Hi.mis?"The Hansen and regular solution verdicts disagree."+" Because the methods conflict, test these components experimentally before relying on either result.":"");
+ $("rNote").textContent=(az!==null?"Azeotrope predicted near x₁ = "+f(az,2)+". ":"")+(S.rModel==="reg"?"Regular solution: δ₁ = "+f(dt(sh(a)),1)+", δ₂ = "+f(dt(sh(b)),1)+" MPa½.":"Ideal solution: every γ = 1.");
+ const lT=num("lT"),lx=Math.min(1,Math.max(0,num("lx"))),li=+$("lv").value,P0=psat(li,lT);
+ $("lStat").innerHTML=stats([[f(P0,2),"Pure solvent P* (kPa)"],[f((1-lx)*P0,2),"Solution P (kPa)"],[f(lx*P0,3),"Lowering ΔP (kPa)"]]);
+ const svg=$("rfig"),W=svg.clientWidth,Hh=svg.clientHeight;if(!W){save();return}
+ const m={l:52,r:14,t:14,b:44},vals=pts.map(p=>pxy?p.P:p.T);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const X=v=>m.l+v*(W-m.l-m.r),Y=v=>Hh-m.b-(v-lo)/(hi-lo)*(Hh-m.t-m.b);
+ let g="";
+ const sp=S.rModel==="reg"&&pxy&&i1!==i2?spinodal(Ai,a[4],b[4],Tc+273.15):null;
+ if(sp)g+=`<rect x="${X(sp[0])}" y="${m.t}" width="${Math.max(2,X(sp[1])-X(sp[0]))}" height="${Hh-m.t-m.b}" fill="var(--bad)" fill-opacity=".14"/><text x="${(X(sp[0])+X(sp[1]))/2}" y="${m.t+18}" font-size="13" text-anchor="middle" fill="var(--bad)" font-weight="700" paint-order="stroke" stroke="var(--bg)" stroke-width="4">Two liquid phases</text>`;
+ for(let k=0;k<=5;k++){const v=k/5;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${Hh-m.b+18}" font-size="13" text-anchor="middle" fill="var(--mute)">${v.toFixed(1)}</text>`}
+ const step=(hi-lo)/5;for(let k=0;k<=5;k++){const v=lo+k*step;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="var(--mute)">${v.toFixed(hi-lo<10?1:0)}</text>`}
+ g+=`<text x="${(W+m.l)/2}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="var(--mute)">Mole fraction of ${esc(n1)} (x₁ or y₁)</text><text x="14" y="${m.t}" font-size="13" fill="var(--mute)" transform="rotate(-90 14 ${m.t})" text-anchor="end">${pxy?"P (kPa)":"T (°C)"}</text>`;
+ const pl=xs=>pts.map((p,k)=>`${X(xs(p,k))},${Y(pxy?p.P:p.T)}`).join(" ");
+ g+=`<polyline points="${pl((p,k)=>k/100)}" fill="none" stroke="var(--lnk)" stroke-width="3"/><polyline points="${pl(p=>p.y)}" fill="none" stroke="#ffb400" stroke-width="3"/>`;
+ const yv=pxy?cur.P:cur.T;g+=`<line x1="${X(x1)}" x2="${X(cur.y)}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${X(x1)}" cy="${Y(yv)}" r="6" fill="var(--lnk)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(cur.y)}" cy="${Y(yv)}" r="6" fill="#ffb400" stroke="var(--ink)" stroke-width="1.5"/>`;
+ const lb=(k,txt,xs,col,up)=>{const p=pts[k];g+=`<text x="${X(xs(p,k))}" y="${Y(pxy?p.P:p.T)+(up?-10:20)}" font-size="14" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${txt}</text>`};
+ lb(22,"Bubble line (liquid)",(p,k)=>k/100,"var(--lnk)",pxy);lb(78,"Dew line (vapour)",p=>p.y,"var(--warn)",!pxy);
+ svg.innerHTML=g;save()}
+document.querySelectorAll("#rType button").forEach(b=>b.onclick=()=>{S.rType=b.dataset.v;setPressed("rType",S.rType);drawR()});
+document.querySelectorAll("#rModel button").forEach(b=>b.onclick=()=>{S.rModel=b.dataset.v;setPressed("rModel",S.rModel);drawR()});
+setPressed("rType",S.rType);setPressed("rModel",S.rModel);
+document.querySelectorAll("#v-raoult input,#v-raoult select").forEach(el=>{el.oninput=drawR;el.onchange=drawR});
+
+/* ---------- Library ---------- */
+const tb=r=>{const a=ANT[r[0]];return a?a[1]/(a[0]-Math.log10(760))-a[2]:NaN};
+const LIB={lsol:SOLV.map(r=>[r[0],r[1],r[2],r[3],f(dt(sh(r)),1),r[4],f(tb(r),1),SMI[r[0]]||""]),lpol:POLY.map(r=>[...r]),lsld:SOLID.map(r=>[r[0],r[1]+", "+r[2]+", "+r[3],f(dt(sh(r)),1),r[5],r[6]]),lgrp:GK.map(k=>[G[k][0],G[k][1]??"",G[k][2]??"",G[k][3]??"",G[k][4],G[k][5]])};
+function drawLib(){const q=$("q").value.trim().toLowerCase();Object.entries(LIB).forEach(([id,rows])=>{$(id).tBodies[0].innerHTML=rows.filter(r=>!q||String(r[0]).toLowerCase().includes(q)).map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${esc(c==="n/a"?"":c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${rows[0].length}">No match</td></tr>`})}
+$("q").oninput=drawLib;
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const id=b.dataset.copy,head=[...$(id).tHead.rows[0].cells].map(c=>c.textContent),csv=[head,...LIB[id]].map(r=>r.map(c=>/[",]/.test(String(c))?`"${String(c).replace(/"/g,'""')}"`:c).join(",")).join("\n");try{await navigator.clipboard.writeText(csv);b.textContent="Copied"}catch(e){b.textContent="Copy not allowed here"}setTimeout(()=>b.textContent="Copy as CSV",1800)});
+drawLib();
+
+/* ---------- Start the estimator ---------- */
+restore(["eSmi","eSym","eRho","eR0","eNameOut"]);
+{const s=$("eSmi").value.trim()||"CCOC(C)=O",lib=Object.keys(SMI).find(k=>SMI[k]===s),nm=$("eNameOut").value;runSmiles(s,lib||"Compound from SMILES");if(nm)$("eNameOut").value=nm}
+showTab();drawMine();
+
+
+/* ---------- Summary ---------- */
+let pendingJump=null;
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-jump]");if(a)pendingJump=a.dataset.jump});
+const vText=el=>el?el.textContent.trim():"";
+const vCls=el=>el?(el.className.match(/v-(ok|warn|bad)/)||["","warn"])[0]:"v-warn";
+const pill=el=>el?`<span class="verdict ${vCls(el)}" style="font-size:14px">${esc(vText(el))}</span>`:"";
+const kvPairs=()=>{const c=[...$("kv").children];const o={};for(let i=0;i<c.length;i+=2)o[c[i].textContent]=c[i+1]?.textContent||"";return o};
+function drawSum(){
+ try{drawH();drawPair()}catch(e){}try{drawHil()}catch(e){}try{drawR()}catch(e){}
+ const kv=kvPairs(),goal=S.goal==="resist"?"Will the solute resist the solvent?":"Will the solvent dissolve the solute?";
+ const hilV=$("hVerdict").querySelector(".verdict"),pV=$("pVerdict").querySelector(".verdict"),rV=[...$("rMis").querySelectorAll(".verdict")];
+ const hilS=[...$("hStat").children].map(d=>[d.querySelector("b")?.textContent,d.querySelector("span")?.textContent]);
+ const rS=[...$("rStat").children].map(d=>[d.querySelector("b")?.textContent,d.querySelector("span")?.textContent]);
+ const pS=[...$("pStat").children].map(d=>[d.querySelector("b")?.textContent,d.querySelector("span")?.textContent]);
+ const hpN=$("hp").selectedOptions[0]?.textContent||"",hsN=$("hs").selectedOptions[0]?.textContent||"";
+ const r1=$("r1").selectedOptions[0]?.textContent||"",r2=$("r2").selectedOptions[0]?.textContent||"";
+ const paN=$("pa").selectedOptions[0]?.textContent||"",pbN=$("pb").selectedOptions[0]?.textContent||"";
+ const hk=hilS.find(x=>/χ \(Hildebrand\)|Δδ \(MPa½\)/.test(x[1]||""))||["",""];
+ const rows=[
+  ["Hansen","#hansen",goal,`${kv["Solute"]||""} in ${kv["Solvent"]||""}`,`R.E.D. ${$("red").textContent}`,pill($("verdict"))],
+  ["Hansen pair check","#hansen","Do the two compounds mix?",`${paN} with ${pbN}`,pS[1]?`${pS[1][0]} ${pS[1][1]}`:(pS[0]?`${pS[0][0]} ${pS[0][1]}`:""),pill(pV)],
+  ["Hildebrand","#hildebrand","Are the solute and solvent compatible?",`${hpN} in ${hsN}`,`${hk[0]||""} ${hk[1]||""}`,pill(hilV)],
+  ["Raoult's law","#raoult","Vapour liquid equilibrium and miscibility",`${r1} with ${r2}`,rS.slice(0,2).map(x=>`${x[1]} ${x[0]}`).join("; "),rV.map(pill).join(" ")]];
+ $("sumTable").tBodies[0].innerHTML=rows.map(r=>`<tr><td><a href="${r[1]}"><b>${esc(r[0])}</b></a></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${r[5]}</td></tr>`).join("");
+ const ok=el=>el&&/v-ok/.test(el.className);
+ let ag="";if(rV.length===2&&ok(rV[0])!==ok(rV[1]))ag="In Raoult's law the Hansen and regular solution miscibility verdicts disagree. ";
+ if(hpN.split(" (")[0]===(kv["Solute"]||"").split(" (")[0]&&hsN===kv["Solvent"]){const a=ok($("verdict")),b=ok(hilV);ag+=S.goal==="dissolve"?(a===b?"Hansen and Hildebrand agree for this solute and solvent. ":"Hansen and Hildebrand disagree for this solute and solvent. "):""}
+ {const pv=$("pNote").textContent;if(/disagree/.test(pv))ag+="The pair check's Hansen and Hildebrand routes disagree. "}
+ if(/disagree\. /.test(ag))ag+="Where the methods conflict, test those components experimentally before relying on any one prediction.";
+ $("sumAgree").textContent=ag||"Each row uses the compounds chosen in its own section. Pick the same solute and solvent in Hansen and Hildebrand to compare the two methods directly.";
+ const top=[...$("srank").tBodies[0].rows].slice(0,5).map(r=>`<span>${esc(r.cells[0].textContent)}</span><span>${esc(r.cells[2].textContent)}</span>`).join("");
+ const est=$("eStat").children.length?`<p class="sub">Last HSP estimate from structure: ${esc($("eTitle").textContent)}</p><div class="stat">${[...$("eStat").children].slice(0,3).map(d=>d.outerHTML).join("")}</div>`:"";
+ $("sumH").innerHTML=`<h3><a href="#hansen">Hansen</a></h3><p class="hint">${esc(kv["Solute"]||"")} in ${esc(kv["Solvent"]||"")}</p><div class="big" style="font-size:56px">${esc($("red").textContent)}</div>${pill($("verdict"))}
+  <div class="mini" style="margin-top:12px"><span>Ra (MPa½)</span><span>${esc((kv["Ra"]||"").replace(" MPa½",""))}</span><span>Solvent δD, δP, δH</span><span>${esc((kv["Solvent HSP"]||"").replace(" MPa½",""))}</span><span>Solute HSP; R₀</span><span>${esc(kv["Solute HSP, R₀"]||"")}</span></div>
+  <p class="sub">${esc($("solvTitle").textContent)}: top 5 by R.E.D.</p><div class="mini">${top}</div>
+  <p class="sub">Pair check: ${esc(paN)} with ${esc(pbN)}</p>${pill(pV)}<div class="stat">${[...$("pStat").children].slice(0,3).map(d=>d.outerHTML).join("")}</div>${est}`;
+ $("sumHil").innerHTML=`<h3><a href="#hildebrand">Hildebrand</a></h3><p class="hint">${esc(hpN)} in ${esc(hsN)}</p>${pill(hilV)}<div class="stat">${$("hStat").innerHTML}</div>
+  <p class="sub">Solid solubility: ${esc($("ss").selectedOptions[0]?.textContent||"")} in ${esc($("sv").selectedOptions[0]?.textContent||"")}</p><div class="stat">${$("sStat").innerHTML}</div>
+  <p class="sub">δ from heat of vaporization</p><div class="stat">${$("vStat").innerHTML}</div>`;
+ $("sumR").innerHTML=`<h3><a href="#raoult">Raoult's law</a></h3><p class="hint">${esc($("rTitle").textContent)}</p><div class="stat">${$("rStat").innerHTML}</div>
+  <p class="sub">Miscibility of the two liquids</p>${rV.map(pill).join(" ")}<div class="stat">${$("rMisStat").innerHTML}</div><p class="hint">${esc($("rNote").textContent)}</p>
+  <p class="sub">Vapour pressure lowering: ${esc($("lv").selectedOptions[0]?.textContent||"")}</p><div class="stat">${$("lStat").innerHTML}</div>`}
+
+/* ---------- Save as PDF ---------- */
+const VNAME={hansen:"Hansen",hildebrand:"Hildebrand",raoult:"Raoult's law",summary:"Summary",library:"Data library",method:"Method and sources"};
+document.querySelectorAll(".view .hero .wrap").forEach(w=>{const v=w.closest(".view").id.slice(2);const d=document.createElement("div");d.className="pdfrow";d.setAttribute("data-html2canvas-ignore","");d.innerHTML=`<button class="pdfbtn" data-pdf="${v}">Save this page as PDF</button><span class="pdfmsg" role="status"></span>`;w.appendChild(d)});
+const libs={};function loadJs(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=u;sc.onload=ok;sc.onerror=()=>{delete libs[u];no(new Error("load"))};document.body.appendChild(sc)}))}
+async function plotImg(){const el=$("plot3d");if(!window.Plotly||!el.data||el.offsetParent===null)return null;
+ const L=JSON.parse(JSON.stringify(el.layout));L.paper_bgcolor="#ffffff";L.font={...L.font,color:"#142033"};L.legend&&(L.legend.font={size:12,color:"#142033"});
+ ["xaxis","yaxis","zaxis"].forEach(k=>{const a=L.scene[k];a.color="#142033";a.gridcolor="#c9d1de";a.linecolor="#c9d1de";a.zerolinecolor="#c9d1de";a.tickfont={color:"#5a6778"};a.title={...a.title,font:{color:"#142033"}}});
+ if(el._fullLayout?.scene?.camera)L.scene.camera=JSON.parse(JSON.stringify(el._fullLayout.scene.camera));
+ try{return{url:await Plotly.toImage({data:el.data,layout:L},{format:"png",width:Math.max(700,el.clientWidth),height:el.clientHeight||480,scale:2}),h:el.clientHeight}}catch(e){return null}}
+async function savePdf(v,btn){const msg=btn.nextElementSibling;btn.disabled=true;msg.textContent="Building the PDF...";
+ try{await Promise.all([loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")]);
+  const sec=$("v-"+v),pi=v==="hansen"?await plotImg():null;let cuts=[];
+  const cv=await html2canvas(sec,{scale:1.6,backgroundColor:"#ffffff",useCORS:true,windowWidth:1240,logging:false,
+   onclone:doc=>{doc.documentElement.setAttribute("data-theme","light");
+    doc.querySelectorAll("svg").forEach(svg=>svg.querySelectorAll("*").forEach(n=>{const cs=doc.defaultView.getComputedStyle(n);["fill","stroke"].forEach(k=>{const a=n.getAttribute(k);if(a&&/var\(/.test(a))n.setAttribute(k,cs[k])})}));
+    const p=doc.getElementById("plot3d");if(p){p.innerHTML=pi?`<img src="${pi.url}" style="width:100%;height:100%;object-fit:contain" alt="">`:"";}
+    doc.querySelectorAll("details:not([open])").forEach(d=>[...d.children].forEach(c=>c.tagName!=="SUMMARY"&&c.remove()));
+    const cs=doc.getElementById("v-"+v),t0=cs.getBoundingClientRect().top;
+    cuts=[...cs.querySelectorAll(".band,.panel,h2,h3,tr,li,p,.stat,.plot,.inl,.row")].map(n=>n.getBoundingClientRect().top-t0).filter(y=>y>0).sort((a,b)=>a-b)}});
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"}),W=210,H=297,m=10,cw=W-2*m,ph=H-2*m-8;
+  const pxPerMm=cv.width/cw,slice=Math.floor(ph*pxPerMm),day=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  const sc=1.6,cp=cuts.map(y=>Math.round(y*sc)),segs=[];let y0=0;
+  while(y0<cv.height){let y1=y0+slice;if(y1<cv.height){const c=cp.filter(y=>y>y0+slice*0.45&&y<=y1-4);if(c.length)y1=c[c.length-1]-6}else y1=cv.height;segs.push([y0,y1]);y0=y1}
+  const pages=segs.length;
+  for(let i=0;i<pages;i++){if(i)pdf.addPage();const[a,z]=segs[i],c=document.createElement("canvas");c.width=cv.width;c.height=z-a;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,a,cv.width,c.height,0,0,cv.width,c.height);
+   pdf.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",m,m+6,cw,c.height/pxPerMm);pdf.setFontSize(8);pdf.setTextColor(90);
+   pdf.text(`Solubility Hub: ${VNAME[v]}. Generated ${day}. A screening tool; confirm predictions by experiment.`,m,m+2);pdf.text(`Page ${i+1} of ${pages}`,W-m,H-5,{align:"right"})}
+  pdf.save(`Solubility Hub - ${VNAME[v].replace(/'/g,"")}.pdf`);msg.textContent="PDF saved."}
+ catch(e){msg.textContent=e&&e.code==="declined"?"Save cancelled.":e&&e.code==="rate_limited"?"A save prompt is already open. Try again in a moment.":e&&e.message==="load"?"The PDF tools could not load. Check your connection and try again.":"The PDF could not be saved here."}
+ finally{btn.disabled=false;setTimeout(()=>msg.textContent="",6000)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]");if(b)savePdf(b.dataset.pdf,b)});
+
+/* ---------- Routing ---------- */
+const VIEWS=["hansen","hildebrand","raoult","summary","library","method"];let cur="hansen";
+function route(){let h=location.hash.slice(1)||"hansen";
+ if(h==="resist"){S.goal="resist";setPressed("goal",S.goal);goalText();h="hansen"}
+ if(!VIEWS.includes(h))h="hansen";
+ cur=h;VIEWS.forEach(v=>$("v-"+v).hidden=v!==h);
+ document.querySelectorAll("#nav a").forEach(a=>a.dataset.v===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ redraw();window.scrollTo(0,0);if(pendingJump){const j=pendingJump;pendingJump=null;setTimeout(()=>$(j)?.scrollIntoView({block:"start"}),60)}}
+function redraw(){if(cur==="hansen"){drawH();drawPair();if(window.Plotly)Plotly.Plots.resize($("plot3d"))}else if(cur==="hildebrand")drawHil();else if(cur==="raoult")drawR();else if(cur==="summary")drawSum()}
+window.addEventListener("hashchange",route);
+const roR=new ResizeObserver(()=>{if(cur==="raoult")drawR()});roR.observe($("rfig"));
+const roH=new ResizeObserver(()=>{if(cur==="hildebrand")drawHil()});roH.observe($("hstrip"));
+const moT=new MutationObserver(redraw);moT.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw)}catch(e){}
+route();
+const ps=document.createElement("script");ps.src="https://cdn.plot.ly/plotly-2.35.2.min.js";
+ps.onload=()=>{$("plotMsg")?.remove();redraw()};
+ps.onerror=()=>{$("plotMsg").textContent="The 3D plotter could not load. The R.E.D. numbers and tables are unaffected."};
+document.body.appendChild(ps);
+}
+</script>
+</body>
+</html>
