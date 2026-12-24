@@ -6,24 +6,25 @@
 <title>Solubility Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=JSON.parse(localStorage.getItem("solhub-prefs")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--fh:"STIX Two Text",Georgia,"Times New Roman",serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 --bg:light-dark(#ffffff,#0d1522);--ink:light-dark(#142033,#e6ecf5);--mute:light-dark(#5a6778,#9aa7ba);
 --blue:#0033a0;--blue2:light-dark(#e8eefb,#16233a);--line:light-dark(#d5dce7,#2a3a55);--card:light-dark(#f6f8fc,#121d2f);
 --amber:#ffb400;--ok:light-dark(#0a7f3f,#3fcf7f);--warn:light-dark(#a86a00,#f2b13a);--bad:light-dark(#c0262d,#ff6b70);--lnk:light-dark(#0033a0,#8fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}h3{font-size:19px;margin:0 0 10px}
 p{margin:0 0 10px}
 .band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--blue);color:#fff;padding-block:12px 0}
 .navrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.brand{font:800 22px Manrope,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand{font:700 22px var(--fh);color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand svg{flex:none}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px}
 nav a{flex:none;color:#dfe7fb;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px 10px 0 0;min-height:44px;display:flex;align-items:center}
@@ -32,14 +33,14 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .hero{background:var(--blue);color:#fff;padding-top:18px}
 .hero p{max-width:74ch;font-size:17px;color:#dfe7fb;margin-top:10px}
 .jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.jumps button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff66;background:transparent;color:#fff;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.jumps button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff66;background:transparent;color:#fff;font:600 15px var(--fb);cursor:pointer}
 .jumps button:hover{background:#ffffff1a}
 .view[hidden]{display:none}
 .pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
-.pdfbtn{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--amber);color:#142033;font:700 15px "Source Sans 3",sans-serif;cursor:pointer}
+.pdfbtn{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--amber);color:#142033;font:700 15px var(--fb);cursor:pointer}
 .pdfbtn:disabled{opacity:.7;cursor:progress}.pdfmsg{color:#dfe7fb;font-size:15px}
 .cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.cmp th{font-size:14px;color:var(--mute);font-weight:600}
-.sumcol h3 a{color:inherit}.sumcol .stat{margin:8px 0}.sumcol .sub{font:700 15px "Source Sans 3",sans-serif;margin:14px 0 4px;color:var(--ink)}
+.sumcol h3 a{color:inherit}.sumcol .stat{margin:8px 0}.sumcol .sub{font:700 15px var(--fb);margin:14px 0 4px;color:var(--ink)}
 .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.mini span:nth-child(2n){font-variant-numeric:tabular-nums;font-weight:700}
 .tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:start}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
@@ -48,12 +49,12 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .alt{background:var(--card)}.alt .panel{background:var(--bg)}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
-.seg button{flex:1 1 40%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
-.seg.four button{flex:1 1 22%}
+.seg button{flex:1 1 40%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--fb);cursor:pointer}
+.seg.four button{flex:1 1 22%}.seg.three button{flex:1 1 28%}.seg.five button{flex:1 1 16%}
 .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,.drop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 label,.lab{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
-input,select{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input,select{width:100%;min-height:44px;font:16px var(--fb);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=checkbox]{width:auto;min-height:auto;margin-right:6px}input[type=range]{padding:0;border:0;background:none}
 .check{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-bottom:10px}
@@ -62,7 +63,7 @@ input[type=checkbox]{width:auto;min-height:auto;margin-right:6px}input[type=rang
 .hint{font-size:14px;color:var(--mute);margin:6px 0 8px}
 .sum{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 24px;align-items:start}
 @media(max-width:560px){.sum{grid-template-columns:minmax(0,1fr)}}
-.big{font:800 clamp(54px,8vw,84px)/1 Manrope,sans-serif;margin:4px 0 8px}
+.big{font:700 clamp(54px,8vw,84px)/1 var(--fh);margin:4px 0 8px}
 .verdict{display:inline-block;font-weight:700;padding:4px 10px;border-radius:999px;font-size:15px;margin:0 4px 4px 0;color:light-dark(#fff,#0d1522)}
 .v-ok{background:var(--ok)}.v-warn{background:var(--warn)}.v-bad{background:var(--bad)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:15px}.kv b{font-weight:600;color:var(--mute)}
@@ -74,18 +75,18 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbox{max-height:520px;overflow:auto}
 .bar{height:8px;border-radius:4px;background:var(--blue2);overflow:hidden;min-width:50px}.bar i{display:block;height:100%}
-.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--lnk);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--lnk);background:transparent;color:var(--ink);font:600 15px var(--fb);cursor:pointer}
 .btn.solid{background:var(--blue);color:#fff;border-color:var(--blue)}
 .btn:disabled{opacity:.5;cursor:default}
 .link{border:0;background:none;padding:0;font:inherit;color:var(--lnk);text-decoration:underline;cursor:pointer;text-align:left}
 tr.sel td{font-weight:700;background:var(--blue2)}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
 .stat div{background:var(--blue2);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font:800 26px/1.1 Manrope,sans-serif}.stat span{font-size:14px;color:var(--mute)}
+.stat b{display:block;font:700 26px/1.1 var(--fh)}.stat span{font-size:14px;color:var(--mute)}
 .fig{position:relative;height:clamp(300px,40vw,420px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .strip{position:relative;height:150px}.strip>svg{position:absolute;inset:0;width:100%;height:100%}
 .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
-.eq{font:600 17px "Source Sans 3",sans-serif;background:var(--blue2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0}
+.eq{font:600 17px var(--fb);background:var(--blue2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0}
 ol.src li{margin-bottom:8px}a{color:var(--lnk)}
 ul.lim{margin:0;padding-left:20px}ul.lim li{margin-bottom:8px}
 .limits h2{margin-bottom:14px}
@@ -119,10 +120,36 @@ summary{cursor:pointer}
 <a href="#summary" data-v="summary">Summary</a>
 <a href="#library" data-v="library">Data library</a>
 <a href="#method" data-v="method">Method and sources</a>
+<a href="#settings" data-v="settings">Settings</a>
 </nav>
 </div></header>
 
 <main id="main">
+
+<!-- SETTINGS -->
+<section class="view" id="v-settings" hidden>
+<div class="band hero"><div class="wrap">
+<h1>Settings</h1>
+<p>Choose day or night mode and the units used for temperature and pressure. Your choices are kept in this browser.</p>
+</div></div>
+<div class="band"><div class="wrap two">
+<div class="panel">
+<h3>Appearance</h3>
+<span class="lab">Colour mode</span>
+<div class="seg three" id="setTheme"><button data-v="light" aria-pressed="false">Day</button><button data-v="dark" aria-pressed="false">Night</button><button data-v="device" aria-pressed="true">Match my device</button></div>
+<p class="hint">Match my device follows the light or dark setting of your computer or phone.</p>
+</div>
+<div class="panel">
+<h3>Units</h3>
+<span class="lab">Temperature</span>
+<div class="seg three" id="setT"><button data-v="C" aria-pressed="true">°C</button><button data-v="K" aria-pressed="false">K</button><button data-v="F" aria-pressed="false">°F</button></div>
+<span class="lab">Pressure</span>
+<div class="seg five" id="setP"><button data-v="kPa" aria-pressed="true">kPa</button><button data-v="bar" aria-pressed="false">bar</button><button data-v="atm" aria-pressed="false">atm</button><button data-v="mmHg" aria-pressed="false">mmHg</button><button data-v="psi" aria-pressed="false">psi</button></div>
+<p class="hint">Temperature and pressure inputs and results switch to the chosen units, and values already entered are converted. Solubility parameters stay in MPa½ (SI); the Hildebrand page also shows δ in (cal/cm³)½. Data library tables keep the units of their sources.</p>
+<button class="btn" id="setReset">Reset settings</button>
+</div>
+</div></div>
+</section>
 
 <!-- SUMMARY -->
 <section class="view" id="v-summary" hidden>
@@ -303,7 +330,7 @@ summary{cursor:pointer}
 <div class="panel" id="pIn">
 <label for="pa">Compound A</label><select id="pa"></select>
 <label for="pb" style="margin-top:10px">Compound B</label><select id="pb"></select>
-<div class="row" style="margin-top:10px"><div><label for="pT">T (°C)</label><input id="pT" type="number" step="1" value="25"></div><div><label for="pAl">α (Hansen χ)</label><input id="pAl" type="number" step="0.05" value="0.6"></div><div><label for="pVp">Polymer V (cm³/mol)</label><input id="pVp" type="number" step="1000" value="100000"></div></div>
+<div class="row" style="margin-top:10px"><div><label for="pT">T (<span class="uT">°C</span>)</label><input id="pT" type="number" step="1" value="25"></div><div><label for="pAl">α (Hansen χ)</label><input id="pAl" type="number" step="0.05" value="0.6"></div><div><label for="pVp">Polymer V (cm³/mol)</label><input id="pVp" type="number" step="1000" value="100000"></div></div>
 <p class="hint">α = 0.6 is the correction of Lindvig et al. (2002); α = 1 is the plain Hansen form. A polymer's molar volume is the volume of a whole chain, so it is very large, which is why polymer pairs rarely mix.</p>
 </div>
 <div class="panel">
@@ -342,7 +369,7 @@ summary{cursor:pointer}
 <div class="band"><div class="wrap two">
 <div class="panel">
 <h3>Solute and solvent compatibility</h3>
-<div class="row"><div style="grid-column:span 2"><label for="hp">Solute (polymer, solid or liquid)</label><select id="hp"></select></div><div><label for="hT">T (°C)</label><input id="hT" type="number" step="1" value="25"></div></div>
+<div class="row"><div style="grid-column:span 2"><label for="hp">Solute (polymer, solid or liquid)</label><select id="hp"></select></div><div><label for="hT">T (<span class="uT">°C</span>)</label><input id="hT" type="number" step="1" value="25"></div></div>
 <div id="hpCustom"></div>
 <label for="hs">Solvent</label><select id="hs"></select>
 <div id="hsCustom"></div>
@@ -359,8 +386,8 @@ summary{cursor:pointer}
 <div class="panel">
 <h3>Solid solubility: ideal and regular solution</h3>
 <p class="hint">Mole fraction solubility of a crystalline solid. Ideal: ln x₂ = −(ΔHfus/R)(1/T − 1/Tm). Regular solution adds the Scatchard-Hildebrand activity term. Library values can be edited.</p>
-<div class="row"><div style="grid-column:span 2"><label for="ss">Solid</label><select id="ss"></select></div><div><label for="sT">T (°C)</label><input id="sT" type="number" step="1" value="25"></div></div>
-<div class="row"><div><label for="sTm">Tm (°C)</label><input id="sTm" type="number" step="0.1"></div><div><label for="sH">ΔHfus (kJ/mol)</label><input id="sH" type="number" step="0.01"></div><div><label for="sV">V₂ (cm³/mol)</label><input id="sV" type="number" step="0.1"></div><div><label for="sd">δ₂ (MPa½)</label><input id="sd" type="number" step="0.1"></div></div>
+<div class="row"><div style="grid-column:span 2"><label for="ss">Solid</label><select id="ss"></select></div><div><label for="sT">T (<span class="uT">°C</span>)</label><input id="sT" type="number" step="1" value="25"></div></div>
+<div class="row"><div><label for="sTm">Tm (<span class="uT">°C</span>)</label><input id="sTm" type="number" step="0.1"></div><div><label for="sH">ΔHfus (kJ/mol)</label><input id="sH" type="number" step="0.01"></div><div><label for="sV">V₂ (cm³/mol)</label><input id="sV" type="number" step="0.1"></div><div><label for="sd">δ₂ (MPa½)</label><input id="sd" type="number" step="0.1"></div></div>
 <label for="sv">Solvent</label><select id="sv"></select>
 <div class="stat" id="sStat"></div>
 <p class="hint" id="sNote"></p>
@@ -373,7 +400,7 @@ summary{cursor:pointer}
 <div class="panel">
 <h3>δ from the heat of vaporisation</h3>
 <p class="hint">δ = √((ΔHvap − RT)/V). The default is water at 25 °C.</p>
-<div class="row"><div><label for="vH">ΔHvap (kJ/mol)</label><input id="vH" type="number" step="0.01" value="43.99"></div><div><label for="vT">T (°C)</label><input id="vT" type="number" step="1" value="25"></div><div><label for="vV">V (cm³/mol)</label><input id="vV" type="number" step="0.1" value="18.07"></div></div>
+<div class="row"><div><label for="vH">ΔHvap (kJ/mol)</label><input id="vH" type="number" step="0.01" value="43.99"></div><div><label for="vT">T (<span class="uT">°C</span>)</label><input id="vT" type="number" step="1" value="25"></div><div><label for="vV">V (cm³/mol)</label><input id="vV" type="number" step="0.1" value="18.07"></div></div>
 <div class="stat" id="vStat"></div>
 </div>
 <div class="panel limits">
@@ -400,7 +427,7 @@ summary{cursor:pointer}
 <div class="row"><div><label for="r1">Component 1</label><select id="r1"></select></div><div><label for="r2">Component 2</label><select id="r2"></select></div></div>
 <span class="lab">Diagram</span>
 <div class="seg" id="rType"><button data-v="pxy" aria-pressed="true">P-x-y at fixed T</button><button data-v="txy" aria-pressed="false">T-x-y at fixed P</button></div>
-<div class="row"><div id="rTbox"><label for="rT">T (°C)</label><input id="rT" type="number" step="1" value="60"></div><div id="rPbox" hidden><label for="rP">P (kPa)</label><input id="rP" type="number" step="0.1" value="101.325"></div></div>
+<div class="row"><div id="rTbox"><label for="rT">T (<span class="uT">°C</span>)</label><input id="rT" type="number" step="1" value="60"></div><div id="rPbox" hidden><label for="rP">P (<span class="uP">kPa</span>)</label><input id="rP" type="number" step="0.1" value="101.325"></div></div>
 <span class="lab">Liquid model</span>
 <div class="seg" id="rModel"><button data-v="ideal" aria-pressed="true">Ideal (Raoult)</button><button data-v="reg" aria-pressed="false">Regular solution (γ from δ)</button></div>
 <label for="rx">Liquid mole fraction of component 1: <span id="rxv"></span></label>
@@ -426,7 +453,7 @@ summary{cursor:pointer}
 <div class="panel">
 <h3>Vapour pressure lowering by a non-volatile solute</h3>
 <p class="hint">P = x₁P₁*. The relative lowering (P₁* − P)/P₁* equals the solute mole fraction (Raoult 1887).</p>
-<div class="row"><div style="grid-column:span 2"><label for="lv">Solvent</label><select id="lv"></select></div><div><label for="lT">T (°C)</label><input id="lT" type="number" step="1" value="25"></div><div><label for="lx">Solute mole fraction</label><input id="lx" type="number" step="0.01" min="0" max="1" value="0.05"></div></div>
+<div class="row"><div style="grid-column:span 2"><label for="lv">Solvent</label><select id="lv"></select></div><div><label for="lT">T (<span class="uT">°C</span>)</label><input id="lT" type="number" step="1" value="25"></div><div><label for="lx">Solute mole fraction</label><input id="lx" type="number" step="0.01" min="0" max="1" value="0.05"></div></div>
 <div class="stat" id="lStat"></div>
 </div>
 <div class="panel">
@@ -598,6 +625,14 @@ const MASS={C:12.011,H:1.008,N:14.007,O:15.999,S:32.06,P:30.974,F:18.998,Cl:35.4
 
 const $=id=>document.getElementById(id);
 const f=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):"n/a";
+const PREF=(()=>{const d={theme:"device",T:"C",P:"kPa"};try{return{...d,...JSON.parse(localStorage.getItem("solhub-prefs")||"{}")}}catch(e){return d}})();
+const FB=()=>getComputedStyle(document.documentElement).getPropertyValue("--fb").trim()||"sans-serif";
+const TU={C:"°C",K:"K",F:"°F"},PF={kPa:1,bar:0.01,atm:1/101.325,mmHg:7.500617,psi:0.1450377};
+const toT=c=>PREF.T==="K"?c+273.15:PREF.T==="F"?c*9/5+32:c,fromT=x=>PREF.T==="K"?x-273.15:PREF.T==="F"?(x-32)*5/9:x;
+const toP=k=>k*PF[PREF.P],fromP=x=>x/PF[PREF.P],tL=()=>TU[PREF.T],pL=()=>PREF.P;
+const fT=(c,d=0)=>f(toT(c),d)+" "+tL(),fP=(k,d=1)=>f(toP(k),pd(d))+" "+pL();
+const FRESH=(()=>{try{return !localStorage.getItem("solhub1")}catch(e){return true}})();
+const pd=d=>PREF.P==="bar"||PREF.P==="atm"?Math.max(d,3):PREF.P==="psi"?Math.max(d,2):d;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=id=>parseFloat($(id)?.value);
 const dt=h=>Math.hypot(h[0],h[1],h[2]);
@@ -681,8 +716,8 @@ function plot3d(sel,sol){
   if(L.length)T.splice(ok?2:0,0,{type:"scatter3d",mode:"markers",x:L.map(r=>r[1]),y:L.map(r=>r[2]),z:L.map(r=>r[3]),text:L.map(r=>r[0]),customdata:reds,marker:{size:4,color:reds.map(v=>v<1?"#0a9f50":mute),opacity:.9},name:"Nearby library solvents (green inside)",hovertemplate:"%{text}<br>R.E.D. %{customdata:.2f}<extra></extra>"})}
  const sx=2*(rD[1]-rD[0]),sy=rP[1]-rP[0],sz=rH[1]-rH[0],mx=Math.max(sx,sy,sz);
  const ax=(t,r)=>({title:{text:el.dataset.tfix==="2"?t:"",font:{size:15,color:ink}},range:r,gridcolor:line,zerolinecolor:line,linecolor:line,showbackground:false,tickfont:{color:mute},color:ink});
- Plotly.react(el,T,{paper_bgcolor:"rgba(0,0,0,0)",font:{family:"Source Sans 3, system-ui, sans-serif",color:ink,size:13},margin:{l:0,r:0,t:0,b:0},uirevision:"hsp",
-  legend:{orientation:"h",x:0,y:1,yanchor:"top",bgcolor:"rgba(0,0,0,0)",font:{size:12}},hoverlabel:{font:{family:"Source Sans 3, sans-serif"}},
+ Plotly.react(el,T,{paper_bgcolor:"rgba(0,0,0,0)",font:{family:FB(),color:ink,size:13},margin:{l:0,r:0,t:0,b:0},uirevision:"hsp",
+  legend:{orientation:"h",x:0,y:1,yanchor:"top",bgcolor:"rgba(0,0,0,0)",font:{size:12}},hoverlabel:{font:{family:FB()}},
   scene:{aspectmode:"manual",aspectratio:{x:sx/mx*1.2,y:sy/mx*1.2,z:sz/mx*1.2},xaxis:ax("δD (MPa½)",rD),yaxis:ax("δP (MPa½)",rP),zaxis:ax("δH (MPa½)",rH),camera:{eye:{x:1.5,y:1.5,z:.9}}}},
   {responsive:true,displaylogo:false,modeBarButtonsToRemove:["toImage"]});
  if(!el.dataset.tfix){el.dataset.tfix="1";const k=["x","y","z"].map(a=>"scene."+a+"axis.title.text"),t=["δD (MPa½)","δP (MPa½)","δH (MPa½)"];
@@ -844,14 +879,14 @@ function pairList(){const L=[];SOLV.forEach((r,i)=>L.push({v:"s"+i,name:r[0],h:s
 function fillPair(){const L=pairList(),grp=(k,lab)=>{const o=L.filter(c=>c.kind===k);return o.length?`<optgroup label="${lab}">${o.map(c=>`<option value="${c.v}">${esc(c.name)}</option>`).join("")}</optgroup>`:""},h=grp("liquid","Library liquids")+grp("solid","Crystalline solids")+grp("polymer","Polymers")+grp("mine","My compounds");
  ["pa","pb"].forEach(id=>{const v=$(id).value;$(id).innerHTML=h;if([...$(id).options].some(o=>o.value===v))$(id).value=v})}
 function lle(A,V1,V2,T){const k=(1/Math.sqrt(V1)+1/Math.sqrt(V2))**2,Tc=2*A/(R*k);return{Tc,chi:V1*A/(R*T),chic:0.5*(1+Math.sqrt(V1/V2))**2,mis:T>Tc}}
-const ucst=(H,T)=>H.Tc>T?f(H.Tc-273.15,0)+" °C":"below "+f(T-273.15,0)+" °C";
+const ucst=(H,T)=>H.Tc>T?fT(H.Tc-273.15):"below "+fT(T-273.15);
 function drawPair(){const L=pairList(),a=L.find(c=>c.v===$("pa").value),b=L.find(c=>c.v===$("pb").value);if(!a||!b)return;
- const T=(Number.isFinite(num("pT"))?num("pT"):25)+273.15,al=num("pAl")>0?num("pAl"):0.6,Vp=num("pVp")>0?num("pVp"):100000,Va=a.kind==="polymer"?Vp:a.V,Vb=b.kind==="polymer"?Vp:b.V,d=ra(a.h,b.h);
+ const T=(Number.isFinite(fromT(num("pT")))?fromT(num("pT")):25)+273.15,al=num("pAl")>0?num("pAl"):0.6,Vp=num("pVp")>0?num("pVp"):100000,Va=a.kind==="polymer"?Vp:a.V,Vb=b.kind==="polymer"?Vp:b.V,d=ra(a.h,b.h);
  const one=(a.r0&&!b.r0)?{s:a,p:b}:(b.r0&&!a.r0)?{s:b,p:a}:null;let html="",note="";const st=[[f(d,2),"Ra (MPa½)"]];
  const H=lle(al*d*d/4,Va,Vb,T),Hi=lle((dt(a.h)-dt(b.h))**2,Va,Vb,T);
  if(a.v===b.v){html=`<span class="verdict v-warn">Choose two different compounds</span>`}
  else if(one){const red=d/one.s.r0,[c,t]=cls(red);html=`<span class="verdict ${c}">${t}</span>`;st.push([f(red),"R.E.D. in the "+one.s.name.split(" (")[0]+" sphere"]);note="One compound is a polymer with a Hansen sphere, so its R.E.D. decides. The verdict follows the goal chosen at the top (dissolve or solute resistance).";}
- else{html=H.mis?`<span class="verdict v-ok">Predicted miscible in all proportions at ${f(T-273.15,0)} °C</span>`:`<span class="verdict v-bad">Predicted to split into two liquid phases at ${f(T-273.15,0)} °C</span>`;
+ else{html=H.mis?`<span class="verdict v-ok">Predicted miscible in all proportions at ${fT(T-273.15)}</span>`:`<span class="verdict v-bad">Predicted to split into two liquid phases at ${fT(T-273.15)}</span>`;
   note=(a.kind==="polymer"&&b.kind==="polymer"?"Two polymers: their large molar volumes make χc tiny, so only very close HSP pairs mix. ":"")+(a.kind==="solid"||b.kind==="solid"?"For a crystalline solid this describes mixing of its liquid (melt or subcooled) form; use the solid solubility tool on the Hildebrand page for how much dissolves. ":"")+"Hansen route: A = αRa²/4 in the Flory-Huggins critical condition. Hildebrand route: A = Δδ². Both predict only upper critical solution behaviour."+(a.name==="Water"||b.name==="Water"?" Water is a known outlier: treat this verdict with caution.":"");
   if(H.mis!==Hi.mis)note+=" The Hansen and Hildebrand routes disagree here. Because the methods conflict, test these components experimentally before relying on either result."}
  st.push([ucst(H,T),"Hansen UCST"],[f(H.chi,2)+" / "+f(H.chic,2),"χ / χc (Hansen, per V of A)"],[ucst(Hi,T),"Hildebrand UCST"],[f(Math.abs(dt(a.h)-dt(b.h)),1),"Δδ (MPa½)"]);
@@ -865,7 +900,7 @@ const hopt=k=>HSOL.map((r,i)=>r.kind===k?`<option value="${i}">${esc(r.name)}</o
 $("hp").innerHTML=`<optgroup label="Polymers">${hopt("polymer")}</optgroup><optgroup label="Crystalline solids">${hopt("solid")}</optgroup><optgroup label="Liquids (liquid-liquid)">${hopt("liquid")}</optgroup><option value="c">Custom solute (enter δ and V)</option>`;
 $("hs").innerHTML=opt(SOLV,"Custom solvent (enter δ and V)");$("hs").value="6";
 $("ss").innerHTML=opt(SOLID,"Custom solid");$("sv").innerHTML=opt(SOLV);$("sv").value="17";
-function fillSolid(){const v=$("ss").value;if(v==="c")return;const r=SOLID[+v];$("sTm").value=r[5];$("sH").value=r[6];$("sV").value=r[4];$("sd").value=f(dt(sh(r)),1)}
+function fillSolid(){const v=$("ss").value;if(v==="c")return;const r=SOLID[+v];$("sTm").value=+toT(r[5]).toFixed(2);$("sH").value=r[6];$("sV").value=r[4];$("sd").value=f(dt(sh(r)),1)}
 function hCustom(){$("hpCustom").innerHTML=$("hp").value==="c"?`<div class="row"><div><label for="hpd">Solute δ (MPa½)</label><input id="hpd" type="number" step="0.1" value="20"></div><div><label for="hpv">Solute V (cm³/mol), blank for a polymer</label><input id="hpv" type="number" step="0.1" value="100"></div></div>`:"";
  $("hsCustom").innerHTML=$("hs").value==="c"?`<div class="row"><div><label for="hsd">Solvent δ (MPa½)</label><input id="hsd" type="number" step="0.1" value="19"></div><div><label for="hsv">V₁ (cm³/mol)</label><input id="hsv" type="number" step="0.1" value="100"></div></div>`:""}
 const chiH=(V1,d1,d2,T)=>0.34+V1*(d1-d2)**2/(R*T);
@@ -878,13 +913,13 @@ function drawStrip(sd,okFn,selIdx){const svg=$("hstrip"),W=svg.clientWidth,H=svg
  pts.forEach(p=>{const x=X(p.d);lvl=x-lastX<9?(lvl+1)%4:0;lastX=x;g+=`<circle cx="${x}" cy="${y0-8-lvl*10}" r="4.5" fill="${p.ok?"var(--ok)":"var(--bg)"}" stroke="${p.i===selIdx?"#ffb400":"var(--mute)"}" stroke-width="${p.i===selIdx?3:1.5}"><title>${esc(SOLV[p.i][0])}: ${f(p.d,1)}</title></circle>`});
  if(Number.isFinite(sd)){const x=X(Math.min(hi,Math.max(lo,sd)));g+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--lnk)" stroke-width="3"/><text x="${x}" y="11" font-size="13" font-weight="700" text-anchor="${x>W-90?"end":x<90?"start":"middle"}" fill="var(--ink)">Solute ${f(sd,1)}</text>`}
  svg.innerHTML=g}
-function drawHil(){const T=(Number.isFinite(num("hT"))?num("hT"):25)+273.15;
+function drawHil(){const T=(Number.isFinite(fromT(num("hT")))?fromT(num("hT")):25)+273.15;
  const ps=$("hp").value==="c"?{name:"Custom solute",d:num("hpd"),V:num("hpv")>0?num("hpv"):null,kind:num("hpv")>0?"liquid":"polymer"}:{...HSOL[+$("hp").value]};if(ps.h)ps.d=dt(ps.h);
  const cs=$("hs").value==="c"?{name:"Custom solvent",d:num("hsd"),V:num("hsv")}:(r=>({name:r[0],h:sh(r),d:dt(sh(r)),V:r[4]}))(SOLV[+$("hs").value]);
  const dd=Math.abs(ps.d-cs.d),c1=chiH(cs.V,cs.d,ps.d,T),c2=ps.h&&cs.h?chiHSP(cs.V,cs.h,ps.h,T,1):NaN,small=ps.kind!=="polymer";
  let okFn,ver;
  if(small){const k=(1/Math.sqrt(cs.V)+1/Math.sqrt(ps.V))**2,ddc=Math.sqrt(R*T*k/2),Tc=2*dd*dd/(R*k),mis=dd<ddc;
-  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(ddc,1),"Critical Δδ at this T"],[Tc>T?f(Tc-273.15,0)+" °C":"below "+f(T-273.15,0)+" °C","Predicted UCST"],[f(c2),"χ (Hansen, α = 1)"]]);
+  $("hStat").innerHTML=stats([[f(ps.d,1),"Solute δ (MPa½)"],[f(cs.d,1),"Solvent δ (MPa½)"],[f(dd,1),"Δδ (MPa½)"],[f(ddc,1),"Critical Δδ at this T"],[Tc>T?fT(Tc-273.15):"below "+fT(T-273.15),"Predicted UCST"],[f(c2),"χ (Hansen, α = 1)"]]);
   ver=`<span class="verdict ${mis?"v-ok":"v-bad"}">${mis?"Δδ below critical: miscible in all proportions":"Δδ above critical: partly miscible"}</span>`+(ps.kind==="solid"?` <span class="hint">For a crystalline solid this is the mixing of its liquid form; use the solid solubility tool below for how much dissolves.</span>`:"");
   okFn=r=>Math.abs(dt(sh(r))-ps.d)<Math.sqrt(R*T*(1/Math.sqrt(r[4])+1/Math.sqrt(ps.V))**2/2);
   $("hHint").textContent="Dots are library solvents on the Hildebrand scale, filled when regular solution theory predicts full miscibility with this solute. Critical Δδ = (1/√V₁ + 1/√V₂)·√(RT/2), from the Flory-Huggins critical condition.";}
@@ -897,13 +932,13 @@ function drawHil(){const T=(Number.isFinite(num("hT"))?num("hT"):25)+273.15;
  const rows=SOLV.map((r,i)=>{const d=dt(sh(r));return{r,i,d,dd:Math.abs(d-ps.d),c1:chiH(r[4],d,ps.d,T),c2:ps.h?chiHSP(r[4],sh(r),ps.h,T,1):NaN}}).sort((a,b)=>a.dd-b.dd);
  $("hrank").tBodies[0].innerHTML=rows.map(o=>`<tr${$("hs").value===String(o.i)?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.d,1)}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.c1)}</td><td class="n">${f(o.c2)}</td></tr>`).join("");
  drawStrip(ps.d,okFn,$("hs").value==="c"?-1:+$("hs").value);
- const Ts=(Number.isFinite(num("sT"))?num("sT"):25)+273.15,Tm=num("sTm")+273.15,dH=num("sH"),V2=num("sV"),d2=num("sd"),sr=SOLV[+$("sv").value];
+ const Ts=(Number.isFinite(fromT(num("sT")))?fromT(num("sT")):25)+273.15,Tm=fromT(num("sTm"))+273.15,dH=num("sH"),V2=num("sV"),d2=num("sd"),sr=SOLV[+$("sv").value];
  const sol=xsolid(Ts,Tm,dH,V2,d2,sr[4],dt(sh(sr)));
  $("sStat").innerHTML=stats([[f(sol.xi,3),"Ideal x₂"],[f(sol.x,3),"Regular solution x₂"],[f(sol.g,2),"Activity coefficient γ₂"],[f(sol.x*100,1)+"%","Mole percent dissolved"]]);
  $("sNote").textContent=Ts>=Tm?"The temperature is at or above the melting point, so the solute is a liquid and the ideal solubility is 1.":"Solvent δ "+f(dt(sh(sr)),1)+" MPa½, V₁ "+sr[4]+" cm³/mol. Check: naphthalene in benzene at 25 °C is about x₂ = 0.30 by experiment (Prausnitz et al. 1999).";
  const sl=SOLV.map((r,i)=>{const o=xsolid(Ts,Tm,dH,V2,d2,r[4],dt(sh(r)));return{r,i,dd:Math.abs(dt(sh(r))-d2),x:o.x,sh:o.x/o.xi}}).sort((a,b)=>b.x-a.x);
  $("srank2").tBodies[0].innerHTML=sl.map(o=>`<tr${+$("sv").value===o.i?' class="sel"':''}><td>${esc(o.r[0])}</td><td class="n">${f(o.dd,1)}</td><td class="n">${f(o.x,4)}</td><td><div class="bar" title="${f(o.sh*100,0)}%"><i class="v-ok" style="width:${Math.max(0,Math.min(100,o.sh*100))}%"></i></div></td></tr>`).join("");
- const vT=(Number.isFinite(num("vT"))?num("vT"):25)+273.15,vd=Math.sqrt((num("vH")*1000-R*vT)/num("vV"));
+ const vT=(Number.isFinite(fromT(num("vT")))?fromT(num("vT")):25)+273.15,vd=Math.sqrt((num("vH")*1000-R*vT)/num("vV"));
  $("vStat").innerHTML=stats([[f(vd,1),"δ (MPa½)"],[f(vd*vd,0),"CED (J/cm³)"],[f(vd/2.0455,2),"δ ((cal/cm³)½)"]]);
  save()}
 function xsolid(T,Tm,dH,V2,d2,V1,d1){const xi=T>=Tm?1:Math.exp(-dH*1000/R*(1/T-1/Tm));let x=xi;for(let k=0;k<300;k++){const p1=(1-x)*V1/((1-x)*V1+x*V2),xn=xi*Math.exp(-V2*p1*p1*(d1-d2)**2/(R*T));x=0.5*x+0.5*xn}return{xi,x,g:xi/x}}
@@ -921,34 +956,34 @@ function gam(x1,Tc,i1,i2){if(S.rModel==="ideal")return[1,1];const a=SOLV[i1],b=S
 function bubbleP(x,Tc,i1,i2){const g=gam(x,Tc,i1,i2),a=x*g[0]*psat(i1,Tc),b=(1-x)*g[1]*psat(i2,Tc),P=a+b;return{P,y:a/P,T:Tc,alpha:g[0]*psat(i1,Tc)/(g[1]*psat(i2,Tc))}}
 function bubbleT(x,P,i1,i2){let lo=-80,hi=400;for(let k=0;k<70;k++){const m=(lo+hi)/2;if(bubbleP(x,m,i1,i2).P>P)hi=m;else lo=m}const o=bubbleP(x,(lo+hi)/2,i1,i2);return{...o,P}}
 function spinodal(A,V1,V2,T){const rhs=2*A/(R*T),xs=[];for(let k=1;k<1000;k++){const p=k/1000;if(1/(V1*p)+1/(V2*(1-p))<rhs)xs.push((p/V1)/(p/V1+(1-p)/V2))}return xs.length?[Math.min(...xs),Math.max(...xs)]:null}
-function drawR(){const i1=+$("r1").value,i2=+$("r2").value,pxy=S.rType==="pxy",Tc=num("rT"),P=num("rP"),x1=num("rx");
+function drawR(){const i1=+$("r1").value,i2=+$("r2").value,pxy=S.rType==="pxy",Tc=fromT(num("rT")),P=fromP(num("rP")),x1=num("rx");
  $("rTbox").hidden=!pxy;$("rPbox").hidden=pxy;$("rxv").textContent=f(x1,2);
- const n1=SOLV[i1][0],n2=SOLV[i2][0];$("rTitle").textContent=(pxy?"P-x-y at "+f(Tc,0)+" °C: ":"T-x-y at "+f(P,1)+" kPa: ")+n1+" (1) and "+n2+" (2)";
+ const n1=SOLV[i1][0],n2=SOLV[i2][0];$("rTitle").textContent=(pxy?"P-x-y at "+fT(Tc)+": ":"T-x-y at "+fP(P)+": ")+n1+" (1) and "+n2+" (2)";
  const pts=[];for(let k=0;k<=100;k++){const x=k/100;pts.push(pxy?bubbleP(x,Tc,i1,i2):bubbleT(x,P,i1,i2))}
  const cur=pxy?bubbleP(x1,Tc,i1,i2):bubbleT(x1,P,i1,i2);
  let az=null;for(let k=1;k<99;k++){const a=pts[k].y-k/100,b=pts[k+1].y-(k+1)/100;if(a*b<0){az=(k+a/(a-b))/100;break}}
- $("rStat").innerHTML=stats(pxy?[[f(cur.P,1),"Bubble pressure (kPa)"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(psat(i1,Tc),1)+" / "+f(psat(i2,Tc),1),"P₁ˢᵃᵗ / P₂ˢᵃᵗ (kPa)"]]
-  :[[f(cur.T,1),"Bubble temperature (°C)"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(pts[100].T,1)+" / "+f(pts[0].T,1),"Pure boiling points (°C)"]]);
+ $("rStat").innerHTML=stats(pxy?[[f(toP(cur.P),pd(1)),"Bubble pressure ("+pL()+")"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(toP(psat(i1,Tc)),pd(1))+" / "+f(toP(psat(i2,Tc)),pd(1)),"P₁ˢᵃᵗ / P₂ˢᵃᵗ ("+pL()+")"]]
+  :[[f(toT(cur.T),1),"Bubble temperature ("+tL()+")"],[f(cur.y,3),"Vapour y₁"],[f(cur.alpha,2),"Relative volatility α₁₂"],[f(toT(pts[100].T),1)+" / "+f(toT(pts[0].T),1),"Pure boiling points ("+tL()+")"]]);
  const a=SOLV[i1],b=SOLV[i2],TK=(pxy?Tc:cur.T)+273.15,Ai=(dt(sh(a))-dt(sh(b)))**2,H=lle(0.6*ra(sh(a),sh(b))**2/4,a[4],b[4],TK),Hi=lle(Ai,a[4],b[4],TK);
  $("rMis").innerHTML=i1===i2?`<span class="verdict v-warn">Choose two different liquids</span>`:`<span class="verdict ${H.mis?"v-ok":"v-bad"}">Hansen: ${H.mis?"miscible in all proportions":"two liquid phases predicted"}</span><span class="verdict ${Hi.mis?"v-ok":"v-bad"}">Regular solution: ${Hi.mis?"miscible in all proportions":"two liquid phases predicted"}</span>`;
  $("rMisStat").innerHTML=stats([[f(ra(sh(a),sh(b)),1),"Ra (MPa½)"],[f(Math.sqrt(Ai),1),"Δδ (MPa½)"],[ucst(H,TK),"Hansen UCST"],[ucst(Hi,TK),"Regular solution UCST"]]);
- $("rMisNote").textContent="Raoult's law itself always assumes one liquid phase. These verdicts use the Flory-Huggins critical condition with the Hansen distance (α = 0.6) or the Hildebrand Δδ, at "+f(TK-273.15,0)+" °C. "+(a[0]==="Water"||b[0]==="Water"?"Water mixtures are a known weak point of both routes. ":"")+(S.rModel==="ideal"&&!H.mis?"Because a split is predicted, the ideal diagram may not describe this pair. ":"")+(i1!==i2&&H.mis!==Hi.mis?"The Hansen and regular solution verdicts disagree."+" Because the methods conflict, test these components experimentally before relying on either result.":"");
+ $("rMisNote").textContent="Raoult's law itself always assumes one liquid phase. These verdicts use the Flory-Huggins critical condition with the Hansen distance (α = 0.6) or the Hildebrand Δδ, at "+fT(TK-273.15)+". "+(a[0]==="Water"||b[0]==="Water"?"Water mixtures are a known weak point of both routes. ":"")+(S.rModel==="ideal"&&!H.mis?"Because a split is predicted, the ideal diagram may not describe this pair. ":"")+(i1!==i2&&H.mis!==Hi.mis?"The Hansen and regular solution verdicts disagree."+" Because the methods conflict, test these components experimentally before relying on either result.":"");
  $("rNote").textContent=(az!==null?"Azeotrope predicted near x₁ = "+f(az,2)+". ":"")+(S.rModel==="reg"?"Regular solution: δ₁ = "+f(dt(sh(a)),1)+", δ₂ = "+f(dt(sh(b)),1)+" MPa½.":"Ideal solution: every γ = 1.");
- const lT=num("lT"),lx=Math.min(1,Math.max(0,num("lx"))),li=+$("lv").value,P0=psat(li,lT);
- $("lStat").innerHTML=stats([[f(P0,2),"Pure solvent P* (kPa)"],[f((1-lx)*P0,2),"Solution P (kPa)"],[f(lx*P0,3),"Lowering ΔP (kPa)"]]);
+ const lT=fromT(num("lT")),lx=Math.min(1,Math.max(0,num("lx"))),li=+$("lv").value,P0=psat(li,lT);
+ $("lStat").innerHTML=stats([[f(toP(P0),pd(2)),"Pure solvent P* ("+pL()+")"],[f(toP((1-lx)*P0),pd(2)),"Solution P ("+pL()+")"],[f(toP(lx*P0),pd(3)),"Lowering ΔP ("+pL()+")"]]);
  const svg=$("rfig"),W=svg.clientWidth,Hh=svg.clientHeight;if(!W){save();return}
- const m={l:52,r:14,t:14,b:44},vals=pts.map(p=>pxy?p.P:p.T);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const m={l:52,r:14,t:14,b:44},pv=p=>pxy?toP(p.P):toT(p.T),vals=pts.map(pv);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
  const X=v=>m.l+v*(W-m.l-m.r),Y=v=>Hh-m.b-(v-lo)/(hi-lo)*(Hh-m.t-m.b);
  let g="";
  const sp=S.rModel==="reg"&&pxy&&i1!==i2?spinodal(Ai,a[4],b[4],Tc+273.15):null;
  if(sp)g+=`<rect x="${X(sp[0])}" y="${m.t}" width="${Math.max(2,X(sp[1])-X(sp[0]))}" height="${Hh-m.t-m.b}" fill="var(--bad)" fill-opacity=".14"/><text x="${(X(sp[0])+X(sp[1]))/2}" y="${m.t+18}" font-size="13" text-anchor="middle" fill="var(--bad)" font-weight="700" paint-order="stroke" stroke="var(--bg)" stroke-width="4">Two liquid phases</text>`;
  for(let k=0;k<=5;k++){const v=k/5;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${Hh-m.b+18}" font-size="13" text-anchor="middle" fill="var(--mute)">${v.toFixed(1)}</text>`}
  const step=(hi-lo)/5;for(let k=0;k<=5;k++){const v=lo+k*step;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="var(--mute)">${v.toFixed(hi-lo<10?1:0)}</text>`}
- g+=`<text x="${(W+m.l)/2}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="var(--mute)">Mole fraction of ${esc(n1)} (x₁ or y₁)</text><text x="14" y="${m.t}" font-size="13" fill="var(--mute)" transform="rotate(-90 14 ${m.t})" text-anchor="end">${pxy?"P (kPa)":"T (°C)"}</text>`;
- const pl=xs=>pts.map((p,k)=>`${X(xs(p,k))},${Y(pxy?p.P:p.T)}`).join(" ");
+ g+=`<text x="${(W+m.l)/2}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="var(--mute)">Mole fraction of ${esc(n1)} (x₁ or y₁)</text><text x="14" y="${m.t}" font-size="13" fill="var(--mute)" transform="rotate(-90 14 ${m.t})" text-anchor="end">${pxy?"P ("+pL()+")":"T ("+tL()+")"}</text>`;
+ const pl=xs=>pts.map((p,k)=>`${X(xs(p,k))},${Y(pv(p))}`).join(" ");
  g+=`<polyline points="${pl((p,k)=>k/100)}" fill="none" stroke="var(--lnk)" stroke-width="3"/><polyline points="${pl(p=>p.y)}" fill="none" stroke="#ffb400" stroke-width="3"/>`;
- const yv=pxy?cur.P:cur.T;g+=`<line x1="${X(x1)}" x2="${X(cur.y)}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${X(x1)}" cy="${Y(yv)}" r="6" fill="var(--lnk)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(cur.y)}" cy="${Y(yv)}" r="6" fill="#ffb400" stroke="var(--ink)" stroke-width="1.5"/>`;
- const lb=(k,txt,xs,col,up)=>{const p=pts[k];g+=`<text x="${X(xs(p,k))}" y="${Y(pxy?p.P:p.T)+(up?-10:20)}" font-size="14" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${txt}</text>`};
+ const yv=pxy?toP(cur.P):toT(cur.T);g+=`<line x1="${X(x1)}" x2="${X(cur.y)}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${X(x1)}" cy="${Y(yv)}" r="6" fill="var(--lnk)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(cur.y)}" cy="${Y(yv)}" r="6" fill="#ffb400" stroke="var(--ink)" stroke-width="1.5"/>`;
+ const lb=(k,txt,xs,col,up)=>{const p=pts[k];g+=`<text x="${X(xs(p,k))}" y="${Y(pv(p))+(up?-10:20)}" font-size="14" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${txt}</text>`};
  lb(22,"Bubble line (liquid)",(p,k)=>k/100,"var(--lnk)",pxy);lb(78,"Dew line (vapour)",p=>p.y,"var(--warn)",!pxy);
  svg.innerHTML=g;save()}
 document.querySelectorAll("#rType button").forEach(b=>b.onclick=()=>{S.rType=b.dataset.v;setPressed("rType",S.rType);drawR()});
@@ -1014,7 +1049,7 @@ function drawSum(){
   <p class="sub">Vapour pressure lowering: ${esc($("lv").selectedOptions[0]?.textContent||"")}</p><div class="stat">${$("lStat").innerHTML}</div>`}
 
 /* ---------- Save as PDF ---------- */
-const VNAME={hansen:"Hansen",hildebrand:"Hildebrand",raoult:"Raoult's law",summary:"Summary",library:"Data library",method:"Method and sources"};
+const VNAME={hansen:"Hansen",hildebrand:"Hildebrand",raoult:"Raoult's law",summary:"Summary",library:"Data library",method:"Method and sources",settings:"Settings"};
 document.querySelectorAll(".view .hero .wrap").forEach(w=>{const v=w.closest(".view").id.slice(2);const d=document.createElement("div");d.className="pdfrow";d.setAttribute("data-html2canvas-ignore","");d.innerHTML=`<button class="pdfbtn" data-pdf="${v}">Save this page as PDF</button><span class="pdfmsg" role="status"></span>`;w.appendChild(d)});
 const libs={};function loadJs(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=u;sc.onload=ok;sc.onerror=()=>{delete libs[u];no(new Error("load"))};document.body.appendChild(sc)}))}
 async function plotImg(){const el=$("plot3d");if(!window.Plotly||!el.data||el.offsetParent===null)return null;
@@ -1045,8 +1080,24 @@ async function savePdf(v,btn){const msg=btn.nextElementSibling;btn.disabled=true
  finally{btn.disabled=false;setTimeout(()=>msg.textContent="",6000)}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]");if(b)savePdf(b.dataset.pdf,b)});
 
+/* ---------- Settings ---------- */
+const TIDS=["pT","hT","sT","sTm","vT","rT","lT"];
+function savePref(){try{localStorage.setItem("solhub-prefs",JSON.stringify(PREF))}catch(e){}}
+function applyTheme(){const r=document.documentElement;if(PREF.theme==="light"||PREF.theme==="dark")r.dataset.theme=PREF.theme;else delete r.dataset.theme}
+function showPref(){setPressed("setTheme",PREF.theme);setPressed("setT",PREF.T);setPressed("setP",PREF.P);document.querySelectorAll(".uT").forEach(e=>e.textContent=tL());document.querySelectorAll(".uP").forEach(e=>e.textContent=pL())}
+const nice=v=>String(+v.toFixed(Math.abs(v)<10?3:2));
+function setUnits(T,P){const oldT=TIDS.map(i=>$(i)?fromT(num(i)):NaN),oldP=$("rP")?fromP(num("rP")):NaN;if(T)PREF.T=T;if(P)PREF.P=P;
+ TIDS.forEach((i,k)=>{if($(i)&&Number.isFinite(oldT[k]))$(i).value=nice(toT(oldT[k]))});if(Number.isFinite(oldP))$("rP").value=nice(toP(oldP));
+ savePref();showPref();save();redraw()}
+document.querySelectorAll("#setTheme button").forEach(b=>b.onclick=()=>{PREF.theme=b.dataset.v;applyTheme();savePref();showPref()});
+document.querySelectorAll("#setT button").forEach(b=>b.onclick=()=>setUnits(b.dataset.v,null));
+document.querySelectorAll("#setP button").forEach(b=>b.onclick=()=>setUnits(null,b.dataset.v));
+$("setReset").onclick=()=>{PREF.theme="device";applyTheme();setUnits("C","kPa")};
+if(FRESH&&(PREF.T!=="C"||PREF.P!=="kPa")){const t=PREF.T,pu=PREF.P;PREF.T="C";PREF.P="kPa";setUnits(t,pu);fillSolid();drawHil()}
+applyTheme();showPref();
+
 /* ---------- Routing ---------- */
-const VIEWS=["hansen","hildebrand","raoult","summary","library","method"];let cur="hansen";
+const VIEWS=["hansen","hildebrand","raoult","summary","library","method","settings"];let cur="hansen";
 function route(){let h=location.hash.slice(1)||"hansen";
  if(h==="resist"){S.goal="resist";setPressed("goal",S.goal);goalText();h="hansen"}
  if(!VIEWS.includes(h))h="hansen";
