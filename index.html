@@ -493,7 +493,7 @@ summary{cursor:pointer}
 <p class="hint">HSP and V from Hansen (2007). δ is the total (Hildebrand) parameter √(δD² + δP² + δH²). Normal boiling point from the Antoine constants of Dean (1999) where available.</p>
 <div class="scroll"><table class="stack" id="lsol"><thead><tr><th>Solvent</th><th>δD (<span class="uD">MPa½</span>)</th><th>δP</th><th>δH</th><th>δ</th><th>V (cm³/mol)</th><th>Tb (°C)</th><th>SMILES</th></tr></thead><tbody></tbody></table></div></div>
 <div class="two mt">
-<div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Polymers: Hansen spheres</h3><button class="btn" data-copy="lpol">Copy as CSV</button></div>
+<div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Polymers: Hansen spheres</h3><button class="btn" data-copy="lpol">Copy as CSV</button></div> <p class="hint">From Hansen (2007): PS and PAN from Table 2.2; PMMA, PVDF, PSf, PES, CA, PVC and PC from Table A.2 (PC from its chemical resistance correlation). PLA from Agrawal et al. (2004).</p>
 <div class="scroll"><table class="stack" id="lpol"><thead><tr><th>Polymer</th><th>δD (<span class="uD">MPa½</span>)</th><th>δP</th><th>δH</th><th>R₀</th></tr></thead><tbody></tbody></table></div></div>
 <div class="panel"><div class="navrow" style="justify-content:space-between"><h3>Crystalline solids</h3><button class="btn" data-copy="lsld">Copy as CSV</button></div>
 <p class="hint">HSP and V from Hansen (2007); melting point and enthalpy of fusion from the NIST Chemistry WebBook.</p>
@@ -581,7 +581,7 @@ summary{cursor:pointer}
 <li>B. Bienfait and P. Ertl, "JSME: a free molecule editor in JavaScript," <i>Journal of Cheminformatics</i> 5 (2013) 24. <a href="https://doi.org/10.1186/1758-2946-5-24">doi:10.1186/1758-2946-5-24</a>.</li>
 <li>E. Stefanis and C. Panayiotou, "Prediction of Hansen solubility parameters with a new group-contribution method," <i>International Journal of Thermophysics</i> 29 (2008) 568 to 585. <a href="https://doi.org/10.1007/s10765-008-0415-z">doi:10.1007/s10765-008-0415-z</a>.</li>
 <li>S. Kim et al., "PubChem 2023 update," <i>Nucleic Acids Research</i> 51 (2023) D1373 to D1380. <a href="https://doi.org/10.1093/nar/gkac956">doi:10.1093/nar/gkac956</a>.</li>
-</ol>
+<li>J. Agrawal, Abhishek, A. D. Saran, S. S. Rath and A. Khanna, "Constrained nonlinear optimization for solubility parameters of poly(lactic acid) and poly(glycolic acid), validation and comparison," <i>Polymer</i> 45 (2004) 8603 to 8612. <a href="https://doi.org/10.1016/j.polymer.2004.10.022">doi:10.1016/j.polymer.2004.10.022</a>. PLA values.</li> </ol>
 </div></div>
 </section>
 </main>
@@ -596,10 +596,10 @@ summary{cursor:pointer}
 const R=8.314462618;
 const SOLV=[
 ["Water",15.5,16.0,42.3,18.0],["Methanol",15.1,12.3,22.3,40.7],["Ethanol",15.8,8.8,19.4,58.5],["1-Propanol",16.0,6.8,17.4,75.2],["2-Propanol",15.8,6.1,16.4,76.8],["1-Butanol",16.0,5.7,15.8,91.5],
-["Acetone",15.5,10.4,7.0,73.8],["Methyl ethyl ketone",16.0,9.0,5.1,90.1],["Ethyl acetate",15.8,5.3,7.2,98.5],["Tetrahydrofuran",16.8,5.7,8.0,81.7],["1,4-Dioxane",17.5,1.8,9.0,85.7],["Diethyl ether",14.5,2.9,5.1,104.8],["Acetonitrile",15.3,18.0,6.1,52.6],
+["Acetone",15.5,10.4,7.0,74.0],["Methyl ethyl ketone",16.0,9.0,5.1,90.1],["Ethyl acetate",15.8,5.3,7.2,98.5],["Tetrahydrofuran",16.8,5.7,8.0,81.7],["1,4-Dioxane",19.0,1.8,7.4,85.7],["Diethyl ether",14.5,2.9,5.1,104.8],["Acetonitrile",15.3,18.0,6.1,52.6],
 ["N,N-Dimethylformamide (DMF)",17.4,13.7,11.3,77.0],["N,N-Dimethylacetamide (DMAc)",16.8,11.5,10.2,92.5],["N-Methyl-2-pyrrolidone (NMP)",18.0,12.3,7.2,96.5],["Dimethyl sulfoxide (DMSO)",18.4,16.4,10.2,71.3],
 ["Benzene",18.4,0.0,2.0,89.4],["Toluene",18.0,1.4,2.0,106.8],["Xylene",17.6,1.0,3.1,123.3],["n-Hexane",14.9,0.0,0.0,131.6],["n-Heptane",15.3,0.0,0.0,147.4],["Cyclohexane",16.8,0.0,0.2,108.7],["Chloroform",17.8,3.1,5.7,80.7],["Dichloromethane",18.2,6.3,6.1,63.9],
-["Glycerol",17.4,12.1,29.3,73.3],["Ethylene glycol",17.0,11.0,26.0,55.8],["Acetic acid",14.5,8.0,13.5,57.1],["Ethyl lactate",16.0,7.6,12.5,115.0],["Propylene carbonate",20.0,18.0,4.1,85.0],["gamma-Butyrolactone",19.0,16.5,7.3,76.8]];
+["Glycerol",17.4,12.1,29.3,73.3],["Ethylene glycol",17.0,11.0,26.0,55.8],["Acetic acid",14.5,8.0,13.5,57.1],["Ethyl lactate",16.0,7.6,12.5,115.0],["Propylene carbonate",20.0,18.0,4.1,85.0],["gamma-Butyrolactone",19.0,16.6,7.4,76.8]];
 const SMI={"Water":"O","Methanol":"CO","Ethanol":"CCO","1-Propanol":"CCCO","2-Propanol":"CC(C)O","1-Butanol":"CCCCO","Acetone":"CC(C)=O","Methyl ethyl ketone":"CCC(C)=O","Ethyl acetate":"CCOC(C)=O","Tetrahydrofuran":"C1CCOC1","1,4-Dioxane":"C1COCCO1","Diethyl ether":"CCOCC","Acetonitrile":"CC#N",
 "N,N-Dimethylformamide (DMF)":"CN(C)C=O","N,N-Dimethylacetamide (DMAc)":"CN(C)C(C)=O","N-Methyl-2-pyrrolidone (NMP)":"CN1CCCC1=O","Dimethyl sulfoxide (DMSO)":"CS(C)=O","Benzene":"c1ccccc1","Toluene":"Cc1ccccc1","Xylene":"Cc1ccccc1C","n-Hexane":"CCCCCC","n-Heptane":"CCCCCCC","Cyclohexane":"C1CCCCC1","Chloroform":"ClC(Cl)Cl","Dichloromethane":"ClCCl",
 "Glycerol":"OCC(O)CO","Ethylene glycol":"OCCO","Acetic acid":"CC(O)=O","Ethyl lactate":"CCOC(=O)C(C)O","Propylene carbonate":"CC1COC(=O)O1","gamma-Butyrolactone":"O=C1CCCO1","Naphthalene":"c1ccc2ccccc2c1","Biphenyl":"c1ccc(cc1)-c1ccccc1","Benzoic acid":"OC(=O)c1ccccc1"};
@@ -608,10 +608,10 @@ const ANT={"Water":[8.07131,1730.63,233.426],"Methanol":[8.08097,1582.271,239.72
 "Acetone":[7.11714,1210.595,229.664],"Ethyl acetate":[7.10179,1244.95,217.88],"Tetrahydrofuran":[6.99515,1202.29,226.254],"Acetonitrile":[7.33986,1482.29,250.523],"Benzene":[6.90565,1211.033,220.79],
 "Toluene":[6.95464,1344.8,219.482],"n-Hexane":[6.87601,1171.17,224.408],"n-Heptane":[6.89677,1264.9,216.544],"Cyclohexane":[6.8413,1201.53,222.65],"Chloroform":[6.95465,1170.966,226.232],"Dichloromethane":[7.0803,1138.91,231.45],"Acetic acid":[7.38782,1533.313,222.309]};
 const POLY=[
-["Poly(vinylidene fluoride) (PVDF)",17.0,12.1,10.2,4.1],["Polysulfone (PSf)",19.7,8.3,8.3,8.0],["Polyethersulfone (PES)",19.6,10.8,9.2,6.2],["Cellulose acetate (CA)",18.6,12.7,11.0,7.6],
-["Poly(methyl methacrylate) (PMMA)",18.6,10.5,7.5,8.6],["Polystyrene (PS)",21.3,5.8,4.3,12.7],["Polyacrylonitrile (PAN)",21.7,14.1,9.1,10.9],["Poly(lactic acid) (PLA)",18.6,9.9,6.0,10.7],
-["Poly(vinyl chloride) (PVC)",18.2,7.5,8.3,3.5],["Polycarbonate (PC)",18.6,10.5,6.0,12.1]];
-const SOLID=[["Naphthalene",19.2,2.0,5.9,111.5,80.3,18.98],["Biphenyl",21.4,1.0,2.0,154.1,69.2,18.6],["Benzoic acid",18.2,6.9,9.8,100.0,122.4,18.06]];
+["Poly(vinylidene fluoride) (PVDF)",17.0,12.1,10.2,4.1],["Polysulfone (PSf)",19.7,8.3,8.3,8.0],["Polyethersulfone (PES)",19.6,10.8,9.2,6.2],["Cellulose acetate (CA)",18.2,12.4,10.8,7.4],
+["Poly(methyl methacrylate) (PMMA)",18.6,10.5,7.5,8.6],["Polystyrene (PS)",21.3,5.8,4.3,12.7],["Polyacrylonitrile (PAN)",21.7,14.1,9.1,10.9],["Poly(lactic acid) (PLA)",18.5,9.7,6.0,10.5],
+["Poly(vinyl chloride) (PVC)",18.4,6.6,8.0,3.0],["Polycarbonate (PC)",19.1,10.9,5.1,12.1]];
+const SOLID=[["Naphthalene",19.2,2.0,5.9,111.5,80.3,18.98],["Biphenyl",19.7,1.0,2.0,155.1,69.2,18.6],["Benzoic acid",18.2,6.9,9.8,113.1,122.4,18.06]];
 // Group values: Hoftyzer-Van Krevelen Fd, Fp, Eh (null = not given); Fedors Ecoh (J/mol), V (cm3/mol)
 const G={
 CH3:["-CH₃",420,0,0,4710,33.5],CH2:["-CH₂-",270,0,0,4940,16.1],CH:[">CH-",80,0,0,3430,-1.0],C:[">C<",-70,0,0,1470,-19.2],
@@ -832,7 +832,7 @@ function drawEst(){
 function setR0(auto){const sel=$("eR0src");if(!sel.options.length)sel.innerHTML=POLY.map((p,i)=>`<option value="${i}">${esc(p[0].replace(/ \(.*\)$/,""))} (R₀ ${f(p[4],1)})</option>`).join("")+`<option value="own">My own measured value</option>`;
  const r=EST.res;if(sel.dataset.user!=="1"&&r&&r.h){let b=0,bd=1e9;POLY.forEach((p,i)=>{const d=ra(r.h,sh(p));if(d<bd){bd=d;b=i}});sel.value=String(b)}
  if(sel.value!=="own"){const p=POLY[+sel.value];$("eR0").value=fDi(p[4]);$("eR0").readOnly=true;
-  $("eR0note").textContent=`R₀ cannot come from groups: it is fitted from solubility tests. As a stand-in, R₀ = ${fD(p[4],1)} ${dL()} is taken from ${p[0]} (Hansen 2007)${sel.dataset.user==="1"?"":", the library polymer closest in HSP to this compound"}. Replace it with your compound's own fitted R₀ by choosing "My own measured value".`}
+  $("eR0note").textContent=`R₀ cannot come from groups: it is fitted from solubility tests. As a stand-in, R₀ = ${fD(p[4],1)} ${dL()} is taken from ${p[0]} (${/PLA/.test(p[0])?"Agrawal et al. 2004":"Hansen 2007"})${sel.dataset.user==="1"?"":", the library polymer closest in HSP to this compound"}. Replace it with your compound's own fitted R₀ by choosing "My own measured value".`}
  else{$("eR0").readOnly=false;$("eR0note").textContent="Enter the R₀ you fitted from your own solubility tests (Hansen 2007, chapter 1)."}}
 document.addEventListener("change",e=>{if(e.target.id==="eR0src"){e.target.dataset.user="1";setR0();save()}});
 function drawMine(){$("eMine").innerHTML=MINE.length?`<span class="lab" style="margin-top:10px">My compounds</span><div class="scroll"><table><thead><tr><th>Name</th><th>δD, δP, δH</th><th>V</th><th>R₀</th><th></th></tr></thead><tbody>${MINE.map((m,i)=>`<tr><td>${esc(m.name)}</td><td class="n">${m.h.map(x=>f(x,1)).join(", ")}</td><td class="n">${f(m.V,1)}</td><td class="n">${f(m.r0,1)}</td><td><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:""}
